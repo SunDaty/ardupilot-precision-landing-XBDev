@@ -5,6 +5,7 @@
 *.so
 
 # ArduPilot SITL runtime & telemetry logs (nặng, tự sinh lại được)
+INTERN_REPORT.docx
 eeprom.bin
 mav.parm
 mav.tlog
