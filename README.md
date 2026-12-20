@@ -1,22 +1,6 @@
-# Dự án Thực tập ArduPilot XB Dev — Từ SITL đến Hạ cánh Chính xác (Precision Landing)
+# Intern ArduPilot XB Dev - Precision Landing
 
-Báo cáo lý thuyết chi tiết, ví dụ trực quan, các bài tập nhỏ và khung ảnh chụp minh họa: [INTERN_REPORT.docx](./INTERN_REPORT.docx).
-
----
-
-## 1. About Dự án (Tổng quan)
-
-Đây là dự án thực tập/đào tạo theo **lộ trình 6 tuần của XB Dev**, đi từ nền tảng mô phỏng **ArduCopter SITL** đến xây dựng hoàn chỉnh một hệ thống **Hạ cánh Chính xác (Precision Landing)** tích hợp thị giác máy tính trong **Gazebo Sim 8**.
-
-Hệ thống được thiết kế theo hướng **tiến hóa từng bước và tách độc lập từng tuần** (`week1/` → `week6/`), cho phép build, kiểm thử và tái lập riêng lẻ từng giai đoạn:
-
-- **Tầng mô phỏng & điều khiển bay**: `ArduCopter SITL` (Chế độ `GUIDED`, `LAND`, `EKF3`, `Pre-Arm`, `GUID_TIMEOUT`, `AC_PrecLand`, `PLND_STRICT`).
-- **Tầng giao tiếp & lập trình điều khiển**: `MAVLink 2` qua UDP (`pymavlink` ở Tuần 2, `C++17 + Qt Core/Network + MAVLink v2.0 C` event-driven ở Tuần 3, 5, 6), và `ArduPilot Lua Scripting` chạy nội bộ trên Autopilot ở Tuần 4.
-- **Tầng thị giác máy tính & mô phỏng 3D**: `OpenCV 4.5.4` (`DICT_APRILTAG_36h11`, lọc sai ID, `cv::solvePnP` với `SOLVEPNP_IPPE_SQUARE`), biến đổi hệ tọa độ `Camera Optical → MAV_FRAME_BODY_FRD`, và `Gazebo Sim 8` (`gz-transport13` / `gz-msgs10`).
-
-### Bản đồ kiến trúc 6 tuần
-
-| Tuần | Thư mục & Tài liệu | Công nghệ cốt lõi | Sản phẩm đầu ra chính |
+| WEEK | README | Skills | Output |
 | :--- | :--- | :--- | :--- |
 | **Tuần 1** | [week1/README.md](./week1/README.md) | ArduCopter SITL, MAVProxy, Gazebo Sim 8 | Script [run_sitl.sh](./week1/run_sitl.sh) khởi chạy SITL thuần / kèm Gazebo |
 | **Tuần 2** | [week2/README.md](./week2/README.md) | Python 3, `pymavlink`, MAVLink UDP | Bay hình vuông 20m×20m ([fly_square_mission.py](./week2/fly_square_mission.py)), tham số tái lập |
@@ -25,9 +9,9 @@ Hệ thống được thiết kế theo hướng **tiến hóa từng bước v�
 | **Tuần 5** | [week5/README.md](./week5/README.md) | C++17, Qt 5/6, MAVLink v2.0 C *(không cần OpenCV/Gazebo)* | [week5_precland_app](./week5/app/): Target mô phỏng `BODY_FRD`, 4 hướng lệch & `PLND_STRICT = 0,1,2` |
 | **Tuần 6** | [week6/README.md](./week6/README.md) | C++17, Qt 5/6, OpenCV 4, `gz-transport13`, Gazebo Sim 8 | [week6_precland_app](./week6/app/): AprilTag 36h11, lọc ID nhiễu, hạ cánh chính xác trên camera thực Gazebo |
 
-### Yêu cầu môi trường tổng quát
+### Requirements
 
-- **Hệ điều hành**: Linux / WSL2 (đã kiểm chứng trên Ubuntu 22.04, `g++ 11.4.0`, `cmake 3.22.1`).
+- **OS**: Linux / WSL2 ( Ubuntu 22.04, `g++ 11.4.0`, `cmake 3.22.1`).
 - **ArduPilot SITL**: `~/ardupilot` (đã build `build/sitl/bin/arducopter` và header MAVLink v2.0 C tại `build/sitl/libraries/GCS_MAVLink/include/mavlink/v2.0`).
 - **Python & GCS**: Python 3, `pymavlink`, `MAVProxy` (`~/.local/bin/mavproxy.py`).
 - **C++/Qt**: `build-essential`, `cmake >= 3.16`, `qt6-base-dev` *(hoặc tương thích ngược `qtbase5-dev` — môi trường hiện tại dùng Qt `5.15.3`)*.
