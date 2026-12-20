@@ -1,13 +1,13 @@
 # Intern ArduPilot XB Dev - Precision Landing
 
-| WEEK | README | Skills | Output |
-| :--- | :--- | :--- | :--- |
-| **Tuần 1** | [week1/README.md](./week1/README.md) | ArduCopter SITL, MAVProxy, Gazebo Sim 8 | Script [run_sitl.sh](./week1/run_sitl.sh) khởi chạy SITL thuần / kèm Gazebo |
-| **Tuần 2** | [week2/README.md](./week2/README.md) | Python 3, `pymavlink`, MAVLink UDP | Bay hình vuông 20m×20m ([fly_square_mission.py](./week2/fly_square_mission.py)), tham số tái lập |
-| **Tuần 3** | [week3/README.md](./week3/README.md) | C++17, CMake, Qt 5/6 (`QUdpSocket`, `QTimer`), MAVLink v2.0 C | App offboard [qt_mavlink_offboard](./week3/qt_mavlink_offboard/) kiểm chứng Position, Velocity & `GUID_TIMEOUT` |
-| **Tuần 4** | [week4/README.md](./week4/README.md) | ArduPilot Lua Scripting, C++/Qt Monitor | Script [xb_guided_demo.lua](./week4/scripts/xb_guided_demo.lua) chạy nội bộ + [qt_lua_monitor](./week4/qt_lua_monitor/) |
-| **Tuần 5** | [week5/README.md](./week5/README.md) | C++17, Qt 5/6, MAVLink v2.0 C *(không cần OpenCV/Gazebo)* | [week5_precland_app](./week5/app/): Target mô phỏng `BODY_FRD`, 4 hướng lệch & `PLND_STRICT = 0,1,2` |
-| **Tuần 6** | [week6/README.md](./week6/README.md) | C++17, Qt 5/6, OpenCV 4, `gz-transport13`, Gazebo Sim 8 | [week6_precland_app](./week6/app/): AprilTag 36h11, lọc ID nhiễu, hạ cánh chính xác trên camera thực Gazebo |
+| WEEK | Skills | Output |
+| :--- | :--- | :--- |
+| **Tuần 1** | ArduCopter SITL, MAVProxy, Gazebo Sim 8 | Script [run_sitl.sh](./week1/run_sitl.sh) khởi chạy SITL thuần / kèm Gazebo |
+| **Tuần 2** | Python 3, `pymavlink`, MAVLink UDP | Bay hình vuông 20m×20m ([fly_square_mission.py](./week2/fly_square_mission.py)), tham số tái lập |
+| **Tuần 3** | C++17, CMake, Qt 5/6 (`QUdpSocket`, `QTimer`), MAVLink v2.0 C | App offboard [qt_mavlink_offboard](./week3/qt_mavlink_offboard/) kiểm chứng Position, Velocity & `GUID_TIMEOUT` |
+| **Tuần 4** | ArduPilot Lua Scripting, C++/Qt Monitor | Script [xb_guided_demo.lua](./week4/scripts/xb_guided_demo.lua) chạy nội bộ + [qt_lua_monitor](./week4/qt_lua_monitor/) |
+| **Tuần 5** | C++17, Qt 5/6, MAVLink v2.0 C *(không cần OpenCV/Gazebo)* | [week5_precland_app](./week5/app/): Target mô phỏng `BODY_FRD`, 4 hướng lệch & `PLND_STRICT = 0,1,2` |
+| **Tuần 6** | C++17, Qt 5/6, OpenCV 4, `gz-transport13`, Gazebo Sim 8 | [week6_precland_app](./week6/app/): AprilTag 36h11, lọc ID nhiễu, hạ cánh chính xác trên camera thực Gazebo |
 
 ### Requirements
 
@@ -22,7 +22,6 @@
 ## 2. Kịch bản Chạy Từng tuần & Kết quả Thực nghiệm
 
 ### Tuần 1 — Khởi chạy ArduCopter SITL & Điều khiển thủ công MAVProxy
-Chi tiết tạo file, cấu trúc & troubleshooting: [week1/README.md](./week1/README.md).
 
 ```bash
 # SITL thuần kèm MAVProxy Console & Map:
@@ -40,7 +39,6 @@ gz sim -v4 -r iris_runway.sdf              # Terminal 1
 ---
 
 ### Tuần 2 — Điều khiển SITL Bay hình vuông bằng Python (`pymavlink`)
-Chi tiết tạo file, cấu trúc & troubleshooting: [week2/README.md](./week2/README.md).
 
 ```bash
 # Chạy 1 lệnh tự động (hoặc thêm --headless):
@@ -61,7 +59,6 @@ Chi tiết tạo file, cấu trúc & troubleshooting: [week2/README.md](./week2/
 ---
 
 ### Tuần 3 — Ứng dụng Console C++/Qt + CMake & MAVLink 2
-Chi tiết tạo file, cấu trúc & troubleshooting: [week3/README.md](./week3/README.md).
 
 ```bash
 # Build & chạy tự động 1 lệnh (hoặc thêm --headless):
@@ -81,7 +78,6 @@ Chi tiết tạo file, cấu trúc & troubleshooting: [week3/README.md](./week3/
 ---
 
 ### Tuần 4 — Lập trình Lua Scripting trên ArduPilot (2 Lượt Tham số)
-Chi tiết tạo file, cấu trúc & troubleshooting: [week4/README.md](./week4/README.md).
 
 ```bash
 # Chạy tự động cả 2 lượt tham số (hoặc thêm run1 / run2):
@@ -89,7 +85,7 @@ Chi tiết tạo file, cấu trúc & troubleshooting: [week4/README.md](./week4/
 ```
 
 - **Kịch bản**: Script [xb_guided_demo.lua](./week4/scripts/xb_guided_demo.lua) chạy trực tiếp trong ArduCopter (callback `2 Hz`) tự thực hiện `WAIT_PREARM -> GUIDED -> ARM -> TAKEOFF -> FLY_NORTH -> HOLD 2s -> RETURN_HOME -> LAND`. App [qt_lua_monitor](./week4/qt_lua_monitor/) chỉ lắng nghe thụ động UDP `14551` để xác nhận.
-- **Kết quả thực tế** (đối chiếu 2 lượt không cần biên dịch lại code — trích bảng kiểm chứng đã lưu trong [INTERN_REPORT.docx](./INTERN_REPORT.docx)):
+- **Kết quả thực tế** (đối chiếu 2 lượt không cần biên dịch lại code):
 
 | Tiêu chí | Lượt 1 — Tham số gốc (`sitl_lua.parm`) | Lượt 2 — Sửa tham số (`sitl_lua_modified.parm`) |
 | :--- | :--- | :--- |
@@ -101,7 +97,6 @@ Chi tiết tạo file, cấu trúc & troubleshooting: [week4/README.md](./week4/
 ---
 
 ### Tuần 5 — Precision Landing bằng Target Mô phỏng & `PLND_STRICT`
-Chi tiết tạo file, cấu trúc & troubleshooting: [week5/README.md](./week5/README.md).
 
 ```bash
 source /home/nxd/INTERN_TERM/week5/env.sh
@@ -132,7 +127,6 @@ ctest --test-dir /home/nxd/INTERN_TERM/week5/app/build --output-on-failure
 ---
 
 ### Tuần 6 & Nghiệm thu Cuối khóa — OpenCV AprilTag + Gazebo Sim 8
-Chi tiết tạo file, cấu trúc & troubleshooting: [week6/README.md](./week6/README.md).
 
 ```bash
 source /home/nxd/INTERN_TERM/week6/env.sh

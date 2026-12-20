@@ -4,8 +4,13 @@
 *.a
 *.so
 
+# Tài liệu báo cáo & README riêng từng tuần (chỉ đọc local, không push lên GitHub)
+*.docx
+~$*.docx
+week*/README.md
+week*/*/README.md
+
 # ArduPilot SITL runtime & telemetry logs (nặng, tự sinh lại được)
-INTERN_REPORT.docx
 eeprom.bin
 mav.parm
 mav.tlog
