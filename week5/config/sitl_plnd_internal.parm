@@ -1,0 +1,42 @@
+# =============================================================================
+# Cấu hình Tuần 5A: Precision Landing dùng Backend Tích hợp SITL (PLND_TYPE = 4)
+# =============================================================================
+PLND_ENABLED 1
+PLND_TYPE 4
+PLND_EST_TYPE 1
+PLND_XY_DIST_MAX 2.5
+PLND_STRICT 1
+
+# Bật thiết bị phát tín hiệu bãi đáp ảo nội bộ SITL đặt ngay tại điểm Home CMAC
+SIM_PLD_ENABLE 1
+SIM_PLD_LAT -35.363262
+SIM_PLD_LON 149.165237
+SIM_PLD_HEIGHT 0
+SIM_PLD_ALT_LMT 15
+SIM_PLD_DIST_LMT 10
+SIM_PLD_RATE 50
+
+# Bật cảm biến đo độ cao đáy (Rangefinder) mô phỏng của SITL
+RNGFND1_TYPE 100
+RNGFND1_MIN 0.05
+RNGFND1_MAX 50
+
+# Tốc độ bay tiếp cận & hạ cánh
+WPNAV_SPEED 500
+WPNAV_SPEED_UP 250
+WPNAV_SPEED_DN 150
+LAND_SPEED 50
+LAND_SPEED_HIGH 100
+DISARM_DELAY 10
+
+# Hàng rào an toàn & Tần số Telemetry 10-20 Hz
+FENCE_ENABLE 1
+FENCE_TYPE 3
+FENCE_ALT_MAX 100
+FENCE_RADIUS 150
+SR0_POSITION 20
+SR0_EXTRA1 20
+SR0_EXT_STAT 10
+SR1_POSITION 20
+SR1_EXTRA1 20
+SR1_EXT_STAT 10

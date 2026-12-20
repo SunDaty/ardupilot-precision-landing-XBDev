@@ -1,0 +1,64 @@
+[2026-11-26 10:53:07] [INFO] ======================================================================
+[2026-11-26 10:53:07] [INFO]  BẮT ĐẦU KỊCH BẢN TUẦN 2: ĐIỀU KHIỂN SITL BAY HÌNH VUÔNG BẰNG PYTHON
+[2026-11-26 10:53:07] [INFO]  Cấu hình: connect=udpin:127.0.0.1:14551 | altitude=10.0m | side=20.0m | tolerance=1.00m | hb_timeout=5.0s | stage_timeout=60.0s
+[2026-11-26 10:53:07] [INFO] ======================================================================
+[2026-11-26 10:53:07] [INFO] [CHẶNG 0] Đang mở kết nối MAVLink tại: udpin:127.0.0.1:14551
+[2026-11-26 10:53:07] [INFO] [CHẶNG 0] Đã nhận HEARTBEAT từ Autopilot! (sys_id=1, comp_id=1, mode=STABILIZE, armed=False)
+[2026-11-26 10:53:07] [INFO] [CHẶNG 1] Đang chờ GPS 3D Fix và EKF khởi tạo gốc tọa độ LOCAL_POSITION_NED...
+[2026-11-26 10:53:07] [INFO] [CHẶNG 1] Telemetry xác nhận EKF & GPS sẵn sàng! (GPS fix=6, sats=10, LOCAL_NED=(-0.01, 0.01, -0.00))
+[2026-11-26 10:53:07] [INFO] [CHUYỂN MODE] Gửi lệnh chuyển sang mode 'GUIDED' (mode_id=4)...
+[2026-11-26 10:53:08] [INFO] [CHUYỂN MODE] Telemetry HEARTBEAT xác nhận đã ở mode 'GUIDED'.
+[2026-11-26 10:53:08] [INFO] [CHẶNG 2] Gửi lệnh ARM động cơ (MAV_CMD_COMPONENT_ARM_DISARM)...
+[2026-11-26 10:53:08] [INFO] [SITL STATUSTEXT] Arming motors
+[2026-11-26 10:53:08] [INFO] [CHẶNG 2] Telemetry HEARTBEAT xác nhận động cơ đã ARMED thành công!
+[2026-11-26 10:53:08] [INFO] [CHẶNG 3] Gửi lệnh TAKEOFF (MAV_CMD_NAV_TAKEOFF) lên độ cao 10.0 m (ngay trong giới hạn DISARM_DELAY 10s)...
+[2026-11-26 10:53:08] [INFO]   [TELEMETRY TAKEOFF] Độ cao hiện tại: 0.00 m / 10.00 m
+[2026-11-26 10:53:10] [INFO]   [TELEMETRY TAKEOFF] Độ cao hiện tại: 0.00 m / 10.00 m
+[2026-11-26 10:53:12] [INFO]   [TELEMETRY TAKEOFF] Độ cao hiện tại: 0.94 m / 10.00 m
+[2026-11-26 10:53:13] [INFO] [SITL STATUSTEXT] EKF3 IMU0 MAG0 in-flight yaw alignment complete
+[2026-11-26 10:53:13] [INFO] [SITL STATUSTEXT] EKF3 IMU1 MAG0 in-flight yaw alignment complete
+[2026-11-26 10:53:14] [INFO]   [TELEMETRY TAKEOFF] Độ cao hiện tại: 5.17 m / 10.00 m
+[2026-11-26 10:53:16] [INFO]   [TELEMETRY TAKEOFF] Độ cao hiện tại: 9.33 m / 10.00 m
+[2026-11-26 10:53:17] [INFO] [CHẶNG 3] Telemetry xác nhận đã hoàn thành TAKEOFF! (Alt=9.59 m, gốc tọa độ bay LOCAL_NED=(0.02, -0.02))
+[2026-11-26 10:53:17] [INFO] [CHẶNG 4.1 - GÓC 1 (BẮC / +X)] Gửi setpoint SET_POSITION_TARGET_LOCAL_NED -> North(X)=20.02 m, East(Y)=-0.02 m, Down(Z)=-10.00 m (Alt=10.0 m)
+[2026-11-26 10:53:17] [INFO]   [TELEMETRY CHẶNG 4.1 - GÓC 1 (BẮC / +X)] Pos=(0.02, -0.02, Alt=9.79 m) | Sai số ngang=20.00 m, 3D=20.00 m | Vận tốc ngang=0.02 m/s
+[2026-11-26 10:53:19] [INFO]   [TELEMETRY CHẶNG 4.1 - GÓC 1 (BẮC / +X)] Pos=(3.76, -0.01, Alt=9.96 m) | Sai số ngang=16.25 m, 3D=16.25 m | Vận tốc ngang=4.39 m/s
+[2026-11-26 10:53:21] [INFO]   [TELEMETRY CHẶNG 4.1 - GÓC 1 (BẮC / +X)] Pos=(15.26, -0.02, Alt=9.98 m) | Sai số ngang=4.76 m, 3D=4.76 m | Vận tốc ngang=4.86 m/s
+[2026-11-26 10:53:23] [INFO] [CHẶNG 4.1 - GÓC 1 (BẮC / +X)] Telemetry xác nhận ĐÃ ĐẾN ĐÍCH! (Thực tế: X=20.33 m, Y=-0.04 m, Alt=10.00 m | Sai số 3D=0.31 m <= 1.00 m)
+[2026-11-26 10:53:23] [INFO] [CHẶNG 4.2 - GÓC 2 (ĐÔNG BẮC / +X,+Y)] Gửi setpoint SET_POSITION_TARGET_LOCAL_NED -> North(X)=20.02 m, East(Y)=19.98 m, Down(Z)=-10.00 m (Alt=10.0 m)
+[2026-11-26 10:53:23] [INFO]   [TELEMETRY CHẶNG 4.2 - GÓC 2 (ĐÔNG BẮC / +X,+Y)] Pos=(20.44, -0.04, Alt=10.00 m) | Sai số ngang=20.03 m, 3D=20.03 m | Vận tốc ngang=0.16 m/s
+[2026-11-26 10:53:25] [INFO]   [TELEMETRY CHẶNG 4.2 - GÓC 2 (ĐÔNG BẮC / +X,+Y)] Pos=(20.30, 3.81, Alt=10.01 m) | Sai số ngang=16.17 m, 3D=16.17 m | Vận tốc ngang=4.43 m/s
+[2026-11-26 10:53:27] [INFO]   [TELEMETRY CHẶNG 4.2 - GÓC 2 (ĐÔNG BẮC / +X,+Y)] Pos=(20.13, 15.24, Alt=10.01 m) | Sai số ngang=4.74 m, 3D=4.74 m | Vận tốc ngang=4.87 m/s
+[2026-11-26 10:53:29] [INFO] [CHẶNG 4.2 - GÓC 2 (ĐÔNG BẮC / +X,+Y)] Telemetry xác nhận ĐÃ ĐẾN ĐÍCH! (Thực tế: X=20.02 m, Y=20.25 m, Alt=10.00 m | Sai số 3D=0.27 m <= 1.00 m)
+[2026-11-26 10:53:29] [INFO] [CHẶNG 4.3 - GÓC 3 (ĐÔNG / +Y)] Gửi setpoint SET_POSITION_TARGET_LOCAL_NED -> North(X)=0.02 m, East(Y)=19.98 m, Down(Z)=-10.00 m (Alt=10.0 m)
+[2026-11-26 10:53:29] [INFO]   [TELEMETRY CHẶNG 4.3 - GÓC 3 (ĐÔNG / +Y)] Pos=(20.01, 20.35, Alt=10.00 m) | Sai số ngang=20.00 m, 3D=20.00 m | Vận tốc ngang=0.21 m/s
+[2026-11-26 10:53:31] [INFO]   [TELEMETRY CHẶNG 4.3 - GÓC 3 (ĐÔNG / +Y)] Pos=(16.21, 20.26, Alt=10.01 m) | Sai số ngang=16.19 m, 3D=16.19 m | Vận tốc ngang=4.37 m/s
+[2026-11-26 10:53:33] [INFO]   [TELEMETRY CHẶNG 4.3 - GÓC 3 (ĐÔNG / +Y)] Pos=(4.82, 20.12, Alt=10.01 m) | Sai số ngang=4.80 m, 3D=4.80 m | Vận tốc ngang=4.90 m/s
+[2026-11-26 10:53:35] [INFO] [CHẶNG 4.3 - GÓC 3 (ĐÔNG / +Y)] Telemetry xác nhận ĐÃ ĐẾN ĐÍCH! (Thực tế: X=-0.22 m, Y=19.98 m, Alt=10.00 m | Sai số 3D=0.24 m <= 1.00 m)
+[2026-11-26 10:53:35] [INFO] [CHẶNG 4.4 - GÓC 4 / ĐIỂM XUẤT PHÁT (HOME)] Gửi setpoint SET_POSITION_TARGET_LOCAL_NED -> North(X)=0.02 m, East(Y)=-0.02 m, Down(Z)=-10.00 m (Alt=10.0 m)
+[2026-11-26 10:53:35] [INFO]   [TELEMETRY CHẶNG 4.4 - GÓC 4 / ĐIỂM XUẤT PHÁT (HOME)] Pos=(-0.33, 19.97, Alt=10.00 m) | Sai số ngang=19.99 m, 3D=19.99 m | Vận tốc ngang=0.23 m/s
+[2026-11-26 10:53:37] [INFO]   [TELEMETRY CHẶNG 4.4 - GÓC 4 / ĐIỂM XUẤT PHÁT (HOME)] Pos=(-0.28, 16.22, Alt=10.01 m) | Sai số ngang=16.24 m, 3D=16.24 m | Vận tốc ngang=4.32 m/s
+[2026-11-26 10:53:39] [INFO]   [TELEMETRY CHẶNG 4.4 - GÓC 4 / ĐIỂM XUẤT PHÁT (HOME)] Pos=(-0.13, 4.88, Alt=10.01 m) | Sai số ngang=4.90 m, 3D=4.90 m | Vận tốc ngang=4.96 m/s
+[2026-11-26 10:53:41] [INFO] [CHẶNG 4.4 - GÓC 4 / ĐIỂM XUẤT PHÁT (HOME)] Telemetry xác nhận ĐÃ ĐẾN ĐÍCH! (Thực tế: X=0.02 m, Y=-0.26 m, Alt=10.00 m | Sai số 3D=0.24 m <= 1.00 m)
+[2026-11-26 10:53:41] [INFO] [CHẶNG CUỐI - LAND] Chuyển sang chế độ LAND để hạ cánh tại điểm xuất phát...
+[2026-11-26 10:53:41] [INFO] [CHUYỂN MODE] Gửi lệnh chuyển sang mode 'LAND' (mode_id=9)...
+[2026-11-26 10:53:41] [INFO] [CHUYỂN MODE] Telemetry HEARTBEAT xác nhận đã ở mode 'LAND'.
+[2026-11-26 10:53:41] [INFO]   [TELEMETRY LAND] Độ cao hiện tại: 9.99 m | Armed: True
+[2026-11-26 10:53:43] [INFO]   [TELEMETRY LAND] Độ cao hiện tại: 9.01 m | Armed: True
+[2026-11-26 10:53:45] [INFO]   [TELEMETRY LAND] Độ cao hiện tại: 8.02 m | Armed: True
+[2026-11-26 10:53:47] [INFO]   [TELEMETRY LAND] Độ cao hiện tại: 7.03 m | Armed: True
+[2026-11-26 10:53:49] [INFO]   [TELEMETRY LAND] Độ cao hiện tại: 6.03 m | Armed: True
+[2026-11-26 10:53:51] [INFO]   [TELEMETRY LAND] Độ cao hiện tại: 5.03 m | Armed: True
+[2026-11-26 10:53:53] [INFO]   [TELEMETRY LAND] Độ cao hiện tại: 4.03 m | Armed: True
+[2026-11-26 10:53:55] [INFO]   [TELEMETRY LAND] Độ cao hiện tại: 3.03 m | Armed: True
+[2026-11-26 10:53:57] [INFO]   [TELEMETRY LAND] Độ cao hiện tại: 2.03 m | Armed: True
+[2026-11-26 10:53:59] [INFO]   [TELEMETRY LAND] Độ cao hiện tại: 1.03 m | Armed: True
+[2026-11-26 10:54:01] [INFO] [SITL STATUSTEXT] SIM Hit ground at 0.499573 m/s
+[2026-11-26 10:54:01] [INFO]   [TELEMETRY LAND] Độ cao hiện tại: 0.03 m | Armed: True
+[2026-11-26 10:54:03] [INFO]   [TELEMETRY LAND] Độ cao hiện tại: -0.01 m | Armed: True
+[2026-11-26 10:54:03] [INFO] [SITL STATUSTEXT] Disarming motors
+[2026-11-26 10:54:04] [INFO] [CHẶNG CUỐI - LAND] Telemetry xác nhận Copter đã CHẠM ĐẤT (Alt=-0.00 m) và TỰ ĐỘNG DISARMED!
+[2026-11-26 10:54:04] [INFO] ======================================================================
+[2026-11-26 10:54:04] [INFO]  HOÀN THÀNH XUẤT SẮC CHU TRÌNH TUẦN 2! Tổng thời gian thực hiện: 57.2 giây.
+[2026-11-26 10:54:04] [INFO]  File log đã được lưu tại: /home/nxd/INTERN_TERM/week2/logs/flight_square_sample.log
+[2026-11-26 10:54:04] [INFO] ======================================================================

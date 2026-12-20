@@ -1,0 +1,42 @@
+============================================================
+ Khởi chạy ArduCopter SITL + Lua Scripting (Tuần 4)
+ - Workdir / scripts : /home/nxd/INTERN_TERM/week4/sitl_run/scripts/xb_guided_demo.lua
+ - Param defaults    : /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/INTERN_TERM/week4/sitl_lua.parm
+============================================================
+Suggested EK3_DRAG_BCOEF_* = 17.209, EK3_DRAG_MCOEF = 0.209
+Home: -35.363262 149.165237 alt=584.000000m hdg=353.000000
+Starting sketch 'ArduCopter'
+Starting SITL input
+Using Irlock at port : 9005
+Using \clock topic for DDS timing: disabled
+UDP connection 127.0.0.1:14551
+Loaded defaults from @ROMFS/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/INTERN_TERM/week4/sitl_lua.parm
+Smoothing reset at 0.001
+UDP connection 127.0.0.1:14550
+bind port 5763 for SERIAL2
+SERIAL2 on TCP port 5763
+Loaded defaults from @ROMFS/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/INTERN_TERM/week4/sitl_lua.parm
+validate_structures:536: Validating structures
+Waiting for internal clock bits to be set (current=0x00)
+Loaded defaults from @ROMFS/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/INTERN_TERM/week4/sitl_lua.parm
+Loaded defaults from @ROMFS/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/INTERN_TERM/week4/sitl_lua.parm
+Loaded defaults from @ROMFS/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/INTERN_TERM/week4/sitl_lua.parm
+Loaded defaults from @ROMFS/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/INTERN_TERM/week4/sitl_lua.parm
+Loaded defaults from @ROMFS/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/INTERN_TERM/week4/sitl_lua.parm
+Loaded defaults from @ROMFS/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/INTERN_TERM/week4/sitl_lua.parm
+Loaded defaults from @ROMFS/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/INTERN_TERM/week4/sitl_lua.parm
+Loaded defaults from @ROMFS/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/INTERN_TERM/week4/sitl_lua.parm
+Loaded defaults from @ROMFS/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/INTERN_TERM/week4/sitl_lua.parm
+Loaded defaults from @ROMFS/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/INTERN_TERM/week4/sitl_lua.parm
+Loaded defaults from @ROMFS/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/INTERN_TERM/week4/sitl_lua.parm
+Loaded defaults from @ROMFS/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/INTERN_TERM/week4/sitl_lua.parm
+Loaded defaults from @ROMFS/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/INTERN_TERM/week4/sitl_lua.parm
+Loaded defaults from @ROMFS/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/INTERN_TERM/week4/sitl_lua.parm
+Loaded defaults from @ROMFS/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/INTERN_TERM/week4/sitl_lua.parm
+Loaded defaults from @ROMFS/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/INTERN_TERM/week4/sitl_lua.parm
+Loaded defaults from @ROMFS/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/INTERN_TERM/week4/sitl_lua.parm
+Loaded defaults from @ROMFS/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/INTERN_TERM/week4/sitl_lua.parm
+Loaded defaults from @ROMFS/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/INTERN_TERM/week4/sitl_lua.parm
+Loaded defaults from @ROMFS/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/INTERN_TERM/week4/sitl_lua.parm
+Loaded defaults from @ROMFS/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/INTERN_TERM/week4/sitl_lua.parm
+Loaded defaults from @ROMFS/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/INTERN_TERM/week4/sitl_lua.parm

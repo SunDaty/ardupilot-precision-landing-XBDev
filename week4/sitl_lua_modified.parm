@@ -1,0 +1,5 @@
+# File ghi đè tham số cho Lượt chạy 2 (Sửa tham số để kiểm chứng thay đổi hành vi Lua)
+# SCR_USER1 > 0 sẽ ghi đè độ cao cất cánh (mặc định 10m -> đổi thành 16m)
+# SCR_USER2 > 0 sẽ ghi đè khoảng cách bay về phía Bắc (mặc định 15m -> đổi thành 25m)
+SCR_USER1 16
+SCR_USER2 25

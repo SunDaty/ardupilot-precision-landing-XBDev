@@ -1,0 +1,29 @@
+# Build outputs (CMake / C++ / Qt)
+**/build/
+*.o
+*.a
+*.so
+
+# ArduPilot SITL runtime & telemetry logs (nặng, tự sinh lại được)
+eeprom.bin
+mav.parm
+mav.tlog
+mav.tlog.raw
+*.BIN
+*.tlog
+*.tlog.raw
+*.DAT
+**/sitl_run/
+**/sitl_work_*/
+**/terrain/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Windows WSL metadata & editor files
+*:Zone.Identifier
+.vscode/
+.idea/
+*.autosave
+*.swp

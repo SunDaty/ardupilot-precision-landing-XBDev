@@ -1,0 +1,45 @@
+# =============================================================================
+# Cấu hình Tuần 5B & Tuần 6: Precision Landing nhận MAVLink LANDING_TARGET (PLND_TYPE = 1)
+# =============================================================================
+PLND_ENABLED 1
+PLND_TYPE 1
+PLND_EST_TYPE 1
+PLND_LAG 0.02
+PLND_XY_DIST_MAX 2.5
+PLND_STRICT 1
+PLND_TIMEOUT 2.0
+PLND_RET_MAX 1
+PLND_RET_BEHAVE 0
+PLND_ALT_MIN 0.75
+PLND_ALT_MAX 14.0
+PLND_OPTIONS 0
+
+# Tắt backend mô phỏng nội bộ để đảm bảo 100% dữ liệu đến từ bản tin MAVLink LANDING_TARGET
+SIM_PLD_ENABLE 0
+
+# Bắt buộc bật Rangefinder mô phỏng để AC_PrecLand kiểm tra tầm độ cao (check_if_sensor_in_range)
+# và kích hoạt đúng máy trạng thái PLND_STRICT khi mất luồng target
+RNGFND1_TYPE 100
+RNGFND1_MIN 0.05
+RNGFND1_MAX 50
+
+# Tốc độ bay tiếp cận & hạ cánh (giữ cố định hướng mũi Bắc WP_YAW_BEHAVIOR=0 để kiểm chứng tách bạch 4 trục Trước/Sau/Phải/Trái trong BODY_FRD)
+WP_YAW_BEHAVIOR 0
+WPNAV_SPEED 500
+WPNAV_SPEED_UP 250
+WPNAV_SPEED_DN 150
+LAND_SPEED 50
+LAND_SPEED_HIGH 100
+DISARM_DELAY 10
+
+# Hàng rào an toàn & Tần số Telemetry 20 Hz (cần ATTITUDE & LOCAL_POSITION_NED mượt)
+FENCE_ENABLE 1
+FENCE_TYPE 3
+FENCE_ALT_MAX 100
+FENCE_RADIUS 150
+SR0_POSITION 20
+SR0_EXTRA1 20
+SR0_EXT_STAT 10
+SR1_POSITION 20
+SR1_EXTRA1 20
+SR1_EXT_STAT 10

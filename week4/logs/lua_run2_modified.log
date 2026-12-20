@@ -1,0 +1,12 @@
+[2026-11-30 16:35:54.122] [INFO] ======================================================================
+[2026-11-30 16:35:54.123] [INFO]  ỨNG DỤNG GIÁM SÁT C++/Qt CHO LUA SCRIPTING TUẦN 4 (CHỈ LẮNG NGHE)
+[2026-11-30 16:35:54.123] [INFO]  UDP Port=14551 | Qt=5.15.3 | Không gửi lệnh bay — 100%% do Lua điều khiển
+[2026-11-30 16:35:54.123] [INFO] ======================================================================
+[2026-11-30 16:35:54.136] [INFO] [HEARTBEAT] Đã kết nối SITL tại 127.0.0.1:47757 (sys=1, comp=1)
+[2026-11-30 16:35:54.136] [HEARTBEAT] Trạng thái ban đầu: mode=STABILIZE (0), armed=FALSE
+[2026-11-30 16:35:55.046] [SITL] Barometer 1 calibration complete
+[2026-11-30 16:35:55.046] [SITL] Barometer 2 calibration complete
+[2026-11-30 16:35:55.573] [SITL] ArduPilot Ready
+[2026-11-30 16:35:55.584] [LUA_GCS] [XB_LUA] Loaded! ALT=16.0m DIST=25.0m HOLD=2.0s
+[2026-11-30 16:35:55.870] [SITL] RC7: SaveWaypoint LOW
+[2026-11-30 16:38:55.106] [ERROR] Quá thời gian giám sát (180.0 s) mà Lua chưa hoàn thành!

@@ -1,0 +1,56 @@
+============================================================
+ Khởi chạy kịch bản ArduCopter SITL Tuần 2 (Tái lập)
+ - Frame          : quad
+ - Start Location : -35.363262,149.165237,584,353
+ - Param File     : /home/nxd/INTERN_TERM/week2/sitl_copter.parm
+ - UDP Outputs    : udp:127.0.0.1:14550 (GCS) | udp:127.0.0.1:14551 (Python)
+============================================================
+RiTW: Starting ArduCopter : /home/nxd/ardupilot/build/sitl/bin/arducopter --model + --speedup 1 --slave 0 --defaults /home/nxd/INTERN_TERM/week2/sitl_copter.parm --sim-address=127.0.0.1 -I0 --home -35.363262,149.165237,584.0,353.0
+Connect tcp:127.0.0.1:5760 source_system=255
+Loaded module console
+/home/nxd/.local/lib/python3.10/site-packages/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.
+  warnings.warn("Unable to import Axes3D. This may be due to multiple versions of "
+/home/nxd/.local/lib/python3.10/site-packages/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.
+  warnings.warn("Unable to import Axes3D. This may be due to multiple versions of "
+Loaded module map
+Running script (/home/nxd/.mavinit.scr)
+Loaded module graph
+Log Directory: 
+Telemetry log: mav.tlog
+Waiting for heartbeat from tcp:127.0.0.1:5760
+MAV> Unloading module link
+Unloading module signing
+Unloading module log
+Unloading module wp
+Unloading module rally
+Unloading module fence
+Unloading module ftp
+Unloading module param
+Unloading module relay
+Unloading module tuneopt
+Unloading module arm
+Unloading module mode
+Unloading module calibration
+Unloading module rc
+Unloading module auxopt
+Unloading module misc
+Unloading module cmdlong
+Unloading module battery
+Unloading module terrain
+Unloading module output
+Unloading module adsb
+Unloading module layout
+Unloading module console
+Detected vehicle 1:1 on link 0
+STABILIZE> Unloading module map
+Unloading module graph
+SIM_VEHICLE: Start
+SIM_VEHICLE: Killing tasks
+SIM_VEHICLE: Starting up at [-35.363262, 149.165237, 584.0, 353.0]
+SIM_VEHICLE: Adding parameters from (/home/nxd/INTERN_TERM/week2/sitl_copter.parm)
+SIM_VEHICLE: Run ArduCopter
+SIM_VEHICLE: "/home/nxd/ardupilot/Tools/autotest/run_in_terminal_window.sh" "ArduCopter" "/home/nxd/ardupilot/build/sitl/bin/arducopter" "--model" "+" "--speedup" "1" "--slave" "0" "--defaults" "/home/nxd/INTERN_TERM/week2/sitl_copter.parm" "--sim-address=127.0.0.1" "-I0" "--home" "-35.363262,149.165237,584.0,353.0"
+SIM_VEHICLE: Run MavProxy
+SIM_VEHICLE: "mavproxy.py" "--retries" "5" "--out" "172.30.192.1:14550" "--master" "tcp:127.0.0.1:5760" "--sitl" "127.0.0.1:5501" "--out" "udp:127.0.0.1:14550" "--out" "udp:127.0.0.1:14551" "--map" "--console"
+SIM_VEHICLE: MAVProxy exited
+SIM_VEHICLE: Killing tasks

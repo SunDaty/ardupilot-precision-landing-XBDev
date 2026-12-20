@@ -1,0 +1,37 @@
+[2026-12-10 00:04:43.312] [INFO] ======================================================================
+[2026-12-10 00:04:43.313] [INFO]  ỨNG DỤNG GIÁM SÁT C++/Qt CHO LUA SCRIPTING TUẦN 4 (CHỈ LẮNG NGHE)
+[2026-12-10 00:04:43.313] [INFO]  UDP Port=14551 | Qt=5.15.3 | Không gửi lệnh bay — 100%% do Lua điều khiển
+[2026-12-10 00:04:43.313] [INFO] ======================================================================
+[2026-12-10 00:04:44.260] [INFO] [HEARTBEAT] Đã kết nối SITL tại 127.0.0.1:52854 (sys=1, comp=1)
+[2026-12-10 00:04:44.260] [HEARTBEAT] Trạng thái ban đầu: mode=GUIDED (4), armed=FALSE
+[2026-12-10 00:05:17.715] [SITL] Arming motors
+[2026-12-10 00:05:18.261] [HEARTBEAT] Trạng thái Arm thay đổi: ARMED
+[2026-12-10 00:05:19.199] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=-0.89 m, Y=0.06 m, Alt=-0.01 m) | Peak=(MaxX=0.00 m, MaxAlt=0.00 m)
+[2026-12-10 00:05:22.198] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=-0.89 m, Y=0.06 m, Alt=-0.01 m) | Peak=(MaxX=0.00 m, MaxAlt=0.00 m)
+[2026-12-10 00:05:25.199] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=-0.89 m, Y=0.06 m, Alt=-0.01 m) | Peak=(MaxX=0.00 m, MaxAlt=0.00 m)
+[2026-12-10 00:05:27.666] [SITL] Disarming motors
+[2026-12-10 00:05:28.198] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=-0.89 m, Y=0.06 m, Alt=-0.01 m) | Peak=(MaxX=0.00 m, MaxAlt=0.00 m)
+[2026-12-10 00:05:28.262] [HEARTBEAT] Trạng thái Arm thay đổi: DISARMED
+[2026-12-10 00:05:46.826] [SITL] Arming motors
+[2026-12-10 00:05:47.266] [HEARTBEAT] Trạng thái Arm thay đổi: ARMED
+[2026-12-10 00:05:49.199] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=-0.89 m, Y=0.06 m, Alt=-0.01 m) | Peak=(MaxX=0.00 m, MaxAlt=0.00 m)
+[2026-12-10 00:05:52.199] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=-0.89 m, Y=0.06 m, Alt=-0.01 m) | Peak=(MaxX=0.00 m, MaxAlt=0.00 m)
+[2026-12-10 00:05:55.199] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=-0.89 m, Y=0.06 m, Alt=-0.01 m) | Peak=(MaxX=0.00 m, MaxAlt=0.00 m)
+[2026-12-10 00:05:56.766] [SITL] Disarming motors
+[2026-12-10 00:05:57.268] [HEARTBEAT] Trạng thái Arm thay đổi: DISARMED
+[2026-12-10 00:06:40.228] [SITL] Flight plan received
+[2026-12-10 00:07:14.273] [HEARTBEAT] Trạng thái Arm thay đổi: ARMED
+[2026-12-10 00:07:14.277] [SITL] Arming motors
+[2026-12-10 00:07:16.198] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=-0.89 m, Y=0.06 m, Alt=-0.01 m) | Peak=(MaxX=0.00 m, MaxAlt=0.00 m)
+[2026-12-10 00:07:19.198] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=-0.89 m, Y=0.06 m, Alt=-0.01 m) | Peak=(MaxX=0.00 m, MaxAlt=0.00 m)
+[2026-12-10 00:07:22.199] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=-0.89 m, Y=0.06 m, Alt=0.33 m) | Peak=(MaxX=0.00 m, MaxAlt=0.33 m)
+[2026-12-10 00:07:23.615] [SITL] EKF3 IMU1 MAG0 in-flight yaw alignment complete
+[2026-12-10 00:07:23.622] [SITL] EKF3 IMU0 MAG0 in-flight yaw alignment complete
+[2026-12-10 00:07:25.199] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=-0.88 m, Y=0.05 m, Alt=6.60 m) | Peak=(MaxX=0.00 m, MaxAlt=6.60 m)
+[2026-12-10 00:07:28.199] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=-0.88 m, Y=0.05 m, Alt=9.99 m) | Peak=(MaxX=0.00 m, MaxAlt=10.01 m)
+[2026-12-10 00:07:31.199] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=-0.88 m, Y=0.05 m, Alt=9.97 m) | Peak=(MaxX=0.00 m, MaxAlt=10.01 m)
+[2026-12-10 00:07:34.198] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=-0.88 m, Y=0.05 m, Alt=9.99 m) | Peak=(MaxX=0.00 m, MaxAlt=10.01 m)
+[2026-12-10 00:07:37.199] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=-0.88 m, Y=0.05 m, Alt=9.99 m) | Peak=(MaxX=0.00 m, MaxAlt=10.01 m)
+[2026-12-10 00:07:40.198] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=-0.88 m, Y=0.05 m, Alt=9.99 m) | Peak=(MaxX=0.00 m, MaxAlt=10.01 m)
+[2026-12-10 00:07:43.198] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=-0.89 m, Y=0.05 m, Alt=9.99 m) | Peak=(MaxX=0.00 m, MaxAlt=10.01 m)
+[2026-12-10 00:07:44.198] [ERROR] Quá thời gian giám sát (180.0 s) mà Lua chưa hoàn thành!

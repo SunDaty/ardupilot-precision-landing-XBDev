@@ -1,0 +1,25 @@
+# Cấu hình tham số SITL chuẩn cho Tuần 2 (XB Dev - ArduCopter)
+# Tốc độ bay ngang trong GUIDED / Waypoint (cm/s -> 500 = 5 m/s)
+WPNAV_SPEED 500
+WPNAV_SPEED_UP 250
+WPNAV_SPEED_DN 150
+# Độ cao RTL (cm -> 1500 = 15 m)
+RTL_ALT 1500
+# Thời gian tự disarm nếu arm mà chưa cất cánh (giây)
+DISARM_DELAY 10
+# Timeout lệnh vận tốc/gia tốc/attitude trong GUIDED (giây)
+GUID_TIMEOUT 3.0
+# Cấu hình Hàng rào ảo (GeoFence) an toàn quanh điểm Home
+FENCE_ENABLE 1
+FENCE_TYPE 3
+FENCE_ALT_MAX 100
+FENCE_RADIUS 150
+FENCE_ACTION 1
+FENCE_MARGIN 2
+# Tần số gửi telemetry mặc định trên các luồng Serial/UDP (Hz)
+SR0_POSITION 10
+SR0_EXTRA1 10
+SR0_EXT_STAT 5
+SR1_POSITION 10
+SR1_EXTRA1 10
+SR1_EXT_STAT 5

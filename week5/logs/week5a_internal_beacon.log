@@ -1,0 +1,6 @@
+[2026-12-20 13:30:50.927] [INFO] ==========================================================================
+[2026-12-20 13:30:50.927] [INFO]  WEEK 5 PRECISION LANDING APP — CASE: week5a_internal_beacon (mode=internal)
+[2026-12-20 13:30:50.927] [INFO]  StartNED=(-3.00, 2.00) m | PadNED=(0.00, 0.00) m | Alt=8.0 m | CutAlt=-1.0 m | StrictOverride=-1
+[2026-12-20 13:30:50.927] [INFO] ==========================================================================
+[2026-12-20 13:30:50.927] [INFO] [UDP] Đang lắng nghe MAVLink 2 trên 0.0.0.0:14551
+[2026-12-20 13:30:50.927] [STAGE] [0] Đang chờ kết nối HEARTBEAT từ ArduCopter SITL...

@@ -1,0 +1,51 @@
+# =============================================================================
+# Cấu hình Tuần 6 & Nghiệm thu: ArduCopter SITL + Gazebo Sim 8 (JSON)
+# Nạp SAU copter.parm và gazebo-iris.parm để ghi đè PLND_TYPE=3 -> 1 (MAVLink)
+# và RNGFND1_TYPE=1 -> 100 (Rangefinder mô phỏng SITL)
+# =============================================================================
+FRAME_CLASS 1
+FRAME_TYPE 1
+
+# Bật Precision Landing nhận bản tin MAVLink LANDING_TARGET (ID 149) từ app C++/OpenCV
+PLND_ENABLED 1
+PLND_TYPE 1
+PLND_EST_TYPE 1
+PLND_LAG 0.04
+PLND_XY_DIST_MAX 2.5
+PLND_STRICT 1
+PLND_TIMEOUT 2.0
+PLND_RET_MAX 1
+PLND_RET_BEHAVE 0
+# ArduPilotPlugin của iris_with_ardupilot (--model JSON) không gửi trường rng[] nên tắt RNGFND1
+# và đặt PLND_ALT_MIN/MAX = 0 để AC_PrecLand dùng trực tiếp distance từ LANDING_TARGET (solvePnP)
+# và vẫn kích hoạt đúng máy trạng thái retry PLND_STRICT=1 khi mất tag.
+PLND_ALT_MIN 0
+PLND_ALT_MAX 0
+PLND_OPTIONS 0
+
+# Tắt hoàn toàn backend giả lập nội bộ
+SIM_PLD_ENABLE 0
+
+# Tắt rangefinder vật lý (ghi đè RNGFND1_TYPE=1 trong gazebo-iris.parm) để tránh lỗi PreArm: No Data
+RNGFND1_TYPE 0
+
+# Giữ ổn định hướng mũi Bắc để camera optical frame luôn thẳng trục dễ quan sát
+WP_YAW_BEHAVIOR 0
+WPNAV_SPEED 400
+WPNAV_SPEED_UP 250
+WPNAV_SPEED_DN 150
+LAND_SPEED 40
+LAND_SPEED_HIGH 80
+DISARM_DELAY 10
+
+# Hàng rào an toàn & Tần số Telemetry 20 Hz
+FENCE_ENABLE 1
+FENCE_TYPE 3
+FENCE_ALT_MAX 100
+FENCE_RADIUS 150
+SR0_POSITION 20
+SR0_EXTRA1 20
+SR0_EXT_STAT 10
+SR1_POSITION 20
+SR1_EXTRA1 20
+SR1_EXT_STAT 10
