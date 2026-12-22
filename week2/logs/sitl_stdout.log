@@ -13,11 +13,11 @@ Using Irlock at port : 9005
 Using \clock topic for DDS timing: disabled
 UDP connection 127.0.0.1:14551
 Loaded defaults from @ROMFS/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/INTERN_TERM/week2/sitl_copter.parm
-Smoothing reset at 0.001
 UDP connection 127.0.0.1:14550
 bind port 5763 for SERIAL2
 SERIAL2 on TCP port 5763
 Loaded defaults from @ROMFS/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/INTERN_TERM/week2/sitl_copter.parm
+Smoothing reset at 0.001
 validate_structures:536: Validating structures
 Waiting for internal clock bits to be set (current=0x00)
 Loaded defaults from @ROMFS/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/INTERN_TERM/week2/sitl_copter.parm

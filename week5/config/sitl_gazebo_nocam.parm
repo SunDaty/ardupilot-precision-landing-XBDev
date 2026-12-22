@@ -1,0 +1,16 @@
+# =============================================================================
+# Ghi đè tham số cho Tuần 5B khi chạy kèm Gazebo Sim 8 (--model JSON, không camera)
+# Nạp SAU copter.parm, gazebo-iris.parm và sitl_plnd_mavlink.parm
+# =============================================================================
+FRAME_CLASS 1
+FRAME_TYPE 1
+
+# ArduPilotPlugin của iris_with_ardupilot (--model JSON) không gửi trường rng[]
+# nên ghi đè RNGFND1_TYPE=1 (gazebo-iris.parm) / 100 (SITL thuần) về 0 để tránh
+# lỗi PreArm: Rangefinder 1: No Data.
+RNGFND1_TYPE 0
+
+# Đặt PLND_ALT_MIN/MAX = 0 để AC_PrecLand dùng trực tiếp distance từ LANDING_TARGET (#149)
+# và vẫn chạy đúng máy trạng thái retry PLND_STRICT khi mất luồng mục tiêu.
+PLND_ALT_MIN 0
+PLND_ALT_MAX 0

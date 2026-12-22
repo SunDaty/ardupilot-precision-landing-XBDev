@@ -1,0 +1,27 @@
+Starting SITL: JSON
+Home: -35.363262 149.165237 alt=584.000000m hdg=0.000000
+JSON control interface set to 127.0.0.1:9002
+Starting sketch 'ArduCopter'
+Starting SITL input
+Using Irlock at port : 9005
+Using \clock topic for DDS timing: disabled
+UDP connection 127.0.0.1:14561
+Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/week5/config/sitl_plnd_internal.parm,/home/nxd/INTERN_TERM/week5/config/sitl_gazebo_nocam.parm
+
+JSON received:
+	timestamp
+	imu: gyro
+	imu: accel_body
+	position
+	quaternion
+	velocity
+	no_time_sync
+	no_lockstep
+
+Forcing use_time_sync=0
+bind port 5862 for SERIAL1
+SERIAL1 on TCP port 5862
+bind port 5863 for SERIAL2
+SERIAL2 on TCP port 5863
+validate_structures:536: Validating structures
+Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/week5/config/sitl_plnd_internal.parm,/home/nxd/INTERN_TERM/week5/config/sitl_gazebo_nocam.parm

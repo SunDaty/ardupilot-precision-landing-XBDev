@@ -1,0 +1,110 @@
+[2026-12-22 15:58:11.687] [INFO] ==========================================================================
+[2026-12-22 15:58:11.687] [INFO]  WEEK 5 PRECISION LANDING APP — CASE: gui_forward (mode=synthetic)
+[2026-12-22 15:58:11.687] [INFO]  StartNED=(-2.50, 0.00) m | PadNED=(0.00, 0.00) m | Alt=8.0 m | CutAlt=-1.0 m | StrictOverride=1
+[2026-12-22 15:58:11.687] [INFO] ==========================================================================
+[2026-12-22 15:58:11.687] [INFO] [UDP] Đang lắng nghe MAVLink 2 trên 0.0.0.0:14551
+[2026-12-22 15:58:11.687] [STAGE] [0] Đang chờ kết nối HEARTBEAT từ ArduCopter SITL...
+[2026-12-22 15:58:12.045] [INFO] [HEARTBEAT] Đã kết nối Autopilot (sys=1, comp=1) tại 127.0.0.1:39957
+[2026-12-22 15:58:12.052] [STAGE] [1] Đang chờ GPS 3D Fix, EKF hội tụ và xác nhận tham số...
+[2026-12-22 15:58:12.055] [PARAM] SITL xác nhận PLND_STRICT = 1
+[2026-12-22 15:58:13.147] [ACK] CMD_410 -> FAILED
+[2026-12-22 15:58:14.810] [SITL] GPS 1: probing for u-blox at 230400 baud
+[2026-12-22 15:58:14.827] [SITL] GPS 1: detected u-blox
+[2026-12-22 15:58:15.148] [ACK] CMD_410 -> FAILED
+[2026-12-22 15:58:17.156] [ACK] CMD_410 -> FAILED
+[2026-12-22 15:58:19.168] [ACK] CMD_410 -> FAILED
+[2026-12-22 15:58:21.174] [ACK] CMD_410 -> FAILED
+[2026-12-22 15:58:23.174] [ACK] CMD_410 -> FAILED
+[2026-12-22 15:58:25.026] [SITL] EKF3 IMU0 origin set
+[2026-12-22 15:58:25.049] [SITL] Field Elevation Set: 584m
+[2026-12-22 15:58:25.216] [SITL] EKF3 IMU1 origin set
+[2026-12-22 15:58:35.451] [SITL] PreArm: Fence enabled, need position estimate
+[2026-12-22 15:58:46.632] [SITL] EKF3 IMU0 is using GPS
+[2026-12-22 15:58:46.633] [SITL] EKF3 IMU1 is using GPS
+[2026-12-22 15:58:46.908] [INFO] EKF & GPS sẵn sàng (fix=6, sats=10, rf=0.00 m)
+[2026-12-22 15:58:46.908] [STAGE] [2] Chuyển sang chế độ GUIDED...
+[2026-12-22 15:58:46.962] [ACK] MAV_CMD_DO_SET_MODE -> ACCEPTED
+[2026-12-22 15:58:46.963] [HEARTBEAT] Đổi Flight Mode: STABILIZE -> GUIDED
+[2026-12-22 15:58:47.008] [STAGE] [3] Gửi lệnh ARM động cơ...
+[2026-12-22 15:58:47.067] [ACK] MAV_CMD_COMPONENT_ARM_DISARM -> ACCEPTED
+[2026-12-22 15:58:47.071] [SITL] Arming motors
+[2026-12-22 15:58:48.049] [HEARTBEAT] Trạng thái động cơ: ARMED
+[2026-12-22 15:58:48.058] [STAGE] [4] Cất cánh (TAKEOFF) lên độ cao 8.0 m...
+[2026-12-22 15:58:48.113] [ACK] MAV_CMD_NAV_TAKEOFF -> ACCEPTED
+[2026-12-22 15:58:52.797] [SITL] EKF3 IMU1 MAG0 in-flight yaw alignment complete
+[2026-12-22 15:58:52.798] [SITL] EKF3 IMU0 MAG0 in-flight yaw alignment complete
+[2026-12-22 15:58:55.158] [INFO] Đã đạt độ cao cất cánh: Alt = 7.58 m
+[2026-12-22 15:58:55.158] [STAGE] [5] Bay tiếp cận điểm lệch tâm trước khi hạ cánh: North=-2.50 m, East=0.00 m, Alt=8.0 m
+[2026-12-22 15:58:55.308] [TRACK] [Mode=GUIDED | Stream=OFF] NED=(0.02, -0.02, Alt=7.58 m) | Vd=-0.92 m/s | ErrXY=0.03 m
+[2026-12-22 15:58:55.808] [TRACK] [Mode=GUIDED | Stream=OFF] NED=(0.00, -0.02, Alt=7.91 m) | Vd=-0.42 m/s | ErrXY=0.02 m
+[2026-12-22 15:58:56.307] [TRACK] [Mode=GUIDED | Stream=OFF] NED=(-0.31, -0.03, Alt=8.00 m) | Vd=0.01 m/s | ErrXY=0.31 m
+[2026-12-22 15:58:56.807] [TRACK] [Mode=GUIDED | Stream=OFF] NED=(-1.22, -0.02, Alt=7.97 m) | Vd=0.04 m/s | ErrXY=1.22 m
+[2026-12-22 15:58:57.308] [TRACK] [Mode=GUIDED | Stream=OFF] NED=(-2.16, -0.01, Alt=7.95 m) | Vd=-0.01 m/s | ErrXY=2.16 m
+[2026-12-22 15:58:57.658] [INFO] Đã ổn định tại vị trí lệch tâm: Pos=(N=-2.51, E=-0.01, Alt=7.95 m), Yaw=0.0 deg
+[2026-12-22 15:58:57.658] [STAGE] [6] Bắt đầu phát luồng LANDING_TARGET (Synthetic Target, MAV_FRAME_BODY_FRD) để EKF khóa mục tiêu...
+[2026-12-22 15:58:57.712] [PRECLAND] PrecLand: Target Found
+[2026-12-22 15:58:57.807] [TRACK] [Mode=GUIDED] NED=(-2.51, -0.01, Alt=7.95 m) | ErrXY=2.51 m | FRD_tx=(Xf=3.48, Yr=0.01, Zd=7.58 m)
+[2026-12-22 15:58:58.308] [TRACK] [Mode=GUIDED] NED=(-2.53, -0.01, Alt=7.96 m) | ErrXY=2.53 m | FRD_tx=(Xf=2.50, Yr=0.05, Zd=7.97 m)
+[2026-12-22 15:58:58.807] [TRACK] [Mode=GUIDED] NED=(-2.52, -0.02, Alt=7.97 m) | ErrXY=2.52 m | FRD_tx=(Xf=2.37, Yr=0.08, Zd=8.02 m)
+[2026-12-22 15:58:59.307] [TRACK] [Mode=GUIDED] NED=(-2.53, -0.03, Alt=7.98 m) | ErrXY=2.53 m | FRD_tx=(Xf=2.48, Yr=0.09, Zd=8.00 m)
+[2026-12-22 15:58:59.718] [PRECLAND] PrecLand: Init Complete
+[2026-12-22 15:58:59.757] [BODY_FRD] Vector mục tiêu chuẩn hóa lúc bắt đầu LAND (hệ BODY_FRD): X_Fwd=2.53 m, Y_Right=0.06 m, Z_Down=7.99 m, distance=8.38 m (position_valid=1)
+[2026-12-22 15:58:59.757] [STAGE] [7] Chuyển sang chế độ LAND — bắt đầu quá trình Hạ cánh Chính xác!
+[2026-12-22 15:58:59.812] [ACK] MAV_CMD_DO_SET_MODE -> ACCEPTED
+[2026-12-22 15:58:59.812] [HEARTBEAT] Đổi Flight Mode: GUIDED -> LAND
+[2026-12-22 15:58:59.857] [STAGE] [8] Đang theo dõi quỹ đạo bám mục tiêu trong LAND mode...
+[2026-12-22 15:59:00.308] [TRACK] [Mode=LAND] NED=(-2.54, -0.02, Alt=7.99 m) | ErrXY=2.54 m | FRD_tx=(Xf=3.13, Yr=0.05, Zd=7.77 m)
+[2026-12-22 15:59:00.808] [TRACK] [Mode=LAND] NED=(-2.30, -0.02, Alt=7.90 m) | ErrXY=2.30 m | FRD_tx=(Xf=4.81, Yr=0.05, Zd=6.67 m)
+[2026-12-22 15:59:01.308] [TRACK] [Mode=LAND] NED=(-1.48, -0.02, Alt=7.65 m) | ErrXY=1.48 m | FRD_tx=(Xf=2.16, Yr=0.05, Zd=7.49 m)
+[2026-12-22 15:59:01.808] [TRACK] [Mode=LAND] NED=(-0.56, -0.02, Alt=7.38 m) | ErrXY=0.56 m | FRD_tx=(Xf=-0.05, Yr=0.06, Zd=7.40 m)
+[2026-12-22 15:59:02.308] [TRACK] [Mode=LAND] NED=(0.09, -0.02, Alt=7.12 m) | ErrXY=0.09 m | FRD_tx=(Xf=-1.00, Yr=0.05, Zd=7.05 m)
+[2026-12-22 15:59:02.808] [TRACK] [Mode=LAND] NED=(0.37, -0.02, Alt=6.87 m) | ErrXY=0.37 m | FRD_tx=(Xf=-1.19, Yr=0.04, Zd=6.78 m)
+[2026-12-22 15:59:03.308] [TRACK] [Mode=LAND] NED=(0.36, -0.01, Alt=6.63 m) | ErrXY=0.36 m | FRD_tx=(Xf=-0.89, Yr=0.02, Zd=6.58 m)
+[2026-12-22 15:59:03.808] [TRACK] [Mode=LAND] NED=(0.18, -0.00, Alt=6.39 m) | ErrXY=0.18 m | FRD_tx=(Xf=-0.33, Yr=0.02, Zd=6.38 m)
+[2026-12-22 15:59:04.308] [TRACK] [Mode=LAND] NED=(-0.01, 0.00, Alt=6.14 m) | ErrXY=0.01 m | FRD_tx=(Xf=0.22, Yr=0.01, Zd=6.14 m)
+[2026-12-22 15:59:04.808] [TRACK] [Mode=LAND] NED=(-0.11, -0.00, Alt=5.89 m) | ErrXY=0.11 m | FRD_tx=(Xf=0.36, Yr=0.02, Zd=5.88 m)
+[2026-12-22 15:59:05.307] [TRACK] [Mode=LAND] NED=(-0.10, -0.01, Alt=5.64 m) | ErrXY=0.10 m | FRD_tx=(Xf=0.30, Yr=0.03, Zd=5.63 m)
+[2026-12-22 15:59:05.808] [TRACK] [Mode=LAND] NED=(-0.01, -0.02, Alt=5.39 m) | ErrXY=0.02 m | FRD_tx=(Xf=0.01, Yr=0.04, Zd=5.39 m)
+[2026-12-22 15:59:06.308] [TRACK] [Mode=LAND] NED=(0.07, -0.03, Alt=5.14 m) | ErrXY=0.07 m | FRD_tx=(Xf=-0.20, Yr=0.05, Zd=5.14 m)
+[2026-12-22 15:59:06.808] [TRACK] [Mode=LAND] NED=(0.09, -0.03, Alt=4.89 m) | ErrXY=0.10 m | FRD_tx=(Xf=-0.20, Yr=0.06, Zd=4.89 m)
+[2026-12-22 15:59:07.308] [TRACK] [Mode=LAND] NED=(0.06, -0.03, Alt=4.64 m) | ErrXY=0.07 m | FRD_tx=(Xf=-0.12, Yr=0.05, Zd=4.64 m)
+[2026-12-22 15:59:07.808] [TRACK] [Mode=LAND] NED=(0.02, -0.02, Alt=4.39 m) | ErrXY=0.03 m | FRD_tx=(Xf=-0.00, Yr=0.04, Zd=4.39 m)
+[2026-12-22 15:59:08.308] [TRACK] [Mode=LAND] NED=(-0.01, -0.02, Alt=4.14 m) | ErrXY=0.02 m | FRD_tx=(Xf=0.04, Yr=0.02, Zd=4.14 m)
+[2026-12-22 15:59:08.808] [TRACK] [Mode=LAND] NED=(-0.00, -0.02, Alt=3.89 m) | ErrXY=0.02 m | FRD_tx=(Xf=0.03, Yr=0.02, Zd=3.89 m)
+[2026-12-22 15:59:09.308] [TRACK] [Mode=LAND] NED=(0.01, -0.02, Alt=3.64 m) | ErrXY=0.02 m | FRD_tx=(Xf=-0.02, Yr=0.03, Zd=3.64 m)
+[2026-12-22 15:59:09.808] [TRACK] [Mode=LAND] NED=(0.03, -0.01, Alt=3.39 m) | ErrXY=0.03 m | FRD_tx=(Xf=-0.05, Yr=0.03, Zd=3.39 m)
+[2026-12-22 15:59:10.308] [TRACK] [Mode=LAND] NED=(0.03, -0.01, Alt=3.14 m) | ErrXY=0.03 m | FRD_tx=(Xf=-0.05, Yr=0.02, Zd=3.14 m)
+[2026-12-22 15:59:10.808] [TRACK] [Mode=LAND] NED=(0.02, -0.01, Alt=2.89 m) | ErrXY=0.03 m | FRD_tx=(Xf=-0.03, Yr=0.01, Zd=2.89 m)
+[2026-12-22 15:59:11.308] [TRACK] [Mode=LAND] NED=(0.02, -0.01, Alt=2.64 m) | ErrXY=0.02 m | FRD_tx=(Xf=-0.02, Yr=0.01, Zd=2.64 m)
+[2026-12-22 15:59:11.808] [TRACK] [Mode=LAND] NED=(0.02, -0.01, Alt=2.39 m) | ErrXY=0.02 m | FRD_tx=(Xf=-0.02, Yr=0.01, Zd=2.39 m)
+[2026-12-22 15:59:12.308] [TRACK] [Mode=LAND] NED=(0.02, -0.01, Alt=2.14 m) | ErrXY=0.02 m | FRD_tx=(Xf=-0.03, Yr=0.01, Zd=2.14 m)
+[2026-12-22 15:59:12.808] [TRACK] [Mode=LAND] NED=(0.02, -0.01, Alt=1.89 m) | ErrXY=0.02 m | FRD_tx=(Xf=-0.03, Yr=0.02, Zd=1.89 m)
+[2026-12-22 15:59:13.308] [TRACK] [Mode=LAND] NED=(0.02, -0.01, Alt=1.68 m) | ErrXY=0.02 m | FRD_tx=(Xf=-0.02, Yr=0.01, Zd=1.68 m)
+[2026-12-22 15:59:13.808] [TRACK] [Mode=LAND] NED=(0.02, -0.01, Alt=1.56 m) | ErrXY=0.02 m | FRD_tx=(Xf=-0.02, Yr=0.01, Zd=1.56 m)
+[2026-12-22 15:59:14.308] [TRACK] [Mode=LAND] NED=(0.01, -0.01, Alt=1.47 m) | ErrXY=0.02 m | FRD_tx=(Xf=-0.02, Yr=0.01, Zd=1.47 m)
+[2026-12-22 15:59:14.808] [TRACK] [Mode=LAND] NED=(0.01, -0.01, Alt=1.36 m) | ErrXY=0.01 m | FRD_tx=(Xf=-0.01, Yr=0.01, Zd=1.36 m)
+[2026-12-22 15:59:15.308] [TRACK] [Mode=LAND] NED=(0.01, -0.01, Alt=1.25 m) | ErrXY=0.01 m | FRD_tx=(Xf=-0.01, Yr=0.02, Zd=1.25 m)
+[2026-12-22 15:59:15.808] [TRACK] [Mode=LAND] NED=(0.01, -0.01, Alt=1.13 m) | ErrXY=0.02 m | FRD_tx=(Xf=-0.01, Yr=0.02, Zd=1.13 m)
+[2026-12-22 15:59:16.308] [TRACK] [Mode=LAND] NED=(0.01, -0.01, Alt=1.01 m) | ErrXY=0.02 m | FRD_tx=(Xf=-0.01, Yr=0.01, Zd=1.01 m)
+[2026-12-22 15:59:16.808] [TRACK] [Mode=LAND] NED=(0.01, -0.01, Alt=0.90 m) | ErrXY=0.02 m | FRD_tx=(Xf=-0.01, Yr=0.01, Zd=0.90 m)
+[2026-12-22 15:59:17.307] [TRACK] [Mode=LAND] NED=(0.02, -0.01, Alt=0.79 m) | ErrXY=0.02 m | FRD_tx=(Xf=-0.02, Yr=0.01, Zd=0.79 m)
+[2026-12-22 15:59:17.808] [TRACK] [Mode=LAND] NED=(0.02, -0.01, Alt=0.68 m) | ErrXY=0.02 m | FRD_tx=(Xf=-0.02, Yr=0.01, Zd=0.68 m)
+[2026-12-22 15:59:18.308] [TRACK] [Mode=LAND] NED=(0.02, -0.01, Alt=0.57 m) | ErrXY=0.02 m | FRD_tx=(Xf=-0.02, Yr=0.01, Zd=0.57 m)
+[2026-12-22 15:59:18.808] [TRACK] [Mode=LAND] NED=(0.02, -0.01, Alt=0.46 m) | ErrXY=0.02 m | FRD_tx=(Xf=-0.02, Yr=0.01, Zd=0.46 m)
+[2026-12-22 15:59:19.308] [TRACK] [Mode=LAND] NED=(0.02, -0.01, Alt=0.36 m) | ErrXY=0.02 m | FRD_tx=(Xf=-0.02, Yr=0.01, Zd=0.36 m)
+[2026-12-22 15:59:19.808] [TRACK] [Mode=LAND] NED=(0.02, -0.01, Alt=0.25 m) | ErrXY=0.02 m | FRD_tx=(Xf=-0.02, Yr=0.01, Zd=0.25 m)
+[2026-12-22 15:59:20.237] [SITL] SIM Hit ground at 0.518620 m/s
+[2026-12-22 15:59:20.308] [TRACK] [Mode=LAND | Stream=OFF] NED=(0.02, -0.01, Alt=0.05 m) | Vd=0.50 m/s | ErrXY=0.02 m
+[2026-12-22 15:59:20.808] [TRACK] [Mode=LAND | Stream=OFF] NED=(0.02, -0.01, Alt=-0.02 m) | Vd=-0.07 m/s | ErrXY=0.02 m
+[2026-12-22 15:59:21.308] [TRACK] [Mode=LAND | Stream=OFF] NED=(0.02, -0.01, Alt=-0.02 m) | Vd=-0.00 m/s | ErrXY=0.02 m
+[2026-12-22 15:59:21.808] [TRACK] [Mode=LAND | Stream=OFF] NED=(0.02, -0.01, Alt=-0.02 m) | Vd=0.00 m/s | ErrXY=0.02 m
+[2026-12-22 15:59:22.135] [PRECLAND] PrecLand: Target Lost
+[2026-12-22 15:59:22.301] [SITL] Disarming motors
+[2026-12-22 15:59:22.307] [TRACK] [Mode=LAND | Stream=OFF] NED=(0.02, -0.01, Alt=-0.02 m) | Vd=0.00 m/s | ErrXY=0.02 m
+[2026-12-22 15:59:22.808] [TRACK] [Mode=LAND | Stream=OFF] NED=(0.02, -0.01, Alt=-0.02 m) | Vd=0.00 m/s | ErrXY=0.03 m
+[2026-12-22 15:59:23.052] [HEARTBEAT] Trạng thái động cơ: DISARMED
+[2026-12-22 15:59:23.058] [RESULT] ==========================================================================
+[2026-12-22 15:59:23.058] [RESULT]  KẾT QUẢ CA KIỂM THỬ [gui_forward]: LANDED_DISARMED (Thời gian: 71.4 s)
+[2026-12-22 15:59:23.058] [RESULT]  Vị trí cuối: North=0.022 m, East=-0.012 m, Alt=-0.01 m | Sai số ngang e_xy = 0.025 m (PASS <= 0.30m)
+[2026-12-22 15:59:23.058] [RESULT]  Gói LANDING_TARGET gửi: 449 | Events: Found=YES, InitOK=YES, Lost=YES, Retry=NO, Failsafe=NO
+[2026-12-22 15:59:23.058] [RESULT] ==========================================================================

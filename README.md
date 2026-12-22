@@ -17,7 +17,7 @@ Tài liệu kiến trúc hệ thống, luồng dữ liệu thời gian thực & 
 - **ArduPilot SITL**: `~/ardupilot` (đã build `build/sitl/bin/arducopter` và header MAVLink v2.0 C tại `build/sitl/libraries/GCS_MAVLink/include/mavlink/v2.0`).
 - **Python & GCS**: Python 3, `pymavlink`, `MAVProxy` (`~/.local/bin/mavproxy.py`).
 - **C++/Qt**: `build-essential`, `cmake >= 3.16`, `qt6-base-dev` *(hoặc tương thích ngược `qtbase5-dev` — môi trường hiện tại dùng Qt `5.15.3`)*.
-- **OpenCV & Gazebo Sim 8** *(chỉ cần cho Tuần 6 và tùy chọn `--gazebo` ở Tuần 1–2)*: `libopencv-dev` (`4.5.4`, gồm `core`, `imgproc`, `calib3d`, `aruco`, `videoio`, `imgcodecs`, `highgui`), Gazebo Sim `8.15.0`, `~/ardupilot_gazebo`, `gz-transport13` (`13.6.0`), `gz-msgs10` (`10.4.0`).
+- **OpenCV & Gazebo Sim 8** *(chỉ cần cho Tuần 6 và tùy chọn `--gazebo` ở Tuần 1–2, Tuần 5)*: `libopencv-dev` (`4.5.4`, gồm `core`, `imgproc`, `calib3d`, `aruco`, `videoio`, `imgcodecs`, `highgui`), Gazebo Sim `8.15.0`, `~/ardupilot_gazebo`, `gz-transport13` (`13.6.0`), `gz-msgs10` (`10.4.0`).
 
 ---
 
@@ -118,9 +118,13 @@ cmake -S /home/nxd/INTERN_TERM/week5/app -B /home/nxd/INTERN_TERM/week5/app/buil
 cmake --build /home/nxd/INTERN_TERM/week5/app/build -j$(nproc)
 ctest --test-dir /home/nxd/INTERN_TERM/week5/app/build --output-on-failure
 
-/home/nxd/INTERN_TERM/week5/scripts/run_week5_internal.sh --headless   # Tuần 5A (PLND_TYPE=4)
-/home/nxd/INTERN_TERM/week5/scripts/run_week5_synthetic.sh --suite     # Tuần 5B (7 ca PLND_TYPE=1)
+/home/nxd/INTERN_TERM/week5/scripts/run_week5_internal.sh --headless   # Tuần 5A (PLND_TYPE=4, SITL thuần)
+/home/nxd/INTERN_TERM/week5/scripts/run_week5_synthetic.sh --suite     # Tuần 5B (7 ca PLND_TYPE=1, SITL thuần)
+
+# Quan sát trực tiếp drone Iris KHÔNG camera hạ cánh trên bãi đáp chữ H trong Gazebo 3D (không cần MAVProxy Console/Map):
+/home/nxd/INTERN_TERM/week5/scripts/run_week5_synthetic.sh --gazebo forward      # hoặc: backward | right | left | cut_strict0 | cut_strict1 | cut_strict2
 ```
+*(Ghi chú: chế độ `--gazebo` dùng Tuần 5B `PLND_TYPE=1` + `iris_with_ardupilot` không camera; Tuần 5A `PLND_TYPE=4` chỉ chạy trên SITL `--model quad` vì `SIM_JSON.cpp` của ArduPilot không gọi `SIM_Precland::update()`.)*
 
 - **Unit Test (`ctest`)**: `SyntheticTargetBodyFRDTest` **PASS (`0.01 s`)** (thuần Qt `5.15.3` + MAVLink v2.0 C, **0 phụ thuộc OpenCV/Gazebo**).
 - **Kết quả thực tế — 8 kịch bản SITL** (trích nguyên văn [week5/logs/week5_summary.csv](./week5/logs/week5_summary.csv)):

@@ -41,8 +41,7 @@ Unloading module output
 Unloading module adsb
 Unloading module layout
 Unloading module console
-Detected vehicle 1:1 on link 0
-STABILIZE> Unloading module map
+Unloading module map
 Unloading module graph
 SIM_VEHICLE: Start
 SIM_VEHICLE: Killing tasks

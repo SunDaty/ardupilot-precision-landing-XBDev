@@ -1,37 +1,80 @@
-[2026-12-10 00:04:43.312] [INFO] ======================================================================
-[2026-12-10 00:04:43.313] [INFO]  ỨNG DỤNG GIÁM SÁT C++/Qt CHO LUA SCRIPTING TUẦN 4 (CHỈ LẮNG NGHE)
-[2026-12-10 00:04:43.313] [INFO]  UDP Port=14551 | Qt=5.15.3 | Không gửi lệnh bay — 100%% do Lua điều khiển
-[2026-12-10 00:04:43.313] [INFO] ======================================================================
-[2026-12-10 00:04:44.260] [INFO] [HEARTBEAT] Đã kết nối SITL tại 127.0.0.1:52854 (sys=1, comp=1)
-[2026-12-10 00:04:44.260] [HEARTBEAT] Trạng thái ban đầu: mode=GUIDED (4), armed=FALSE
-[2026-12-10 00:05:17.715] [SITL] Arming motors
-[2026-12-10 00:05:18.261] [HEARTBEAT] Trạng thái Arm thay đổi: ARMED
-[2026-12-10 00:05:19.199] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=-0.89 m, Y=0.06 m, Alt=-0.01 m) | Peak=(MaxX=0.00 m, MaxAlt=0.00 m)
-[2026-12-10 00:05:22.198] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=-0.89 m, Y=0.06 m, Alt=-0.01 m) | Peak=(MaxX=0.00 m, MaxAlt=0.00 m)
-[2026-12-10 00:05:25.199] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=-0.89 m, Y=0.06 m, Alt=-0.01 m) | Peak=(MaxX=0.00 m, MaxAlt=0.00 m)
-[2026-12-10 00:05:27.666] [SITL] Disarming motors
-[2026-12-10 00:05:28.198] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=-0.89 m, Y=0.06 m, Alt=-0.01 m) | Peak=(MaxX=0.00 m, MaxAlt=0.00 m)
-[2026-12-10 00:05:28.262] [HEARTBEAT] Trạng thái Arm thay đổi: DISARMED
-[2026-12-10 00:05:46.826] [SITL] Arming motors
-[2026-12-10 00:05:47.266] [HEARTBEAT] Trạng thái Arm thay đổi: ARMED
-[2026-12-10 00:05:49.199] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=-0.89 m, Y=0.06 m, Alt=-0.01 m) | Peak=(MaxX=0.00 m, MaxAlt=0.00 m)
-[2026-12-10 00:05:52.199] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=-0.89 m, Y=0.06 m, Alt=-0.01 m) | Peak=(MaxX=0.00 m, MaxAlt=0.00 m)
-[2026-12-10 00:05:55.199] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=-0.89 m, Y=0.06 m, Alt=-0.01 m) | Peak=(MaxX=0.00 m, MaxAlt=0.00 m)
-[2026-12-10 00:05:56.766] [SITL] Disarming motors
-[2026-12-10 00:05:57.268] [HEARTBEAT] Trạng thái Arm thay đổi: DISARMED
-[2026-12-10 00:06:40.228] [SITL] Flight plan received
-[2026-12-10 00:07:14.273] [HEARTBEAT] Trạng thái Arm thay đổi: ARMED
-[2026-12-10 00:07:14.277] [SITL] Arming motors
-[2026-12-10 00:07:16.198] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=-0.89 m, Y=0.06 m, Alt=-0.01 m) | Peak=(MaxX=0.00 m, MaxAlt=0.00 m)
-[2026-12-10 00:07:19.198] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=-0.89 m, Y=0.06 m, Alt=-0.01 m) | Peak=(MaxX=0.00 m, MaxAlt=0.00 m)
-[2026-12-10 00:07:22.199] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=-0.89 m, Y=0.06 m, Alt=0.33 m) | Peak=(MaxX=0.00 m, MaxAlt=0.33 m)
-[2026-12-10 00:07:23.615] [SITL] EKF3 IMU1 MAG0 in-flight yaw alignment complete
-[2026-12-10 00:07:23.622] [SITL] EKF3 IMU0 MAG0 in-flight yaw alignment complete
-[2026-12-10 00:07:25.199] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=-0.88 m, Y=0.05 m, Alt=6.60 m) | Peak=(MaxX=0.00 m, MaxAlt=6.60 m)
-[2026-12-10 00:07:28.199] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=-0.88 m, Y=0.05 m, Alt=9.99 m) | Peak=(MaxX=0.00 m, MaxAlt=10.01 m)
-[2026-12-10 00:07:31.199] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=-0.88 m, Y=0.05 m, Alt=9.97 m) | Peak=(MaxX=0.00 m, MaxAlt=10.01 m)
-[2026-12-10 00:07:34.198] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=-0.88 m, Y=0.05 m, Alt=9.99 m) | Peak=(MaxX=0.00 m, MaxAlt=10.01 m)
-[2026-12-10 00:07:37.199] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=-0.88 m, Y=0.05 m, Alt=9.99 m) | Peak=(MaxX=0.00 m, MaxAlt=10.01 m)
-[2026-12-10 00:07:40.198] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=-0.88 m, Y=0.05 m, Alt=9.99 m) | Peak=(MaxX=0.00 m, MaxAlt=10.01 m)
-[2026-12-10 00:07:43.198] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=-0.89 m, Y=0.05 m, Alt=9.99 m) | Peak=(MaxX=0.00 m, MaxAlt=10.01 m)
-[2026-12-10 00:07:44.198] [ERROR] Quá thời gian giám sát (180.0 s) mà Lua chưa hoàn thành!
+[2026-12-22 15:08:45.209] [INFO] ======================================================================
+[2026-12-22 15:08:45.209] [INFO]  ỨNG DỤNG GIÁM SÁT C++/Qt CHO LUA SCRIPTING TUẦN 4 (CHỈ LẮNG NGHE)
+[2026-12-22 15:08:45.209] [INFO]  UDP Port=14551 | Qt=5.15.3 | Không gửi lệnh bay — 100%% do Lua điều khiển
+[2026-12-22 15:08:45.209] [INFO] ======================================================================
+[2026-12-22 15:08:45.550] [INFO] [HEARTBEAT] Đã kết nối SITL tại 127.0.0.1:55535 (sys=1, comp=1)
+[2026-12-22 15:08:45.550] [HEARTBEAT] Trạng thái ban đầu: mode=LAND (9), armed=FALSE
+[2026-12-22 15:09:20.694] [PARAM_VALUE] SITL xác nhận tham số: XB_ALT = 20.00
+[2026-12-22 15:09:33.231] [PARAM_VALUE] SITL xác nhận tham số: XB_DIST = 50.00
+[2026-12-22 15:09:54.763] [SITL] Scripting: stopped
+[2026-12-22 15:09:55.760] [SITL] Scripting: restarted
+[2026-12-22 15:09:55.767] [LUA_GCS] [XB_LUA] Loaded! ALT=20.0m DIST=50.0m HOLD=2.0s
+[2026-12-22 15:09:56.764] [LUA_GCS] [XB_LUA] PreArm OK! ALT=20.0m DIST=50.0m HOLD=2.0s
+[2026-12-22 15:09:57.266] [HEARTBEAT] Lua tự chuyển mode: LAND (9) -> GUIDED (4)
+[2026-12-22 15:09:57.767] [LUA_GCS] [XB_LUA] Da chuyen sang mode GUIDED
+[2026-12-22 15:09:58.271] [SITL] Arming motors
+[2026-12-22 15:09:58.554] [HEARTBEAT] Trạng thái Arm thay đổi: ARMED
+[2026-12-22 15:09:58.764] [LUA_GCS] [XB_LUA] Dong co da ARMED!
+[2026-12-22 15:09:59.266] [LUA_GCS] [XB_LUA] Gui lenh Takeoff 20.0m
+[2026-12-22 15:10:00.269] [LUA_GCS] [XB_LUA] Takeoff Alt=-0.01m / 20.0m
+[2026-12-22 15:10:00.308] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=-0.28 m, Y=0.01 m, Alt=-0.01 m) | Peak=(MaxX=0.00 m, MaxAlt=0.00 m)
+[2026-12-22 15:10:02.275] [LUA_GCS] [XB_LUA] Takeoff Alt=0.14m / 20.0m
+[2026-12-22 15:10:03.308] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=-0.29 m, Y=0.02 m, Alt=1.07 m) | Peak=(MaxX=0.00 m, MaxAlt=1.07 m)
+[2026-12-22 15:10:03.995] [SITL] EKF3 IMU0 MAG0 in-flight yaw alignment complete
+[2026-12-22 15:10:04.006] [SITL] EKF3 IMU1 MAG0 in-flight yaw alignment complete
+[2026-12-22 15:10:04.275] [LUA_GCS] [XB_LUA] Takeoff Alt=3.56m / 20.0m
+[2026-12-22 15:10:06.282] [LUA_GCS] [XB_LUA] Takeoff Alt=8.61m / 20.0m
+[2026-12-22 15:10:06.307] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=-0.29 m, Y=0.03 m, Alt=8.05 m) | Peak=(MaxX=0.00 m, MaxAlt=8.05 m)
+[2026-12-22 15:10:08.287] [LUA_GCS] [XB_LUA] Takeoff Alt=13.59m / 20.0m
+[2026-12-22 15:10:09.307] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=-0.29 m, Y=0.02 m, Alt=15.51 m) | Peak=(MaxX=0.00 m, MaxAlt=15.51 m)
+[2026-12-22 15:10:10.294] [LUA_GCS] [XB_LUA] Takeoff Alt=18.38m / 20.0m
+[2026-12-22 15:10:11.297] [LUA_GCS] [XB_LUA] Alt=19.69m -> FlyNorth +50.0m
+[2026-12-22 15:10:12.300] [LUA_GCS] [XB_LUA] FlyNorth X=-0.25m, Alt=19.99m, Err=49.97m
+[2026-12-22 15:10:12.307] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=-0.28 m, Y=0.02 m, Alt=20.00 m) | Peak=(MaxX=0.00 m, MaxAlt=20.00 m)
+[2026-12-22 15:10:14.317] [LUA_GCS] [XB_LUA] FlyNorth X=5.55m, Alt=19.98m, Err=44.17m
+[2026-12-22 15:10:15.308] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=10.27 m, Y=0.01 m, Alt=19.99 m) | Peak=(MaxX=10.27 m, MaxAlt=20.00 m)
+[2026-12-22 15:10:16.318] [LUA_GCS] [XB_LUA] FlyNorth X=20.69m, Alt=20.00m, Err=29.03m
+[2026-12-22 15:10:18.307] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=36.61 m, Y=0.08 m, Alt=20.02 m) | Peak=(MaxX=36.61 m, MaxAlt=20.02 m)
+[2026-12-22 15:10:18.317] [LUA_GCS] [XB_LUA] FlyNorth X=38.66m, Alt=20.01m, Err=11.06m
+[2026-12-22 15:10:20.319] [LUA_GCS] [XB_LUA] FlyNorth X=49.27m, Alt=20.00m, Err=0.45m
+[2026-12-22 15:10:20.320] [LUA_GCS] [XB_LUA] Reached North X=49.27m -> Hold 2.0s
+[2026-12-22 15:10:21.307] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=50.36 m, Y=0.05 m, Alt=20.01 m) | Peak=(MaxX=50.36 m, MaxAlt=20.02 m)
+[2026-12-22 15:10:22.323] [LUA_GCS] [XB_LUA] Hold done -> Return Home (0, 0)
+[2026-12-22 15:10:24.307] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=49.02 m, Y=0.01 m, Alt=20.00 m) | Peak=(MaxX=50.44 m, MaxAlt=20.02 m)
+[2026-12-22 15:10:24.324] [LUA_GCS] [XB_LUA] Home X=48.27m Alt=20.01m Err=48.55m
+[2026-12-22 15:10:26.335] [LUA_GCS] [XB_LUA] Home X=37.25m Alt=20.01m Err=37.54m
+[2026-12-22 15:10:27.308] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=31.18 m, Y=-0.00 m, Alt=20.02 m) | Peak=(MaxX=50.44 m, MaxAlt=20.02 m)
+[2026-12-22 15:10:28.341] [LUA_GCS] [XB_LUA] Home X=19.26m Alt=20.02m Err=19.54m
+[2026-12-22 15:10:30.307] [TELEMETRY] [Mode=GUIDED | Armed=TRUE] Pos=(X=5.71 m, Y=0.02 m, Alt=20.00 m) | Peak=(MaxX=50.44 m, MaxAlt=20.03 m)
+[2026-12-22 15:10:30.341] [LUA_GCS] [XB_LUA] Home X=4.09m Alt=19.99m Err=4.37m
+[2026-12-22 15:10:31.344] [LUA_GCS] [XB_LUA] Home OK (X=0.14m) -> Mode LAND
+[2026-12-22 15:10:31.345] [HEARTBEAT] Lua tự chuyển mode: GUIDED (4) -> LAND (9)
+[2026-12-22 15:10:32.347] [LUA_GCS] [XB_LUA] Landing Alt=19.65m Armed=true
+[2026-12-22 15:10:33.307] [TELEMETRY] [Mode=LAND | Armed=TRUE] Pos=(X=-1.02 m, Y=-0.00 m, Alt=18.76 m) | Peak=(MaxX=50.44 m, MaxAlt=20.03 m)
+[2026-12-22 15:10:35.352] [LUA_GCS] [XB_LUA] Landing Alt=15.27m Armed=true
+[2026-12-22 15:10:36.307] [TELEMETRY] [Mode=LAND | Armed=TRUE] Pos=(X=-0.46 m, Y=0.07 m, Alt=14.22 m) | Peak=(MaxX=50.44 m, MaxAlt=20.03 m)
+[2026-12-22 15:10:38.363] [LUA_GCS] [XB_LUA] Landing Alt=10.83m Armed=true
+[2026-12-22 15:10:39.308] [TELEMETRY] [Mode=LAND | Armed=TRUE] Pos=(X=-0.37 m, Y=0.06 m, Alt=10.28 m) | Peak=(MaxX=50.44 m, MaxAlt=20.03 m)
+[2026-12-22 15:10:41.366] [LUA_GCS] [XB_LUA] Landing Alt=9.19m Armed=true
+[2026-12-22 15:10:42.308] [TELEMETRY] [Mode=LAND | Armed=TRUE] Pos=(X=-0.33 m, Y=0.05 m, Alt=8.84 m) | Peak=(MaxX=50.44 m, MaxAlt=20.03 m)
+[2026-12-22 15:10:44.376] [LUA_GCS] [XB_LUA] Landing Alt=7.67m Armed=true
+[2026-12-22 15:10:45.308] [TELEMETRY] [Mode=LAND | Armed=TRUE] Pos=(X=-0.31 m, Y=0.04 m, Alt=7.33 m) | Peak=(MaxX=50.44 m, MaxAlt=20.03 m)
+[2026-12-22 15:10:47.386] [LUA_GCS] [XB_LUA] Landing Alt=6.16m Armed=true
+[2026-12-22 15:10:48.308] [TELEMETRY] [Mode=LAND | Armed=TRUE] Pos=(X=-0.30 m, Y=0.05 m, Alt=5.83 m) | Peak=(MaxX=50.44 m, MaxAlt=20.03 m)
+[2026-12-22 15:10:50.396] [LUA_GCS] [XB_LUA] Landing Alt=4.66m Armed=true
+[2026-12-22 15:10:51.307] [TELEMETRY] [Mode=LAND | Armed=TRUE] Pos=(X=-0.30 m, Y=0.05 m, Alt=4.33 m) | Peak=(MaxX=50.44 m, MaxAlt=20.03 m)
+[2026-12-22 15:10:53.405] [LUA_GCS] [XB_LUA] Landing Alt=3.15m Armed=true
+[2026-12-22 15:10:54.308] [TELEMETRY] [Mode=LAND | Armed=TRUE] Pos=(X=-0.30 m, Y=0.04 m, Alt=2.83 m) | Peak=(MaxX=50.44 m, MaxAlt=20.03 m)
+[2026-12-22 15:10:56.413] [LUA_GCS] [XB_LUA] Landing Alt=1.65m Armed=true
+[2026-12-22 15:10:57.307] [TELEMETRY] [Mode=LAND | Armed=TRUE] Pos=(X=-0.30 m, Y=0.04 m, Alt=1.33 m) | Peak=(MaxX=50.44 m, MaxAlt=20.03 m)
+[2026-12-22 15:10:59.417] [LUA_GCS] [XB_LUA] Landing Alt=0.15m Armed=true
+[2026-12-22 15:10:59.749] [SITL] SIM Hit ground at 0.497429 m/s
+[2026-12-22 15:11:00.308] [TELEMETRY] [Mode=LAND | Armed=TRUE] Pos=(X=-0.29 m, Y=0.05 m, Alt=-0.03 m) | Peak=(MaxX=50.44 m, MaxAlt=20.03 m)
+[2026-12-22 15:11:01.861] [SITL] Disarming motors
+[2026-12-22 15:11:01.925] [LUA_GCS] [XB_LUA] MISSION COMPLETE! Alt=20.0m Dist=50.0m
+[2026-12-22 15:11:02.571] [HEARTBEAT] Trạng thái Arm thay đổi: DISARMED
+[2026-12-22 15:11:03.308] [INFO] ======================================================================
+[2026-12-22 15:11:03.308] [INFO]  XÁC NHẬN TỪ APP Qt: LUA SCRIPT ĐÃ TỰ HOÀN THÀNH NHIỆM VỤ (138.1 s)
+[2026-12-22 15:11:03.308] [INFO]  Thông báo Lua : [XB_LUA] MISSION COMPLETE! Alt=20.0m Dist=50.0m
+[2026-12-22 15:11:03.308] [INFO]  Đo đạc thực tế: Độ cao cực đại MaxAlt = 20.03 m | Quãng đường Bắc cực đại MaxNorthX = 50.44 m
+[2026-12-22 15:11:03.308] [INFO] ======================================================================
