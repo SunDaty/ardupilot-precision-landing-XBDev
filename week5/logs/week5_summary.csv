@@ -7,10 +7,3 @@ week5b_dir_backward,synthetic,2.50,0.00,-2.59,0.04,-1.0,1,LANDED_DISARMED,0.001,
 week5b_cut_strict0,synthetic,-2.00,0.00,2.01,0.06,5.5,0,LANDED_DISARMED,0.045,-0.038,0.059,-0.02,1,1,1,0,0,0.00
 week5b_cut_strict2,synthetic,-2.00,0.00,2.04,0.06,5.5,2,HOVER_HOLD_VERY_STRICT,0.085,-0.053,0.100,5.43,1,1,1,1,1,3.55
 week5b_cut_strict1,synthetic,-2.00,0.00,2.01,0.06,5.5,1,LANDED_DISARMED,0.088,-0.055,0.103,-0.01,1,1,1,1,1,3.56
-week5b_dir_right,synthetic,0.00,-2.50,-0.04,2.62,-1.0,1,LANDED_DISARMED,0.022,-0.002,0.022,-0.02,1,1,1,0,0,0.00
-week5b_dir_forward,synthetic,-2.50,0.00,2.55,0.06,-1.0,1,LANDED_DISARMED,0.022,-0.011,0.025,-0.02,1,1,1,0,0,0.00
-week5b_dir_backward,synthetic,2.50,0.00,-2.57,0.04,-1.0,1,LANDED_DISARMED,0.001,-0.002,0.002,-0.00,1,1,1,0,0,0.00
-week5b_dir_left,synthetic,0.00,2.50,-0.03,-2.51,-1.0,1,LANDED_DISARMED,-0.000,-0.002,0.002,-0.02,1,1,1,0,0,0.00
-week5b_cut_strict0,synthetic,-2.00,0.00,2.04,0.07,5.5,0,LANDED_DISARMED,0.045,-0.048,0.066,-0.04,1,1,1,0,0,0.00
-week5b_cut_strict2,synthetic,-2.00,0.00,2.01,0.06,5.5,2,HOVER_HOLD_VERY_STRICT,0.085,-0.057,0.102,5.45,1,1,1,1,1,3.56
-week5b_cut_strict1,synthetic,-2.00,0.00,2.04,0.07,5.5,1,LANDED_DISARMED,0.087,-0.055,0.103,-0.03,1,1,1,1,1,3.55

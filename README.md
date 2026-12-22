@@ -1,5 +1,7 @@
 # Intern ArduPilot XB Dev - Precision Landing
 
+Tài liệu kiến trúc hệ thống, luồng dữ liệu thời gian thực & hệ tọa độ: [ARCHITECTURE.md](./ARCHITECTURE.md).
+
 | WEEK | Skills | Output |
 | :--- | :--- | :--- |
 | **Tuần 1** | ArduCopter SITL, MAVProxy, Gazebo Sim 8 | Script [run_sitl.sh](./week1/run_sitl.sh) khởi chạy SITL thuần / kèm Gazebo |
@@ -34,7 +36,11 @@ gz sim -v4 -r iris_runway.sdf              # Terminal 1
 /home/nxd/INTERN_TERM/week1/run_sitl.sh --gazebo   # Terminal 2
 ```
 
-- **Kết quả**: Xác minh môi trường ArduCopter SITL + MAVProxy (và cầu nối JSON với Gazebo Sim 8), hoàn thành chu trình bay cơ bản `GUIDED -> ARM -> TAKEOFF 10m -> LAND`, nắm vững các Flight Modes cốt lõi (`STABILIZE`, `ALT_HOLD`, `LOITER`, `GUIDED`, `LAND`, `RTL`) và quy trình `Pre-Arm` / `EKF3`.
+- **Kết quả**: Xác minh môi trường ArduCopter SITL + MAVProxy (và cầu nối JSON với Gazebo Sim 8), hoàn thành chu trình bay cơ bản `GUIDED -> ARM -> TAKEOFF 10m -> CIRCLE (circle_radius 2000) -> LAND`, nắm vững các Flight Modes cốt lõi (`STABILIZE`, `ALT_HOLD`, `LOITER`, `GUIDED`, `CIRCLE`, `LAND`, `RTL`) và quy trình `Pre-Arm` / `EKF3`.
+
+![Lệnh điều khiển MAVProxy Tuần 1](./img/week1_cmd.png)
+
+![Quỹ đạo SITL chế độ Circle trên MAVProxy Map Tuần 1](./img/week1_sitl.png)
 
 ---
 
@@ -55,6 +61,8 @@ gz sim -v4 -r iris_runway.sdf              # Terminal 1
 | Góc 3 (Đông) | `(0.02, 19.98, 10.00 m)` | `(-0.22, 19.98, 10.00 m)` | **`0.24 m`** | `<= 1.00 m` |
 | Góc 4 (Home) | `(0.02, -0.02, 10.00 m)` | `(0.02, -0.26, 10.00 m)` | **`0.24 m`** | `<= 1.00 m` |
 | Hạ cánh (`LAND`) | `(0.00, 0.00, 0.00 m)` | `SIM Hit ground at 0.50 m/s`, `DISARMED` | `Alt = -0.00 m` | PASS |
+
+![Quỹ đạo bay hình vuông và Console MAVProxy Tuần 2](./img/week2_sitl.png)
 
 ---
 
@@ -93,6 +101,12 @@ gz sim -v4 -r iris_runway.sdf              # Terminal 1
 | Đo đạc từ `qt_lua_monitor` | `MaxAlt = 10.01 m`, `MaxNorthX = 15.34 m` | `MaxAlt = 16.01 m`, `MaxNorthX = 25.59 m` |
 | Vị trí hạ cánh & thời gian | `X = -0.27 m, Y = 0.01 m` (`87.1 s`) | `X = -0.32 m, Y = 0.02 m` (`98.0 s`) |
 | Thông báo Lua | `[XB_LUA] MISSION COMPLETE! Alt=10.0m Dist=15.0m` | `[XB_LUA] MISSION COMPLETE! Alt=16.0m Dist=25.0m` |
+
+- **Kiểm chứng đổi nóng tham số trực tiếp trên MAVProxy** (`param set XB_ALT 20 -> param set XB_DIST 50 -> scripting restart`): Drone tự cất cánh lên `20.0 m`, bay tiến tới Bắc đạt **`MaxX = 50.44 m, MaxAlt = 20.03 m`**, giữ vị trí `2.0 s`, tự quay về **`Home OK (X=0.14 m)`** và chuyển sang **`Mode LAND`**:
+
+![Lua Scripting bay tới Bắc 50m ở độ cao 20m](./img/week4_run.png)
+
+![Lua Scripting tự quay về Home và chuyển Mode LAND](./img/week4_return.png)
 
 ---
 

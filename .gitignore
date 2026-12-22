@@ -4,9 +4,11 @@
 *.a
 *.so
 
-# Tài liệu báo cáo & README riêng từng tuần (chỉ đọc local, không push lên GitHub)
+# Tài liệu báo cáo & ghi chú kiến thức từng tuần (chỉ đọc local, không push lên GitHub)
 *.docx
 ~$*.docx
+*.pdf
+docs/
 week*/README.md
 week*/*/README.md
 
