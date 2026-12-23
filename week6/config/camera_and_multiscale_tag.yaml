@@ -1,0 +1,46 @@
+%YAML:1.0
+---
+# =============================================================================
+# Cấu hình Bàn đáp Đa tỉ lệ 2 cấp cho Tuần 6 ở độ cao 25 m (camera 800x600)
+#   - Tag thô ID=1 (cạnh đen 1.60 m) tại (-1.30, 0.00): đạt 25.6 px ở 25 m
+#     => tâm đáp (0,0) cách tâm ID=1 một vector East = +1.30 m, North = 0.00 m
+#   - Tag tinh ID=0 (cạnh đen 0.40 m) tại (0.00, 0.00): ưu tiên khi H < ~6.5 m
+#   - Vùng giao thoa rộng 4.2 m (6.5 m -> 2.3 m), vẫn lọc sạch tag nhiễu ID=7
+# =============================================================================
+
+image_width: 800
+image_height: 600
+horizontal_fov_rad: 1.57079632679
+
+camera_matrix: !!opencv-matrix
+  rows: 3
+  cols: 3
+  dt: d
+  data: [ 400.0, 0.0, 400.0,
+          0.0, 400.0, 300.0,
+          0.0, 0.0, 1.0 ]
+
+dist_coeffs: !!opencv-matrix
+  rows: 1
+  cols: 5
+  dt: d
+  data: [ 0.0, 0.0, 0.0, 0.0, 0.0 ]
+
+dictionary: "DICT_APRILTAG_36h11"
+
+# Danh sách sắp theo thứ tự ưu tiên giảm dần: ID=0 (tinh) trước, ID=1 (thô) sau
+valid_tags:
+  - id: 0
+    size_m: 0.40
+    bullseye_offset_east_m: 0.0
+    bullseye_offset_north_m: 0.0
+  - id: 1
+    size_m: 1.60
+    bullseye_offset_east_m: 1.30
+    bullseye_offset_north_m: 0.0
+
+cam_offset_x_frd_m: 0.0
+cam_offset_y_frd_m: 0.0
+cam_offset_z_frd_m: 0.05
+
+gz_camera_topic: "/downward_camera/image"

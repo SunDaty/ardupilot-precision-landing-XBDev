@@ -6,7 +6,6 @@
 #include <QFileInfo>
 #include <QNetworkDatagram>
 
-#include <cstring>
 #include <iostream>
 
 LuaMonitorApp::LuaMonitorApp(const MonitorConfig &cfg, QObject *parent)
@@ -86,7 +85,7 @@ void LuaMonitorApp::onReadyRead() {
                                             .arg(m_remotePort)
                                             .arg(m_targetSysId)
                                             .arg(m_targetCompId));
-                        requestStreamsAndApplyParams();
+                        requestTelemetryStreams();
                     }
                 }
                 handleMessage(msg);
@@ -104,7 +103,7 @@ void LuaMonitorApp::sendMessage(const mavlink_message_t &msg) {
     m_socket->writeDatagram(reinterpret_cast<const char *>(buf), len, m_remoteAddr, m_remotePort);
 }
 
-void LuaMonitorApp::requestStreamsAndApplyParams() {
+void LuaMonitorApp::requestTelemetryStreams() {
     // Chỉ yêu cầu luồng vị trí LOCAL_POSITION_NED ở 10 Hz để đo độ cao & quãng đường thực tế
     mavlink_message_t msg{};
     mavlink_msg_command_long_pack(255, MAV_COMP_ID_ONBOARD_COMPUTER, &msg,
@@ -113,18 +112,6 @@ void LuaMonitorApp::requestStreamsAndApplyParams() {
                                   static_cast<float>(MAVLINK_MSG_ID_LOCAL_POSITION_NED),
                                   100000.0f, 0, 0, 0, 0, 0);
     sendMessage(msg);
-
-    for (const auto &kv : m_cfg.paramOverrides) {
-        char nameBuf[16] = {0};
-        const QByteArray utf = kv.first.toLatin1();
-        std::memcpy(nameBuf, utf.constData(), std::min<size_t>(utf.size(), sizeof(nameBuf)));
-        mavlink_message_t pmsg{};
-        mavlink_msg_param_set_pack(255, MAV_COMP_ID_ONBOARD_COMPUTER, &pmsg,
-                                   m_targetSysId, m_targetCompId,
-                                   nameBuf, kv.second, MAV_PARAM_TYPE_REAL32);
-        sendMessage(pmsg);
-        logLine("PARAM_SET", QString("Gửi MAVLink PARAM_SET: %1 = %2").arg(kv.first).arg(kv.second, 0, 'f', 2));
-    }
 }
 
 void LuaMonitorApp::handleMessage(const mavlink_message_t &msg) {

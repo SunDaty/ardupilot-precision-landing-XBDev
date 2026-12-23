@@ -1,0 +1,6 @@
+# Ghi đè nạp SAU copter.parm, gazebo-iris.parm và sitl_lua.parm cho Gazebo --model JSON
+# ArduPilotPlugin của iris_with_ardupilot không gửi trường rng[] nên tắt RNGFND1
+# để không chặn arming:pre_arm_checks() trong xb_guided_demo.lua.
+FRAME_CLASS 1
+FRAME_TYPE 1
+RNGFND1_TYPE 0

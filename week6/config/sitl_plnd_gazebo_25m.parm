@@ -1,0 +1,42 @@
+# =============================================================================
+# Cấu hình Tuần 6 độ cao 25 m: ArduCopter SITL + Gazebo Sim 8 (JSON)
+# Nạp SAU copter.parm và gazebo-iris.parm
+# =============================================================================
+FRAME_CLASS 1
+FRAME_TYPE 1
+
+PLND_ENABLED 1
+PLND_TYPE 1
+PLND_EST_TYPE 1
+PLND_LAG 0.04
+PLND_XY_DIST_MAX 2.5
+PLND_STRICT 1
+PLND_TIMEOUT 2.0
+PLND_RET_MAX 1
+PLND_RET_BEHAVE 0
+PLND_ALT_MIN 0
+PLND_ALT_MAX 0
+PLND_OPTIONS 0
+
+SIM_PLD_ENABLE 0
+RNGFND1_TYPE 0
+
+# Tốc độ tối ưu cho độ cao 25 m: leo nhanh, kéo ngang vừa phải để hạn chế góc nghiêng văng tag, hạ êm đoạn cuối
+WP_YAW_BEHAVIOR 0
+WPNAV_SPEED 350
+WPNAV_SPEED_UP 350
+WPNAV_SPEED_DN 150
+LAND_SPEED 40
+LAND_SPEED_HIGH 150
+DISARM_DELAY 10
+
+FENCE_ENABLE 1
+FENCE_TYPE 3
+FENCE_ALT_MAX 100
+FENCE_RADIUS 150
+SR0_POSITION 20
+SR0_EXTRA1 20
+SR0_EXT_STAT 10
+SR1_POSITION 20
+SR1_EXTRA1 20
+SR1_EXT_STAT 10

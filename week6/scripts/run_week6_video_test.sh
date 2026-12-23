@@ -22,9 +22,9 @@ if [[ ! -f "$VIDEO_FILE" ]]; then
   "$GEN_BIN" "$WEEK6_ROOT"
 fi
 
-UI_FLAG="--headless"
+EXTRA_ARGS=()
 if [[ "${1:-}" == "--gui" ]]; then
-  UI_FLAG="--gui"
+  EXTRA_ARGS+=(--gui)
 fi
 
 echo "[WEEK 6A] Chạy kiểm thử OpenCV AprilTag 36h11 + lọc sai ID + solvePnP trên video mẫu..."
@@ -34,5 +34,5 @@ echo "[WEEK 6A] Chạy kiểm thử OpenCV AprilTag 36h11 + lọc sai ID + solve
   --vision-config "$CFG_YAML" \
   --video-file "$VIDEO_FILE" \
   --save-snapshot "$SNAPSHOT" \
-  "$UI_FLAG" \
+  "${EXTRA_ARGS[@]}" \
   --log-file "$LOG_DIR/week6a_video_test.log"

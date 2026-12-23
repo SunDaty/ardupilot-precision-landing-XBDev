@@ -91,6 +91,7 @@ private:
     int m_validTagFrames = 0;
     int m_missingTagFrames = 0;
     int m_rejectedWrongIdTotal = 0;
+    int m_lastActiveTagId = -1;
 
     // Các cờ theo dõi sự kiện từ AC_PrecLand của ArduPilot
     bool m_sawTargetFound = false;

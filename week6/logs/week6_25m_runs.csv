@@ -1,0 +1,5 @@
+case_name,mode,start_north_m,start_east_m,init_frd_x_m,init_frd_y_m,cut_alt_m,plnd_strict,outcome,final_err_n_m,final_err_e_m,final_err_xy_m,final_alt_m,saw_found,saw_init,saw_lost,saw_retry,saw_failsafe,retry_climb_m,valid_frames,missing_frames,rejected_wrong_id,pass_030m
+week6_25m_rand_101_pos2_nw,gazebo,7.00,-6.50,0.00,0.00,-1.0,1,LANDED_DISARMED,0.000,0.000,0.000,0.19,1,1,1,0,0,0.00,720,145,94,PASS
+week6_25m_rand_202_pos4_sw,gazebo,-7.00,-6.50,0.00,0.00,-1.0,1,LANDED_DISARMED,0.000,0.000,0.000,0.19,1,1,1,0,0,0.00,707,153,95,PASS
+week6_25m_rand_1798015923_pos2_nw,gazebo,7.00,-6.50,0.00,0.00,-1.0,1,LANDED_DISARMED,0.000,0.000,0.000,0.19,1,1,1,0,0,0.00,723,298,91,PASS
+week6_25m_rand_1798016141_pos2_nw,gazebo,7.00,-6.50,0.00,0.00,-1.0,1,LANDED_DISARMED,0.000,0.000,0.000,0.19,1,1,1,0,0,0.00,697,160,89,PASS

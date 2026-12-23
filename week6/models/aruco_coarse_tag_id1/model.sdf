@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="aruco_coarse_tag_id1">
+    <static>true</static>
+    <link name="pad_link">
+      <!-- Đặt cao hơn mặt đất 2 mm để tránh Z-fighting, không gắn collision -->
+      <visual name="tag_visual">
+        <pose>0 0 0.002 0 0 0</pose>
+        <cast_shadows>false</cast_shadows>
+        <geometry>
+          <plane>
+            <normal>0 0 1</normal>
+            <!-- Texture 1600x1600 có marker 1280x1280 (tỷ lệ 0.80) => plane 2.00m cho cạnh đen đúng 1.600m -->
+            <size>2.00 2.00</size>
+          </plane>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://aruco_coarse_tag_id1/materials/textures/apriltag_36h11_id1.png</albedo_map>
+              <roughness>0.9</roughness>
+              <metalness>0.0</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

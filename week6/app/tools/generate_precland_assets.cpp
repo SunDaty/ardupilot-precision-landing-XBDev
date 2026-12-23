@@ -96,22 +96,27 @@ int main(int argc, char *argv[]) {
 
     auto dict = cv::aruco::getPredefinedDictionary(cv::aruco::DICT_APRILTAG_36h11);
 
-    // 1. Sinh 2 ảnh texture AprilTag cho Gazebo (tỷ lệ cạnh đen = 800/1000 = 0.80)
+    // 1. Sinh 3 ảnh texture AprilTag cho Gazebo (tỷ lệ cạnh đen = 0.80)
     //    - Pad chính ID=0 dùng plane 0.50m x 0.50m => cạnh đen đúng bằng 0.50 * 0.80 = 0.400m
+    //    - Tag tầm cao ID=1 dùng plane 2.00m x 2.00m => cạnh đen đúng bằng 2.00 * 0.80 = 1.600m (25.6 px ở 25 m)
     //    - Tag nhiễu ID=7 dùng plane 0.40m x 0.40m => cạnh đen = 0.320m
     const fs::path texDir0 = fs::path(rootDir) / "models/aruco_landing_pad/materials/textures";
+    const fs::path texDir1 = fs::path(rootDir) / "models/aruco_coarse_tag_id1/materials/textures";
     const fs::path texDir7 = fs::path(rootDir) / "models/distractor_tag_id7/materials/textures";
     const fs::path dataDir = fs::path(rootDir) / "data";
     fs::create_directories(texDir0);
+    fs::create_directories(texDir1);
     fs::create_directories(texDir7);
     fs::create_directories(dataDir);
 
     cv::Mat tex0 = makeTagTexture(dict, 0, 1000, 800);
+    cv::Mat tex1 = makeTagTexture(dict, 1, 1600, 1280);
     cv::Mat tex7 = makeTagTexture(dict, 7, 1000, 800);
 
     const std::string pathTex0 = (texDir0 / "apriltag_36h11_id0.png").string();
+    const std::string pathTex1 = (texDir1 / "apriltag_36h11_id1.png").string();
     const std::string pathTex7 = (texDir7 / "apriltag_36h11_id7.png").string();
-    if (!cv::imwrite(pathTex0, tex0) || !cv::imwrite(pathTex7, tex7)) {
+    if (!cv::imwrite(pathTex0, tex0) || !cv::imwrite(pathTex1, tex1) || !cv::imwrite(pathTex7, tex7)) {
         std::cerr << "[ERROR] Không thể ghi ảnh texture AprilTag!" << std::endl;
         return 1;
     }

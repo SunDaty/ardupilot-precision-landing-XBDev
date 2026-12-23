@@ -14,7 +14,7 @@ PARM_GZ_OVR="$WEEK5_ROOT/config/sitl_gazebo_nocam.parm"
 WORLD_FILE="$WEEK5_ROOT/worlds/week5_synthetic_world.sdf"
 LOG_DIR="$WEEK5_ROOT/logs"
 CSV_FILE="$LOG_DIR/week5_summary.csv"
-GZ_CSV_FILE="$LOG_DIR/week5_gazebo_smoke.csv"
+GZ_CSV_FILE="$LOG_DIR/week5_gazebo_runs.csv"
 START_LOC="-35.363262,149.165237,584,353"
 GZ_START_LOC="-35.363262,149.165237,584,0"
 
@@ -36,7 +36,7 @@ resolve_case() {
     cut_strict2) START_N=-2.0; START_E=0.0; ALT=9.0; CUT_ALT=5.5; STRICT_VAL=2 ;;
     *)
       echo "Ca không hợp lệ: '$CASE_KEY'"
-      echo "Hỗ trợ: forward | backward | right | left | cut_strict0 | cut_strict1 | cut_strict2"
+      echo "Hỗ trợ: random | forward | backward | right | left | cut_strict0 | cut_strict1 | cut_strict2"
       exit 1
       ;;
   esac
@@ -51,94 +51,84 @@ stop_gz_stack() {
   sleep 1
 }
 
+GZ_PID=""
+SITL_PID=""
+cleanup_gz() {
+  if [[ -n "${SITL_PID:-}" ]]; then
+    kill -TERM "$SITL_PID" 2>/dev/null || true
+  fi
+  if [[ -n "${GZ_PID:-}" ]]; then
+    kill -TERM -- -"$GZ_PID" 2>/dev/null || true
+  fi
+  sleep 1
+  if [[ -n "${SITL_PID:-}" ]]; then
+    kill -KILL "$SITL_PID" 2>/dev/null || true
+    wait "$SITL_PID" 2>/dev/null || true
+  fi
+  if [[ -n "${GZ_PID:-}" ]]; then
+    kill -KILL -- -"$GZ_PID" 2>/dev/null || true
+    wait "$GZ_PID" 2>/dev/null || true
+  fi
+  stop_gz_stack
+}
+
 run_gazebo_case() {
-  local UI_MODE="$1"   # gui | headless
+  local HEADLESS_FLAG="$1"
   local CASE_KEY="$2"
+  local CASE_TAG="$3"
   resolve_case "$CASE_KEY"
 
-  local GZ_PORT="${WEEK5_GZ_PORT:-14551}"
-  local WORK_DIR="$LOG_DIR/sitl_work_gz_5b_${CASE_KEY}"
+  local WORK_DIR="$LOG_DIR/sitl_work_gz_${CASE_TAG}"
   rm -rf "$WORK_DIR"
   mkdir -p "$WORK_DIR"
 
   stop_gz_stack
+  trap cleanup_gz EXIT
 
   local GZ_FLAGS="-r"
   local UI_LABEL="GUI"
-  if [[ "$UI_MODE" == "headless" ]]; then
+  if [[ "$HEADLESS_FLAG" -eq 1 ]]; then
     GZ_FLAGS="-s -r"
     UI_LABEL="HEADLESS"
   fi
 
   echo "=========================================================================="
-  echo " [WEEK 5B - GAZEBO ${UI_LABEL}] CASE: ${CASE_KEY} (không dùng MAVProxy Console/Map)"
-  echo " Iris KHÔNG gắn camera — LANDING_TARGET (#149, BODY_FRD) sinh toán học"
+  echo " [WEEK 5B - GAZEBO ${UI_LABEL}] CASE: ${CASE_TAG} (không Camera, không Console/Map)"
   echo " Start=(N=${START_N}m, E=${START_E}m, Alt=${ALT}m) | Cut=${CUT_ALT}m | Strict=${STRICT_VAL}"
   echo "=========================================================================="
 
-  GZ_PID=""
-  SITL_PID=""
-  cleanup_gz() {
-    if [[ -n "${SITL_PID:-}" ]]; then
-      kill -TERM "$SITL_PID" 2>/dev/null || true
-    fi
-    if [[ -n "${GZ_PID:-}" ]]; then
-      kill -TERM -- -"$GZ_PID" 2>/dev/null || true
-    fi
-    sleep 1
-    if [[ -n "${SITL_PID:-}" ]]; then
-      kill -KILL "$SITL_PID" 2>/dev/null || true
-      wait "$SITL_PID" 2>/dev/null || true
-    fi
-    if [[ -n "${GZ_PID:-}" ]]; then
-      kill -KILL -- -"$GZ_PID" 2>/dev/null || true
-      wait "$GZ_PID" 2>/dev/null || true
-    fi
-    stop_gz_stack
-  }
-  trap cleanup_gz EXIT
-
-  setsid gz sim $GZ_FLAGS -v3 "$WORLD_FILE" >"$LOG_DIR/gz_5b_${CASE_KEY}.log" 2>&1 &
+  setsid gz sim $GZ_FLAGS -v3 "$WORLD_FILE" >"$LOG_DIR/gz_${CASE_TAG}.log" 2>&1 &
   GZ_PID=$!
   sleep 4
-
-  local EXTRA_SITL_ARGS=()
-  if [[ -n "${WEEK5_BASE_PORT:-}" ]]; then
-    EXTRA_SITL_ARGS+=(--base-port "$WEEK5_BASE_PORT")
-  fi
 
   (
     cd "$WORK_DIR"
     exec "$ARDUPILOT_DIR/build/sitl/bin/arducopter" \
-      "${EXTRA_SITL_ARGS[@]}" \
       -I0 \
       --model JSON \
       --home "$GZ_START_LOC" \
       --defaults "$PARM_BASE,$PARM_GZ,$PARM_FILE,$PARM_GZ_OVR" \
-      --serial0 "udpclient:127.0.0.1:${GZ_PORT}"
-  ) >"$LOG_DIR/sitl_gz_5b_${CASE_KEY}.log" 2>&1 &
+      --serial0 "udpclient:127.0.0.1:14551"
+  ) >"$LOG_DIR/sitl_gz_${CASE_TAG}.log" 2>&1 &
   SITL_PID=$!
 
   local RC=0
   "$BIN_PATH" \
     --mode synthetic \
-    --case-name "week5b_gz_${CASE_KEY}" \
-    --port "$GZ_PORT" \
+    --case-name "week5b_gz_${CASE_TAG}" \
+    --port 14551 \
     --alt "$ALT" \
     --start-north "$START_N" \
     --start-east "$START_E" \
-    --pad-north 0.0 \
-    --pad-east 0.0 \
     --cut-target-alt "$CUT_ALT" \
     --plnd-strict "$STRICT_VAL" \
     --stage-timeout 150 \
-    --log-file "$LOG_DIR/week5b_gz_${CASE_KEY}.log" \
+    --log-file "$LOG_DIR/week5b_gz_${CASE_TAG}.log" \
     --csv-summary "$GZ_CSV_FILE" || RC=$?
 
   return "$RC"
 }
 
-# Hàm chạy 1 ca kiểm thử độc lập trên instance SITL riêng (không Gazebo)
 run_headless_case() {
   local INSTANCE="$1"
   local PORT="$2"
@@ -163,7 +153,7 @@ run_headless_case() {
       --defaults "$PARM_BASE,$PARM_FILE" \
       --serial0 "udpclient:127.0.0.1:${PORT}"
   ) >"$LOG_DIR/sitl_${CASE_NAME}.log" 2>&1 &
-  local SITL_PID=$!
+  local PID=$!
 
   sleep 1
   local RC=0
@@ -174,34 +164,40 @@ run_headless_case() {
     --alt "$ALT" \
     --start-north "$START_N" \
     --start-east "$START_E" \
-    --pad-north 0.0 \
-    --pad-east 0.0 \
     --cut-target-alt "$CUT_ALT" \
     --plnd-strict "$STRICT_VAL" \
     --stage-timeout 130 \
     --log-file "$LOG_DIR/${CASE_NAME}.log" \
     --csv-summary "$OUT_CSV" || RC=$?
 
-  kill "$SITL_PID" 2>/dev/null || true
-  wait "$SITL_PID" 2>/dev/null || true
+  kill "$PID" 2>/dev/null || true
+  wait "$PID" 2>/dev/null || true
   return "$RC"
 }
 
-MODE="${1:---suite}"
+# Phân tích tham số gọn nhẹ
+CASE_ARG="random"
+HEADLESS=0
+SEED=""
+RUN_SUITE=0
 
-if [[ "$MODE" == "--gazebo" ]]; then
-  CASE_KEY="${2:-forward}"
-  run_gazebo_case "gui" "$CASE_KEY"
-elif [[ "$MODE" == "--gazebo-headless" ]]; then
-  CASE_KEY="${2:-forward}"
-  run_gazebo_case "headless" "$CASE_KEY"
-elif [[ "$MODE" == "--smoke" ]]; then
-  SMOKE_CSV="$LOG_DIR/week5_smoke.csv"
-  rm -f "$SMOKE_CSV"
-  echo "[WEEK 5 SMOKE] Kiểm chứng 1 ca headless (forward) — không ghi đè week5_summary.csv..."
-  run_headless_case 0 14551 "week5_smoke_forward" -2.5 0.0 8.0 -1.0 1 "$SMOKE_CSV"
-  cat "$SMOKE_CSV"
-elif [[ "$MODE" == "--headless" || "$MODE" == "--suite" ]]; then
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --suite) RUN_SUITE=1; shift ;;
+    --headless) HEADLESS=1; shift ;;
+    --seed) SEED="$2"; shift 2 ;;
+    -h|--help)
+      echo "Cách dùng:"
+      echo "  $0 [random|forward|backward|right|left|cut_strict0|cut_strict1|cut_strict2] [--seed N] [--headless]"
+      echo "  $0 --suite   # Chạy song song 7 ca SITL thuần (--model quad) xuất week5_summary.csv"
+      echo "Mặc định: mở Gazebo Sim 8 3D với ca 'random' (bốc thăm 1 trong 4 hướng BODY_FRD)."
+      exit 0
+      ;;
+    *) CASE_ARG="$1"; shift ;;
+  esac
+done
+
+if [[ "$RUN_SUITE" -eq 1 ]]; then
   echo "=========================================================================="
   echo " CHẠY TRỌN BỘ KIỂM THỬ TUẦN 5B: 4 HƯỚNG LỆCH BODY_FRD & 3 CA PLND_STRICT"
   echo "=========================================================================="
@@ -215,9 +211,7 @@ elif [[ "$MODE" == "--headless" || "$MODE" == "--suite" ]]; then
   P3=$!
   run_headless_case 4 14591 "week5b_dir_left"      0.0  2.5  8.0 -1.0 1 "$CSV_FILE" >"$LOG_DIR/stdout_dir_left.txt" 2>&1 &
   P4=$!
-
   wait "$P1" "$P2" "$P3" "$P4"
-  echo "[BATCH 1/2] Hoàn thành 4 hướng lệch!"
 
   echo "[BATCH 2/2] Kiểm chứng cắt luồng target tại Alt = 5.5 m với PLND_STRICT = 0, 1, 2..."
   run_headless_case 1 14561 "week5b_cut_strict0" -2.0 0.0 9.0 5.5 0 "$CSV_FILE" >"$LOG_DIR/stdout_cut_strict0.txt" 2>&1 &
@@ -226,44 +220,20 @@ elif [[ "$MODE" == "--headless" || "$MODE" == "--suite" ]]; then
   S1=$!
   run_headless_case 3 14581 "week5b_cut_strict2" -2.0 0.0 9.0 5.5 2 "$CSV_FILE" >"$LOG_DIR/stdout_cut_strict2.txt" 2>&1 &
   S2=$!
-
   wait "$S0" "$S1" "$S2"
-  echo "[BATCH 2/2] Hoàn thành 3 ca cắt target PLND_STRICT!"
-  echo ""
+
   echo "=== BẢNG TỔNG HỢP CSV ($CSV_FILE) ==="
   cat "$CSV_FILE"
-elif [[ "$MODE" == "--help" || "$MODE" == "-h" ]]; then
-  echo "Cách dùng:"
-  echo "  $0 --gazebo [case]            # Mở Gazebo 3D (drone không camera), KHÔNG cần MAVProxy Console/Map"
-  echo "  $0 --gazebo-headless [case]   # Chạy Gazebo headless kiểm thử tự động"
-  echo "  $0 --smoke | --suite          # SITL thuần không Gazebo"
-  echo "  $0 <case>                     # Chạy kèm MAVProxy Console/Map (cũ)"
-  echo "  <case>: forward | backward | right | left | cut_strict0 | cut_strict1 | cut_strict2"
-else
-  CASE_KEY="$MODE"
-  resolve_case "$CASE_KEY"
+  exit 0
+fi
 
-  if ! pgrep -x "arducopter" >/dev/null 2>&1; then
-    "$ARDUPILOT_DIR/Tools/autotest/sim_vehicle.py" \
-      -N -w -v ArduCopter -f quad -l "$START_LOC" \
-      --add-param-file="$PARM_FILE" \
-      --out=udp:127.0.0.1:14550 \
-      --out=udp:127.0.0.1:14551 \
-      --console --map &
-    SITL_PID=$!
-    trap 'kill "$SITL_PID" 2>/dev/null || true' EXIT
-    sleep 3
+if [[ "$CASE_ARG" == "random" ]]; then
+  if [[ -z "$SEED" ]]; then
+    SEED="$(date +%s)"
   fi
-
-  "$BIN_PATH" \
-    --mode synthetic \
-    --case-name "gui_${CASE_KEY}" \
-    --port 14551 \
-    --alt "$ALT" \
-    --start-north "$START_N" \
-    --start-east "$START_E" \
-    --cut-target-alt "$CUT_ALT" \
-    --plnd-strict "$STRICT_VAL" \
-    --stage-timeout 130 \
-    --log-file "$LOG_DIR/gui_${CASE_KEY}.log"
+  PICKED="$(python3 -c "import random; r = random.Random(int('$SEED')); print(r.choice(['forward', 'backward', 'right', 'left']))")"
+  echo "[RANDOM] SEED=${SEED} -> chọn hướng '${PICKED}' (tái lập: $0 random --seed ${SEED})"
+  run_gazebo_case "$HEADLESS" "$PICKED" "random_${SEED}_${PICKED}"
+else
+  run_gazebo_case "$HEADLESS" "$CASE_ARG" "$CASE_ARG"
 fi

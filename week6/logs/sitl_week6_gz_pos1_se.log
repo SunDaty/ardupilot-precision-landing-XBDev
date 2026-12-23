@@ -6,7 +6,7 @@ Starting SITL input
 Using Irlock at port : 9005
 Using \clock topic for DDS timing: disabled
 UDP connection 127.0.0.1:14551
-Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/precision_landing/config/sitl_plnd_gazebo.parm
+Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/week6/config/sitl_plnd_gazebo.parm
 No JSON sensor message received, resending servos
 
 JSON received:
@@ -20,34 +20,32 @@ JSON received:
 	no_lockstep
 
 Forcing use_time_sync=0
-No JSON sensor message received, resending servos
-No JSON sensor message received, resending servos
 bind port 5762 for SERIAL1
 SERIAL1 on TCP port 5762
 bind port 5763 for SERIAL2
 SERIAL2 on TCP port 5763
-Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/precision_landing/config/sitl_plnd_gazebo.parm
+Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/week6/config/sitl_plnd_gazebo.parm
 validate_structures:536: Validating structures
-Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/precision_landing/config/sitl_plnd_gazebo.parm
-Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/precision_landing/config/sitl_plnd_gazebo.parm
-Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/precision_landing/config/sitl_plnd_gazebo.parm
-Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/precision_landing/config/sitl_plnd_gazebo.parm
-Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/precision_landing/config/sitl_plnd_gazebo.parm
-Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/precision_landing/config/sitl_plnd_gazebo.parm
-Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/precision_landing/config/sitl_plnd_gazebo.parm
-Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/precision_landing/config/sitl_plnd_gazebo.parm
-Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/precision_landing/config/sitl_plnd_gazebo.parm
-Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/precision_landing/config/sitl_plnd_gazebo.parm
-Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/precision_landing/config/sitl_plnd_gazebo.parm
-Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/precision_landing/config/sitl_plnd_gazebo.parm
-Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/precision_landing/config/sitl_plnd_gazebo.parm
-Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/precision_landing/config/sitl_plnd_gazebo.parm
-Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/precision_landing/config/sitl_plnd_gazebo.parm
-Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/precision_landing/config/sitl_plnd_gazebo.parm
-Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/precision_landing/config/sitl_plnd_gazebo.parm
-Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/precision_landing/config/sitl_plnd_gazebo.parm
-Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/precision_landing/config/sitl_plnd_gazebo.parm
-Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/precision_landing/config/sitl_plnd_gazebo.parm
-Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/precision_landing/config/sitl_plnd_gazebo.parm
-Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/precision_landing/config/sitl_plnd_gazebo.parm
+Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/week6/config/sitl_plnd_gazebo.parm
+Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/week6/config/sitl_plnd_gazebo.parm
+Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/week6/config/sitl_plnd_gazebo.parm
+Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/week6/config/sitl_plnd_gazebo.parm
+Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/week6/config/sitl_plnd_gazebo.parm
+Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/week6/config/sitl_plnd_gazebo.parm
+Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/week6/config/sitl_plnd_gazebo.parm
+Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/week6/config/sitl_plnd_gazebo.parm
+Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/week6/config/sitl_plnd_gazebo.parm
+Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/week6/config/sitl_plnd_gazebo.parm
+Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/week6/config/sitl_plnd_gazebo.parm
+Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/week6/config/sitl_plnd_gazebo.parm
+Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/week6/config/sitl_plnd_gazebo.parm
+Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/week6/config/sitl_plnd_gazebo.parm
+Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/week6/config/sitl_plnd_gazebo.parm
+Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/week6/config/sitl_plnd_gazebo.parm
+Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/week6/config/sitl_plnd_gazebo.parm
+Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/week6/config/sitl_plnd_gazebo.parm
+Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/week6/config/sitl_plnd_gazebo.parm
+Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/week6/config/sitl_plnd_gazebo.parm
+Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/week6/config/sitl_plnd_gazebo.parm
+Loaded defaults from /home/nxd/ardupilot/Tools/autotest/default_params/copter.parm,/home/nxd/ardupilot/Tools/autotest/default_params/gazebo-iris.parm,/home/nxd/INTERN_TERM/week6/config/sitl_plnd_gazebo.parm
 No JSON sensor message received, resending servos

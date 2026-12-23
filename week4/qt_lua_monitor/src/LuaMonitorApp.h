@@ -4,12 +4,10 @@
 #include <QFile>
 #include <QHostAddress>
 #include <QObject>
-#include <QPair>
 #include <QString>
 #include <QTextStream>
 #include <QTimer>
 #include <QUdpSocket>
-#include <QVector>
 
 #include <ardupilotmega/mavlink.h>
 
@@ -17,7 +15,6 @@ struct MonitorConfig {
     quint16 listenPort = 14551;
     double maxDurationSec = 180.0;
     QString logFilePath;
-    QVector<QPair<QString, float>> paramOverrides; // Tùy chọn đổi tham số qua MAVLink PARAM_SET
 };
 
 class LuaMonitorApp : public QObject {
@@ -37,7 +34,7 @@ private:
     void logLine(const QString &level, const QString &message);
     void handleMessage(const mavlink_message_t &msg);
     void sendMessage(const mavlink_message_t &msg);
-    void requestStreamsAndApplyParams();
+    void requestTelemetryStreams();
     static QString modeName(uint32_t customMode);
 
     MonitorConfig m_cfg;

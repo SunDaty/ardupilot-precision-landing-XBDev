@@ -1,20 +1,20 @@
-[2026-12-20 13:21:08.429] [INFO] ==========================================================================
-[2026-12-20 13:21:08.429] [INFO]  WEEK 6 PRECISION LANDING APP — CASE: week6a_video_sample (mode=video, headless=true)
-[2026-12-20 13:21:08.429] [INFO]  StartNED=(-1.80, 1.50) m | PadNED=(0.00, 0.00) m | Alt=5.0 m | CutAlt=-1.0 m | StrictOverride=-1
-[2026-12-20 13:21:08.429] [INFO] ==========================================================================
-[2026-12-20 13:21:08.429] [VISION] Đã nạp YAML: dict=DICT_APRILTAG_36h11, valid_id=0, tag_size=0.40 m, topic=/downward_camera/image
-[2026-12-20 13:21:08.430] [VISION] Đã mở nguồn ảnh: VideoFile:/home/nxd/INTERN_TERM/week6/data/sample_apriltag_test.avi
-[2026-12-20 13:21:08.430] [STAGE] [VIDEO] Bắt đầu kiểm thử nhận diện AprilTag, lọc sai ID và solvePnP trên video mẫu...
-[2026-12-20 13:21:08.470] [VIDEO] Frame #1: VALID ID=0 | IgnoredWrongID=0 | CAM=(0.71, 0.00, 3.56) | BODY_FRD=(Xf=-0.00, Yr=0.71, Zd=3.61 m)
-[2026-12-20 13:21:09.183] [VIDEO] Frame #30: VALID ID=0 | IgnoredWrongID=0 | CAM=(-0.68, 0.05, 2.76) | BODY_FRD=(Xf=-0.05, Yr=-0.68, Zd=2.81 m)
-[2026-12-20 13:21:09.964] [VISION] Đã lưu ảnh minh họa lọc tag tại: /home/nxd/INTERN_TERM/week6/logs/week6_video_overlay.png
-[2026-12-20 13:21:10.052] [VIDEO] Frame #65: VALID ID=0 | IgnoredWrongID=1 | CAM=(-0.41, -0.18, 2.39) | BODY_FRD=(Xf=0.18, Yr=-0.41, Zd=2.44 m)
-[2026-12-20 13:21:11.178] [VIDEO] Frame #110: NO VALID TAG (IgnoredWrongID=1) -> BỎ QUA, không gửi LANDING_TARGET
-[2026-12-20 13:21:12.051] [VIDEO] Frame #145: NO VALID TAG (IgnoredWrongID=0) -> BỎ QUA, không gửi LANDING_TARGET
-[2026-12-20 13:21:12.446] [RESULT] ==========================================================================
-[2026-12-20 13:21:12.446] [RESULT]  HOÀN THÀNH KIỂM THỬ VIDEO MẪU [week6a_video_sample]
-[2026-12-20 13:21:12.446] [RESULT]  Tổng số frame đã xử lý : 160
-[2026-12-20 13:21:12.446] [RESULT]  Frame có tag hợp lệ    : 100 (ID=0)
-[2026-12-20 13:21:12.446] [RESULT]  Frame mất/bỏ qua tag   : 60
-[2026-12-20 13:21:12.446] [RESULT]  Tổng lần loại tag sai  : 70 (ID != 0)
-[2026-12-20 13:21:12.447] [RESULT] ==========================================================================
+[2026-12-23 15:16:36.203] [INFO] ==========================================================================
+[2026-12-23 15:16:36.203] [INFO]  WEEK 6 PRECISION LANDING APP — CASE: week6a_video_sample (mode=video, headless=true)
+[2026-12-23 15:16:36.203] [INFO]  StartNED=(-1.80, 1.50) m | PadNED=(0.00, 0.00) m | Alt=5.0 m | CutAlt=-1.0 m | StrictOverride=-1
+[2026-12-23 15:16:36.203] [INFO] ==========================================================================
+[2026-12-23 15:16:36.204] [VISION] Đã nạp YAML: dict=DICT_APRILTAG_36h11, valid_tags=[ID=0(0.40m)], topic=/downward_camera/image
+[2026-12-23 15:16:36.204] [VISION] Đã mở nguồn ảnh: VideoFile:/home/nxd/INTERN_TERM/week6/data/sample_apriltag_test.avi
+[2026-12-23 15:16:36.204] [STAGE] [VIDEO] Bắt đầu kiểm thử nhận diện AprilTag, lọc sai ID và solvePnP trên video mẫu...
+[2026-12-23 15:16:36.246] [VIDEO] Frame #1: VALID ID=0 | IgnoredWrongID=0 | CAM=(0.71, 0.00, 3.56) | BODY_FRD=(Xf=-0.00, Yr=0.71, Zd=3.61 m)
+[2026-12-23 15:16:36.973] [VIDEO] Frame #30: VALID ID=0 | IgnoredWrongID=0 | CAM=(-0.68, 0.05, 2.76) | BODY_FRD=(Xf=-0.05, Yr=-0.68, Zd=2.81 m)
+[2026-12-23 15:16:37.754] [VISION] Đã lưu ảnh minh họa lọc tag tại: /home/nxd/INTERN_TERM/week6/logs/week6_video_overlay.png
+[2026-12-23 15:16:37.848] [VIDEO] Frame #65: VALID ID=0 | IgnoredWrongID=1 | CAM=(-0.41, -0.18, 2.39) | BODY_FRD=(Xf=0.18, Yr=-0.41, Zd=2.44 m)
+[2026-12-23 15:16:38.972] [VIDEO] Frame #110: NO VALID TAG (IgnoredWrongID=1) -> BỎ QUA, không gửi LANDING_TARGET
+[2026-12-23 15:16:39.846] [VIDEO] Frame #145: NO VALID TAG (IgnoredWrongID=0) -> BỎ QUA, không gửi LANDING_TARGET
+[2026-12-23 15:16:40.240] [RESULT] ==========================================================================
+[2026-12-23 15:16:40.240] [RESULT]  HOÀN THÀNH KIỂM THỬ VIDEO MẪU [week6a_video_sample]
+[2026-12-23 15:16:40.240] [RESULT]  Tổng số frame đã xử lý : 160
+[2026-12-23 15:16:40.240] [RESULT]  Frame có tag hợp lệ    : 100 (ID=0)
+[2026-12-23 15:16:40.240] [RESULT]  Frame mất/bỏ qua tag   : 60
+[2026-12-23 15:16:40.240] [RESULT]  Tổng lần loại tag sai  : 70 (ID != 0)
+[2026-12-23 15:16:40.240] [RESULT] ==========================================================================

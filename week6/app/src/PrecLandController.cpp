@@ -80,11 +80,14 @@ bool PrecLandController::start() {
         return false;
     }
     const auto &vcfg = m_estimator.config();
+    QStringList tagDesc;
+    for (const auto &spec : vcfg.validTags) {
+        tagDesc << QString("ID=%1(%.2fm)").arg(spec.id).replace("%.2fm", QString::number(spec.sizeM, 'f', 2) + "m");
+    }
     logLine("VISION",
-            QString("Đã nạp YAML: dict=%1, valid_id=%2, tag_size=%3 m, topic=%4")
+            QString("Đã nạp YAML: dict=%1, valid_tags=[%2], topic=%3")
                 .arg(QString::fromStdString(vcfg.dictionaryName))
-                .arg(vcfg.validTagId)
-                .arg(vcfg.tagSizeM, 0, 'f', 2)
+                .arg(tagDesc.join(", "))
                 .arg(QString::fromStdString(vcfg.gzCameraTopic)));
 
     if (m_cfg.mode == "video") {
@@ -263,6 +266,13 @@ void PrecLandController::processVisionFrame(bool allowSendMavlink) {
     if (det.detected && det.targetFrd.valid) {
         ++m_validTagFrames;
         m_lastTarget = det.targetFrd;
+        if (det.validTagId != m_lastActiveTagId) {
+            logLine("VISION", QString("Khóa tag hợp lệ: ID=%1 (Alt=%2 m, Dist=%3 m)")
+                                  .arg(det.validTagId)
+                                  .arg(-m_mav->telemetry().downM, 0, 'f', 2)
+                                  .arg(det.targetFrd.distanceM, 0, 'f', 2));
+            m_lastActiveTagId = det.validTagId;
+        }
         if (allowSendMavlink) {
             m_mav->sendLandingTargetBodyFRD(det.targetFrd);
         }

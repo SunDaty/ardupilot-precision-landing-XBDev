@@ -1,0 +1,102 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <world name="precision_landing_25m_world">
+    <physics name="1ms" type="ignore">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+    <plugin filename="gz-sim-navsat-system" name="gz::sim::systems::NavSat"/>
+
+    <scene>
+      <ambient>0.95 0.95 0.95 1.0</ambient>
+      <background>0.75 0.80 0.86 1.0</background>
+      <sky/>
+    </scene>
+
+    <spherical_coordinates>
+      <latitude_deg>-35.363262</latitude_deg>
+      <longitude_deg>149.165237</longitude_deg>
+      <elevation>584</elevation>
+      <heading_deg>0</heading_deg>
+      <surface_model>EARTH_WGS84</surface_model>
+    </spherical_coordinates>
+
+    <light type="directional" name="world_sun">
+      <cast_shadows>false</cast_shadows>
+      <pose>0 0 40 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <direction>-0.3 0.2 -1.0</direction>
+    </light>
+
+    <!-- Mặt sân bê tông xám phẳng 120x120m -->
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>120 120</size>
+            </plane>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="visual">
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>120 120</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.45 0.47 0.49 1</ambient>
+            <diffuse>0.45 0.47 0.49 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Tag tinh tầm thấp (ID = 0, cạnh đen = 0.40 m) đúng tại tâm đáp (0, 0) -->
+    <include>
+      <uri>model://aruco_landing_pad</uri>
+      <pose>0 0 0 0 0 0</pose>
+    </include>
+
+    <!-- Tag thô tầm cao (ID = 1, cạnh đen = 1.60 m) đặt phía Tây tâm đáp (-1.30, 0) dọc chiều ngang ảnh 800 px.
+         Khoảng hở an toàn giữa mép phải ID=1 (-0.30m) và mép trái ID=0 (-0.25m) = 0.05m (không đè nhau). -->
+    <include>
+      <uri>model://aruco_coarse_tag_id1</uri>
+      <pose>-1.30 0 0 0 0 0</pose>
+    </include>
+
+    <!-- Tag nhiễu (ID = 7) đặt lệch Đông +1.2 m, Bắc +1.2 m để kiểm chứng lọc sai ID -->
+    <include>
+      <uri>model://distractor_tag_id7</uri>
+      <pose>1.2 1.2 0 0 0 0</pose>
+    </include>
+
+    <!-- Drone Iris camera đáy 800x600. Yaw = 90° trong ENU giúp mũi hướng chính Bắc (Yaw 0° NED) -->
+    <include>
+      <uri>model://iris_downward_cam</uri>
+      <pose degrees="true">0 0 0.195 0 0 90</pose>
+    </include>
+  </world>
+</sdf>

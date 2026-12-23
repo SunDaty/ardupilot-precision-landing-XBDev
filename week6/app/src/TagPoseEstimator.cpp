@@ -3,6 +3,7 @@
 #include <opencv2/calib3d.hpp>
 #include <opencv2/imgproc.hpp>
 
+#include <cmath>
 #include <cstdio>
 #include <vector>
 
@@ -47,8 +48,29 @@ bool TagPoseEstimator::loadConfig(const std::string &yamlPath, std::string *errO
     fs["camera_matrix"] >> cfg.cameraMatrix;
     fs["dist_coeffs"] >> cfg.distCoeffs;
     fs["dictionary"] >> cfg.dictionaryName;
-    fs["valid_tag_id"] >> cfg.validTagId;
-    fs["tag_size_m"] >> cfg.tagSizeM;
+    if (!fs["valid_tag_id"].empty()) fs["valid_tag_id"] >> cfg.validTagId;
+    if (!fs["tag_size_m"].empty()) fs["tag_size_m"] >> cfg.tagSizeM;
+
+    const cv::FileNode tagsNode = fs["valid_tags"];
+    if (!tagsNode.empty() && tagsNode.isSeq()) {
+        for (const auto &item : tagsNode) {
+            ValidTagSpec spec;
+            item["id"] >> spec.id;
+            item["size_m"] >> spec.sizeM;
+            if (!item["bullseye_offset_east_m"].empty()) {
+                item["bullseye_offset_east_m"] >> spec.bullseyeOffsetEastM;
+            }
+            if (!item["bullseye_offset_north_m"].empty()) {
+                item["bullseye_offset_north_m"] >> spec.bullseyeOffsetNorthM;
+            }
+            cfg.validTags.push_back(spec);
+        }
+        if (!cfg.validTags.empty()) {
+            cfg.validTagId = cfg.validTags.front().id;
+            cfg.tagSizeM = cfg.validTags.front().sizeM;
+        }
+    }
+
     if (!fs["cam_offset_x_frd_m"].empty()) fs["cam_offset_x_frd_m"] >> cfg.camOffsetXFrdM;
     if (!fs["cam_offset_y_frd_m"].empty()) fs["cam_offset_y_frd_m"] >> cfg.camOffsetYFrdM;
     if (!fs["cam_offset_z_frd_m"].empty()) fs["cam_offset_z_frd_m"] >> cfg.camOffsetZFrdM;
@@ -64,11 +86,18 @@ bool TagPoseEstimator::configure(const VisionConfig &cfg, std::string *errOut) {
         }
         return false;
     }
-    if (cfg.tagSizeM <= 0.0f) {
-        if (errOut) {
-            *errOut = "tag_size_m phải lớn hơn 0.";
+
+    std::vector<ValidTagSpec> tags = cfg.validTags;
+    if (tags.empty()) {
+        tags.push_back(ValidTagSpec{cfg.validTagId, cfg.tagSizeM, 0.0f, 0.0f});
+    }
+    for (const auto &spec : tags) {
+        if (spec.sizeM <= 0.0f) {
+            if (errOut) {
+                *errOut = "size_m / tag_size_m phải lớn hơn 0.";
+            }
+            return false;
         }
-        return false;
     }
 
     cv::aruco::PREDEFINED_DICTIONARY_NAME dictId{};
@@ -80,6 +109,9 @@ bool TagPoseEstimator::configure(const VisionConfig &cfg, std::string *errOut) {
     }
 
     m_cfg = cfg;
+    m_cfg.validTags = std::move(tags);
+    m_cfg.validTagId = m_cfg.validTags.front().id;
+    m_cfg.tagSizeM = m_cfg.validTags.front().sizeM;
     m_cfg.cameraMatrix = cfg.cameraMatrix.clone();
     m_cfg.distCoeffs = cfg.distCoeffs.empty()
                            ? cv::Mat::zeros(1, 5, CV_64F)
@@ -124,24 +156,24 @@ TagDetectionResult TagPoseEstimator::estimate(
 
     res.totalMarkersSeen = static_cast<int>(ids.size());
 
-    // Thứ tự 4 đỉnh 3D chuẩn bắt buộc của cv::SOLVEPNP_IPPE_SQUARE (đã đối chiếu calib3d.hpp):
-    //   point 0: [-L/2,  L/2, 0] (top-left)
-    //   point 1: [ L/2,  L/2, 0] (top-right)
-    //   point 2: [ L/2, -L/2, 0] (bottom-right)
-    //   point 3: [-L/2, -L/2, 0] (bottom-left)
-    const float h = m_cfg.tagSizeM * 0.5f;
-    const std::vector<cv::Point3f> objPts = {
-        cv::Point3f(-h,  h, 0.0f),
-        cv::Point3f( h,  h, 0.0f),
-        cv::Point3f( h, -h, 0.0f),
-        cv::Point3f(-h, -h, 0.0f)
+    auto findPriority = [this](int id) -> int {
+        for (size_t idx = 0; idx < m_cfg.validTags.size(); ++idx) {
+            if (m_cfg.validTags[idx].id == id) {
+                return static_cast<int>(idx);
+            }
+        }
+        return -1;
     };
+
+    int bestMarkerIdx = -1;
+    int bestPriority = -1;
 
     for (size_t i = 0; i < ids.size(); ++i) {
         const int id = ids[i];
         const auto &c = corners[i];
+        const int prio = findPriority(id);
 
-        if (id != m_cfg.validTagId) {
+        if (prio < 0) {
             ++res.rejectedWrongIdCount;
             if (drawOverlay) {
                 for (int k = 0; k < 4; ++k) {
@@ -161,29 +193,82 @@ TagDetectionResult TagPoseEstimator::estimate(
             continue;
         }
 
-        // Đã tìm thấy tag hợp lệ (id == valid_tag_id): giải solvePnP để ước lượng tọa độ 3D
-        if (!res.detected) {
-            cv::Vec3d rvec{}, tvec{};
-            const bool ok = cv::solvePnP(
-                objPts,
-                c,
-                m_cfg.cameraMatrix,
-                m_cfg.distCoeffs,
-                rvec,
-                tvec,
-                false,
-                cv::SOLVEPNP_IPPE_SQUARE);
+        if (bestMarkerIdx < 0 || prio < bestPriority) {
+            bestMarkerIdx = static_cast<int>(i);
+            bestPriority = prio;
+        }
+    }
 
-            if (ok && tvec[2] > 0.05) {
+    if (bestMarkerIdx >= 0) {
+        const ValidTagSpec &spec = m_cfg.validTags[static_cast<size_t>(bestPriority)];
+        const auto &c = corners[static_cast<size_t>(bestMarkerIdx)];
+
+        // Vẽ khung xanh ngọc mờ cho các tag hợp lệ phụ (khi thấy cả ID=0 và ID=1 cùng lúc)
+        if (drawOverlay) {
+            for (size_t i = 0; i < ids.size(); ++i) {
+                if (static_cast<int>(i) == bestMarkerIdx) continue;
+                if (findPriority(ids[i]) >= 0) {
+                    const auto &sc = corners[i];
+                    for (int k = 0; k < 4; ++k) {
+                        cv::line(res.debugImage, sc[k], sc[(k + 1) % 4], cv::Scalar(255, 220, 0), 2);
+                    }
+                    cv::putText(res.debugImage,
+                                "STDBY ID=" + std::to_string(ids[i]),
+                                sc[0] + cv::Point2f(0.0f, -8.0f),
+                                cv::FONT_HERSHEY_SIMPLEX,
+                                0.50,
+                                cv::Scalar(255, 220, 0),
+                                1);
+                }
+            }
+        }
+
+        // Thứ tự 4 đỉnh 3D chuẩn bắt buộc của cv::SOLVEPNP_IPPE_SQUARE (calib3d.hpp):
+        //   TL: [-h, +h, 0], TR: [+h, +h, 0], BR: [+h, -h, 0], BL: [-h, -h, 0]
+        const float h = spec.sizeM * 0.5f;
+        const std::vector<cv::Point3f> objPts = {
+            cv::Point3f(-h,  h, 0.0f),
+            cv::Point3f( h,  h, 0.0f),
+            cv::Point3f( h, -h, 0.0f),
+            cv::Point3f(-h, -h, 0.0f)
+        };
+
+        cv::Vec3d rvec{}, tvec{};
+        const bool ok = cv::solvePnP(
+            objPts,
+            c,
+            m_cfg.cameraMatrix,
+            m_cfg.distCoeffs,
+            rvec,
+            tvec,
+            false,
+            cv::SOLVEPNP_IPPE_SQUARE);
+
+        if (ok && tvec[2] > 0.05) {
+            const bool hasOffset = (std::fabs(spec.bullseyeOffsetEastM) > 1e-6f) ||
+                                   (std::fabs(spec.bullseyeOffsetNorthM) > 1e-6f);
+            cv::Vec3d bullseyeCam = tvec;
+            if (hasOffset) {
+                cv::Mat R;
+                cv::Rodrigues(rvec, R);
+                const cv::Vec3d offsetTag(spec.bullseyeOffsetEastM, spec.bullseyeOffsetNorthM, 0.0);
+                const cv::Mat pCam = R * cv::Mat(offsetTag) + cv::Mat(tvec);
+                bullseyeCam = cv::Vec3d(
+                    pCam.at<double>(0),
+                    pCam.at<double>(1),
+                    pCam.at<double>(2));
+            }
+
+            if (bullseyeCam[2] > 0.05) {
                 res.detected = true;
-                res.validTagId = id;
+                res.validTagId = spec.id;
                 res.rvec = rvec;
-                res.tvec = tvec;
+                res.tvec = bullseyeCam;
 
                 res.poseCam.valid = true;
-                res.poseCam.xCamM = static_cast<float>(tvec[0]);
-                res.poseCam.yCamM = static_cast<float>(tvec[1]);
-                res.poseCam.zCamM = static_cast<float>(tvec[2]);
+                res.poseCam.xCamM = static_cast<float>(bullseyeCam[0]);
+                res.poseCam.yCamM = static_cast<float>(bullseyeCam[1]);
+                res.poseCam.zCamM = static_cast<float>(bullseyeCam[2]);
                 res.poseCam.timestampUsec = timestampUsec;
 
                 res.targetFrd = FrameTransformer::cameraToBodyFRD(
@@ -202,15 +287,31 @@ TagDetectionResult TagPoseEstimator::estimate(
                         m_cfg.distCoeffs,
                         rvec,
                         tvec,
-                        m_cfg.tagSizeM * 0.5f,
+                        spec.sizeM * 0.5f,
                         2);
                     const cv::Point2f center = (c[0] + c[1] + c[2] + c[3]) * 0.25f;
                     cv::circle(res.debugImage, center, 4, cv::Scalar(0, 255, 255), -1);
+
+                    std::string tagLbl = "VALID ID=" + std::to_string(spec.id);
+                    if (hasOffset) {
+                        tagLbl += " -> PAD(0,0)";
+                        const double fx = m_cfg.cameraMatrix.at<double>(0, 0);
+                        const double fy = m_cfg.cameraMatrix.at<double>(1, 1);
+                        const double cxImg = m_cfg.cameraMatrix.at<double>(0, 2);
+                        const double cyImg = m_cfg.cameraMatrix.at<double>(1, 2);
+                        const cv::Point2f padPx(
+                            static_cast<float>(fx * bullseyeCam[0] / bullseyeCam[2] + cxImg),
+                            static_cast<float>(fy * bullseyeCam[1] / bullseyeCam[2] + cyImg));
+                        cv::line(res.debugImage, center, padPx, cv::Scalar(255, 0, 255), 2);
+                        cv::circle(res.debugImage, padPx, 6, cv::Scalar(255, 0, 255), -1);
+                        cv::putText(res.debugImage, "PAD(0,0)", padPx + cv::Point2f(8.0f, 4.0f),
+                                    cv::FONT_HERSHEY_SIMPLEX, 0.48, cv::Scalar(255, 0, 255), 2);
+                    }
                     cv::putText(res.debugImage,
-                                "VALID ID=" + std::to_string(id),
+                                tagLbl,
                                 c[0] + cv::Point2f(0.0f, -10.0f),
                                 cv::FONT_HERSHEY_SIMPLEX,
-                                0.65,
+                                0.60,
                                 cv::Scalar(0, 255, 0),
                                 2);
                 }
@@ -225,15 +326,20 @@ TagDetectionResult TagPoseEstimator::estimate(
         cv::line(res.debugImage, cv::Point(cx - 12, cy), cv::Point(cx + 12, cy), cv::Scalar(0, 255, 255), 1);
         cv::line(res.debugImage, cv::Point(cx, cy - 12), cv::Point(cx, cy + 12), cv::Scalar(0, 255, 255), 1);
 
-        // Nền HUD bán trong suốt góc trên trái
+        // Nền HUD góc trên trái
         cv::rectangle(res.debugImage, cv::Rect(10, 10, 560, 82), cv::Scalar(20, 20, 20), -1);
         char line1[128];
         char line2[128];
         char line3[128];
-        std::snprintf(line1, sizeof(line1), "Dict: %s | Valid ID=%d | Ignored wrong IDs: %d",
-                      m_cfg.dictionaryName.c_str(), m_cfg.validTagId, res.rejectedWrongIdCount);
+        if (res.detected) {
+            std::snprintf(line1, sizeof(line1), "Dict: %s | Active ID=%d | Ignored wrong IDs: %d",
+                          m_cfg.dictionaryName.c_str(), res.validTagId, res.rejectedWrongIdCount);
+        } else {
+            std::snprintf(line1, sizeof(line1), "Dict: %s | Valid ID=%d | Ignored wrong IDs: %d",
+                          m_cfg.dictionaryName.c_str(), m_cfg.validTagId, res.rejectedWrongIdCount);
+        }
         if (res.detected && res.targetFrd.valid) {
-            std::snprintf(line2, sizeof(line2), "CAM (m): X=%.2f  Y=%.2f  Z=%.2f",
+            std::snprintf(line2, sizeof(line2), "PAD CAM (m): X=%.2f  Y=%.2f  Z=%.2f",
                           res.poseCam.xCamM, res.poseCam.yCamM, res.poseCam.zCamM);
             std::snprintf(line3, sizeof(line3), "BODY_FRD (m): Fwd=%.2f  Right=%.2f  Down=%.2f  Dist=%.2f",
                           res.targetFrd.xFwdM, res.targetFrd.yRightM, res.targetFrd.zDownM, res.targetFrd.distanceM);

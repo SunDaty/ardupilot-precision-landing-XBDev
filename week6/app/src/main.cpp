@@ -29,7 +29,6 @@ int main(int argc, char *argv[]) {
                                     "/home/nxd/INTERN_TERM/week6/config/camera_and_tag.yaml");
     QCommandLineOption videoOpt("video-file", "Đường dẫn file video mẫu (.avi/.mp4) cho --mode video", "path", "");
     QCommandLineOption snapshotOpt("save-snapshot", "Lưu 1 ảnh debug overlay PNG minh họa", "path", "");
-    QCommandLineOption headlessOpt("headless", "Chạy không mở cửa sổ cv::imshow");
     QCommandLineOption guiOpt("gui", "Mở cửa sổ cv::imshow để quan sát nhận diện AprilTag");
     QCommandLineOption logOpt("log-file", "Đường dẫn file log chi tiết", "path", "");
     QCommandLineOption csvOpt("csv-summary", "Đường dẫn file CSV tổng hợp kết quả", "path", "");
@@ -38,7 +37,7 @@ int main(int argc, char *argv[]) {
         modeOpt, caseOpt, portOpt, altOpt,
         startNOpt, startEOpt, padNOpt, padEOpt,
         cutAltOpt, strictOpt, stageTimeoutOpt,
-        visionCfgOpt, videoOpt, snapshotOpt, headlessOpt, guiOpt,
+        visionCfgOpt, videoOpt, snapshotOpt, guiOpt,
         logOpt, csvOpt
     });
     parser.process(app);
@@ -58,10 +57,7 @@ int main(int argc, char *argv[]) {
     cfg.visionConfigPath   = parser.value(visionCfgOpt);
     cfg.videoFilePath      = parser.value(videoOpt);
     cfg.saveSnapshotPath   = parser.value(snapshotOpt);
-    cfg.headless           = parser.isSet(guiOpt) ? false : true;
-    if (parser.isSet(headlessOpt)) {
-        cfg.headless = true;
-    }
+    cfg.headless           = !parser.isSet(guiOpt);
     cfg.logFilePath        = parser.value(logOpt);
     cfg.csvSummaryPath     = parser.value(csvOpt);
 

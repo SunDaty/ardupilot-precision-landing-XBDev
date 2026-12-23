@@ -7,9 +7,9 @@ Tài liệu kiến trúc hệ thống, luồng dữ liệu thời gian thực & 
 | **Tuần 1** | ArduCopter SITL, MAVProxy, Gazebo Sim 8 | Script [run_sitl.sh](./week1/run_sitl.sh) khởi chạy SITL thuần / kèm Gazebo |
 | **Tuần 2** | Python 3, `pymavlink`, MAVLink UDP | Bay hình vuông 20m×20m ([fly_square_mission.py](./week2/fly_square_mission.py)), tham số tái lập |
 | **Tuần 3** | C++17, CMake, Qt 5/6 (`QUdpSocket`, `QTimer`), MAVLink v2.0 C | App offboard [qt_mavlink_offboard](./week3/qt_mavlink_offboard/) kiểm chứng Position, Velocity & `GUID_TIMEOUT` |
-| **Tuần 4** | ArduPilot Lua Scripting, C++/Qt Monitor | Script [xb_guided_demo.lua](./week4/scripts/xb_guided_demo.lua) chạy nội bộ + [qt_lua_monitor](./week4/qt_lua_monitor/) |
-| **Tuần 5** | C++17, Qt 5/6, MAVLink v2.0 C *(không cần OpenCV/Gazebo)* | [week5_precland_app](./week5/app/): Target mô phỏng `BODY_FRD`, 4 hướng lệch & `PLND_STRICT = 0,1,2` |
-| **Tuần 6** | C++17, Qt 5/6, OpenCV 4, `gz-transport13`, Gazebo Sim 8 | [week6_precland_app](./week6/app/): AprilTag 36h11, lọc ID nhiễu, hạ cánh chính xác trên camera thực Gazebo |
+| **Tuần 4** | ArduPilot Lua Scripting, C++/Qt Monitor, Gazebo Sim 8 | Script [xb_guided_demo.lua](./week4/scripts/xb_guided_demo.lua) chạy nội bộ trên Gazebo + [qt_lua_monitor](./week4/qt_lua_monitor/) |
+| **Tuần 5** | C++17, Qt 5/6, MAVLink v2.0 C, Gazebo 3D *(không camera)* | [week5_precland_app](./week5/app/): Target `BODY_FRD`, `random --seed`, 4 hướng lệch & `PLND_STRICT = 0,1,2` |
+| **Tuần 6** | C++17, Qt 5/6, OpenCV 4, `gz-transport13`, Gazebo Sim 8 | [week6_precland_app](./week6/app/): AprilTag 36h11 Đa tỉ lệ (`25 m`: `1.60 m` + `0.40 m`), lọc `ID=7`, `random --seed` |
 
 ### Requirements
 
@@ -83,14 +83,20 @@ gz sim -v4 -r iris_runway.sdf              # Terminal 1
 | Dừng luồng (`GUID_TIMEOUT = 3.0 s`) | Tại **`t = +4.70 s`**, tự phanh về **`SpeedXY = 0.17 m/s`** (`0.04–0.06 m/s` sau đó) | **PASS** |
 | Hạ cánh (`LAND`) | `SIM Hit ground at 0.500247 m/s`, `Alt = -0.04 m` | **PASS** |
 
+![Biểu đồ luồng vận tốc và cơ chế tự phanh GUID_TIMEOUT Tuần 3](./img/charts/week3_guid_timeout.png)
+
 ---
 
-### Tuần 4 — Lập trình Lua Scripting trên ArduPilot (2 Lượt Tham số)
+### Tuần 4 — Lập trình Lua Scripting trên ArduPilot & Gazebo Sim 8
 
 ```bash
-# Chạy tự động cả 2 lượt tham số (hoặc thêm run1 / run2):
-/home/nxd/INTERN_TERM/week4/run_week4_demo.sh
+# Mặc định mở Gazebo Sim 8 (bãi đáp chữ H + mốc +15 m và +25 m Bắc):
+/home/nxd/INTERN_TERM/week4/run_week4_demo.sh             # run1 (Alt=10m, Dist=15m)
+/home/nxd/INTERN_TERM/week4/run_week4_demo.sh run2        # run2 (Alt=16m, Dist=25m)
+/home/nxd/INTERN_TERM/week4/run_week4_demo.sh --headless  # chạy tự động cả run1 & run2 không GUI
 ```
+
+- **Kiểm chứng Gazebo Sim 8 (`run1 --headless`)**: `PreArm OK` (đã thêm [sitl_lua_gazebo.parm](./week4/sitl_lua_gazebo.parm) đặt `RNGFND1_TYPE=0` cho `--model JSON`), đạt **`MaxAlt = 10.21 m, MaxNorthX = 15.03 m`**, quay về `X = -0.29 m, Y = 0.00 m`, `[XB_LUA] MISSION COMPLETE! Alt=10.0m Dist=15.0m` (`57.9 s`).
 
 - **Kịch bản**: Script [xb_guided_demo.lua](./week4/scripts/xb_guided_demo.lua) chạy trực tiếp trong ArduCopter (callback `2 Hz`) tự thực hiện `WAIT_PREARM -> GUIDED -> ARM -> TAKEOFF -> FLY_NORTH -> HOLD 2s -> RETURN_HOME -> LAND`. App [qt_lua_monitor](./week4/qt_lua_monitor/) chỉ lắng nghe thụ động UDP `14551` để xác nhận.
 - **Kết quả thực tế** (đối chiếu 2 lượt không cần biên dịch lại code):
@@ -118,13 +124,17 @@ cmake -S /home/nxd/INTERN_TERM/week5/app -B /home/nxd/INTERN_TERM/week5/app/buil
 cmake --build /home/nxd/INTERN_TERM/week5/app/build -j$(nproc)
 ctest --test-dir /home/nxd/INTERN_TERM/week5/app/build --output-on-failure
 
-/home/nxd/INTERN_TERM/week5/scripts/run_week5_internal.sh --headless   # Tuần 5A (PLND_TYPE=4, SITL thuần)
-/home/nxd/INTERN_TERM/week5/scripts/run_week5_synthetic.sh --suite     # Tuần 5B (7 ca PLND_TYPE=1, SITL thuần)
+# Mặc định mở Gazebo 3D (drone Iris KHÔNG camera + bãi đáp chữ H, tự bốc thăm hướng random):
+/home/nxd/INTERN_TERM/week5/scripts/run_week5_synthetic.sh                               # random (tự in --seed)
+/home/nxd/INTERN_TERM/week5/scripts/run_week5_synthetic.sh random --seed 42              # tái lập đúng hướng theo seed
+/home/nxd/INTERN_TERM/week5/scripts/run_week5_synthetic.sh cut_strict1                   # forward|backward|right|left|cut_strict0|cut_strict1|cut_strict2
+/home/nxd/INTERN_TERM/week5/scripts/run_week5_synthetic.sh random --seed 42 --headless   # chạy tự động không GUI
 
-# Quan sát trực tiếp drone Iris KHÔNG camera hạ cánh trên bãi đáp chữ H trong Gazebo 3D (không cần MAVProxy Console/Map):
-/home/nxd/INTERN_TERM/week5/scripts/run_week5_synthetic.sh --gazebo forward      # hoặc: backward | right | left | cut_strict0 | cut_strict1 | cut_strict2
+# SITL thuần (--model quad):
+/home/nxd/INTERN_TERM/week5/scripts/run_week5_internal.sh    # Tuần 5A (PLND_TYPE=4 — SIM_JSON không hỗ trợ)
+/home/nxd/INTERN_TERM/week5/scripts/run_week5_synthetic.sh --suite   # 7 ca song song xuất week5_summary.csv
 ```
-*(Ghi chú: chế độ `--gazebo` dùng Tuần 5B `PLND_TYPE=1` + `iris_with_ardupilot` không camera; Tuần 5A `PLND_TYPE=4` chỉ chạy trên SITL `--model quad` vì `SIM_JSON.cpp` của ArduPilot không gọi `SIM_Precland::update()`.)*
+*(Kết quả Gazebo `random --seed 42`: chọn `forward`, `LANDED_DISARMED`, **`e_xy = 0.000 m`**.)*
 
 - **Unit Test (`ctest`)**: `SyntheticTargetBodyFRDTest` **PASS (`0.01 s`)** (thuần Qt `5.15.3` + MAVLink v2.0 C, **0 phụ thuộc OpenCV/Gazebo**).
 - **Kết quả thực tế — 8 kịch bản SITL** (trích nguyên văn [week5/logs/week5_summary.csv](./week5/logs/week5_summary.csv)):
@@ -142,6 +152,10 @@ ctest --test-dir /home/nxd/INTERN_TERM/week5/app/build --output-on-failure
 
 *(Sau khi tách thư mục `week5/`, ca smoke [week5/logs/week5_smoke.csv](./week5/logs/week5_smoke.csv) đạt `LANDED_DISARMED`, **`e_xy = 0.012 m`**).*
 
+![Quỹ đạo hội tụ 2D theo 4 hướng lệch BODY_FRD Tuần 5B](./img/charts/week5_body_frd_trajectories.png)
+
+![So sánh độ cao Alt(t) khi cắt luồng target ở 5.5 m với PLND_STRICT 0, 1, 2](./img/charts/week5_plnd_strict_altitude.png)
+
 ---
 
 ### Tuần 6 & Nghiệm thu Cuối khóa — OpenCV AprilTag + Gazebo Sim 8
@@ -152,8 +166,12 @@ cmake -S /home/nxd/INTERN_TERM/week6/app -B /home/nxd/INTERN_TERM/week6/app/buil
 cmake --build /home/nxd/INTERN_TERM/week6/app/build -j$(nproc)
 ctest --test-dir /home/nxd/INTERN_TERM/week6/app/build --output-on-failure
 
-/home/nxd/INTERN_TERM/week6/scripts/run_week6_video_test.sh --headless   # Tuần 6A (video mẫu)
-/home/nxd/INTERN_TERM/week6/scripts/run_full_gazebo_demo.sh --suite      # Tuần 6B (4 ca Gazebo)
+# Mặc định mở Gazebo Sim 8 + cửa sổ OpenCV HUD ở độ cao 25 m (Bàn đáp Đa tỉ lệ ID=1 1.60m + ID=0 0.40m):
+/home/nxd/INTERN_TERM/week6/scripts/run_full_gazebo_demo.sh                               # random --alt 25 (tự in --seed)
+/home/nxd/INTERN_TERM/week6/scripts/run_full_gazebo_demo.sh random --alt 25 --seed 101    # tái lập ca 25 m
+/home/nxd/INTERN_TERM/week6/scripts/run_full_gazebo_demo.sh pos1 --alt 5                  # quay lại cấu hình 5 m cũ
+/home/nxd/INTERN_TERM/week6/scripts/run_full_gazebo_demo.sh --suite                       # 4 ca nghiệm thu 5 m chuẩn (headless)
+/home/nxd/INTERN_TERM/week6/scripts/run_week6_video_test.sh                               # Tuần 6A (video mẫu 100/100)
 ```
 
 - **Unit Test & Video mẫu** ([week6/logs/week6a_video_test.log](./week6/logs/week6a_video_test.log)):
@@ -176,6 +194,25 @@ ctest --test-dir /home/nxd/INTERN_TERM/week6/app/build --output-on-failure
 *(Ca smoke sau khi tách [week6/logs/week6_smoke.csv](./week6/logs/week6_smoke.csv) đạt `LANDED_DISARMED`, **`e_xy = 0.000 m`**, `ValidFrames = 267`, `RejectedWrongID = 83`).*
 
 ![Ảnh debug camera đáy thực Gazebo Sim 8](./week6/logs/week6_gazebo_overlay.png)
+
+![Quỹ đạo hội tụ 2D Gazebo và so sánh sai số hạ cánh e_xy Tuần 5–6](./img/charts/week5_6_accuracy_summary.png)
+
+#### Mở rộng Độ cao `25 m` (Bàn đáp Đa tỉ lệ `1.60 m + 0.40 m`) & Chế độ Random `--seed`
+Trên camera `800×600` (`fx = 400 px`, `DICT_APRILTAG_36h11` lưới `8×8`), kích thước cạnh đen tối thiểu an toàn ở `25 m` là **`1.60 m`** (`25.6 px`, `3.2 px/bit`; ngưỡng biên tuyệt đối `1.50 m`). Đặt **Tag thô `ID=1` (`1.60 m`)** tại `East = -1.30 m` (bù lệch tâm 3D bằng `cv::Rodrigues(rvec)`) kết hợp **Tag tinh `ID=0` (`0.40 m`)** tại `(0, 0)` tạo vùng giao thoa rộng `4.2 m` (`6.5 m → 2.3 m`), vẫn lọc sạch tag nhiễu `ID=7`.
+
+| Kịch bản `25 m` ([week6_25m_runs.csv](./week6/logs/week6_25m_runs.csv)) | `Start NED` (lệch ngang) | Khóa đầu → Chuyển giao | `e_xy (m)` | `Valid / Rej ID=7` | Thời gian |
+| :--- | :--- | :--- | :---: | :---: | :---: |
+| `week6_25m_rand_101_pos2_nw` | `(+7.00, -6.50)` (`9.55 m`) | `ID=1 @ 25.01 m` → `ID=0 @ 6.94–4.29 m` | **`0.000`** | `720 / 94` | `78.9 s` |
+| `week6_25m_rand_202_pos4_sw` | `(-7.00, -6.50)` (`9.55 m`) | `ID=1 @ 25.00 m` → `ID=0 @ 6.94–4.24 m` | **`0.000`** | `707 / 95` | `78.2 s` |
+
+![Ảnh debug camera đáy 25m khóa ID=1 và quy đổi tâm đáp PAD(0,0)](./week6/logs/week6_25m_overlay.png)
+
+![Quỹ đạo hội tụ 2D và diễn biến Alt(t), ErrXY(t) từ độ cao 25 m](./img/charts/week6_25m_profile.png)
+
+### Tái lập biểu đồ từ `.csv` & `.log`
+```bash
+python3 /home/nxd/INTERN_TERM/scripts/generate_charts.py
+```
 
 ### Tái lập nhanh 3 bài kiểm thử Nghiệm thu Cuối khóa
 ```bash

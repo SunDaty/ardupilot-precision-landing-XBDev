@@ -126,6 +126,42 @@ int main() {
                 "FrameTransformer 4-direction signs mismatch");
     }
 
-    std::cout << "[PASS] VisionPipelineTest: Lọc mất tag, lọc ID=7, solvePnP IPPE_SQUARE và đổi trục Camera->BODY_FRD đều đạt sai số < 0.03 m!" << std::endl;
+    // 5. Kiểm tra Bàn đáp Đa tỉ lệ 2 cấp (ID=0 0.40m tâm (0,0) + ID=1 1.60m tại East=-1.30m)
+    {
+        VisionConfig multiCfg = cfg;
+        multiCfg.validTags = {
+            {0, 0.40f, 0.00f, 0.00f},
+            {1, 1.60f, +1.30f, 0.00f}
+        };
+        TagPoseEstimator multiEst;
+        require(multiEst.configure(multiCfg, &err), "Multi-scale TagPoseEstimator configure failed");
+
+        // 5a. Ở độ cao 25.0 m chỉ thấy ID=1 (1.60 m = 25.6 px): bù offset East=+1.30m về tâm đáp (0,0)
+        {
+            cv::Mat img(600, 800, CV_8UC3, cv::Scalar(200, 200, 200));
+            drawSyntheticTag(img, dict, 1, cfg.cameraMatrix, -1.30f, +1.50f, 25.0f, 1.60f);
+            auto r = multiEst.estimate(img, 5000, false);
+            std::cout << "DBG 25M ID=" << r.validTagId
+                      << " FRD=" << r.targetFrd.xFwdM << "," << r.targetFrd.yRightM << "," << r.targetFrd.zDownM
+                      << std::endl;
+            require(r.detected && r.validTagId == 1, "25m coarse tag ID=1 must be detected");
+            require(approx(r.targetFrd.xFwdM, -1.50f, 0.15f), "25m ID=1 X_FRD offset mismatch");
+            require(approx(r.targetFrd.yRightM, 0.00f, 0.15f), "25m ID=1 Y_FRD bullseye compensation mismatch");
+            require(approx(r.targetFrd.zDownM, 25.05f, 1.50f), "25m ID=1 Z_FRD depth mismatch");
+        }
+
+        // 5b. Ở độ cao giao thoa 5.0 m thấy cả ID=0, ID=1 và ID=7: ưu tiên ID=0 và loại ID=7
+        {
+            cv::Mat img(600, 800, CV_8UC3, cv::Scalar(200, 200, 200));
+            drawSyntheticTag(img, dict, 1, cfg.cameraMatrix, -1.30f, 0.00f, 5.0f, 1.60f);
+            drawSyntheticTag(img, dict, 0, cfg.cameraMatrix, 0.00f, 0.00f, 5.0f, 0.40f);
+            drawSyntheticTag(img, dict, 7, cfg.cameraMatrix, +1.20f, -1.20f, 5.0f, 0.32f);
+            auto r = multiEst.estimate(img, 6000, false);
+            require(r.detected && r.validTagId == 0 && r.rejectedWrongIdCount == 1,
+                    "5m handover must prioritize ID=0 over ID=1 and reject ID=7");
+        }
+    }
+
+    std::cout << "[PASS] VisionPipelineTest: Lọc mất tag, lọc ID=7, solvePnP IPPE_SQUARE, đổi trục Camera->BODY_FRD và bàn đáp Đa tỉ lệ 25m đều PASS!" << std::endl;
     return 0;
 }
