@@ -64,13 +64,14 @@ bool PrecLandController::start() {
                         .arg(m_cfg.mode)
                         .arg(m_cfg.headless ? "true" : "false"));
     logLine("INFO",
-            QString(" StartNED=(%1, %2) m | PadNED=(%3, %4) m | Alt=%5 m | CutAlt=%6 m | StrictOverride=%7")
+            QString(" StartNED=(%1, %2) m | PadNED=(%3, %4) m | Alt=%5 m | CutAlt=%6 m | YawAlignAlt=%7 m | StrictOverride=%8")
                 .arg(m_cfg.startNorthM, 0, 'f', 2)
                 .arg(m_cfg.startEastM, 0, 'f', 2)
                 .arg(m_cfg.padNorthM, 0, 'f', 2)
                 .arg(m_cfg.padEastM, 0, 'f', 2)
                 .arg(m_cfg.takeoffAltM, 0, 'f', 1)
                 .arg(m_cfg.cutTargetAltM, 0, 'f', 1)
+                .arg(m_cfg.yawAlignAltM, 0, 'f', 1)
                 .arg(m_cfg.plndStrictOverride));
     logLine("INFO", "==========================================================================");
 
@@ -167,6 +168,29 @@ void PrecLandController::enterState(State next) {
         m_targetStreamEnabled = true;
         logLine("STAGE", "[6] Bắt đầu phát luồng LANDING_TARGET (OpenCV AprilTag Gazebo, MAV_FRAME_BODY_FRD) để EKF khóa mục tiêu...");
         break;
+    case State::ALIGN_YAW_GUIDED: {
+        const VehicleTelemetry &tel = m_mav->telemetry();
+        const bool alignAtStart = (m_cfg.yawAlignAltM == 0.0f) ||
+                                  (m_cfg.takeoffAltM <= m_cfg.yawAlignAltM + 0.5f);
+        if (alignAtStart) {
+            m_yawHoldN = m_cfg.startNorthM;
+            m_yawHoldE = m_cfg.startEastM;
+            m_yawHoldDown = -std::abs(m_cfg.takeoffAltM);
+        } else {
+            m_yawHoldN = tel.northM;
+            m_yawHoldE = tel.eastM;
+            m_yawHoldDown = std::min(tel.downM, -2.0f);
+        }
+        m_targetYawLocked = false;
+        m_yawStableTimer.invalidate();
+        m_yawTrimTimer.invalidate();
+        m_targetStreamEnabled = true;
+        logLine("STAGE", QString("[6B] Giữ/Chuyển GUIDED tại (N=%1, E=%2, Alt=%3 m) để khóa góc Yaw mũi Drone khớp với hướng AprilTag...")
+                             .arg(m_yawHoldN, 0, 'f', 2)
+                             .arg(m_yawHoldE, 0, 'f', 2)
+                             .arg(-m_yawHoldDown, 0, 'f', 2));
+        break;
+    }
     case State::SET_MODE_LAND:
         logLine("STAGE", "[7] Chuyển sang chế độ LAND — bắt đầu quá trình Hạ cánh Chính xác!");
         break;
@@ -266,6 +290,10 @@ void PrecLandController::processVisionFrame(bool allowSendMavlink) {
     if (det.detected && det.targetFrd.valid) {
         ++m_validTagFrames;
         m_lastTarget = det.targetFrd;
+        if (det.hasTagYaw) {
+            m_hasLatestTagYaw = true;
+            m_latestTagYawErrRad = det.tagYawErrRad;
+        }
         if (det.validTagId != m_lastActiveTagId) {
             logLine("VISION", QString("Khóa tag hợp lệ: ID=%1 (Alt=%2 m, Dist=%3 m)")
                                   .arg(det.validTagId)
@@ -291,6 +319,7 @@ void PrecLandController::processVisionFrame(bool allowSendMavlink) {
     } else {
         ++m_missingTagFrames;
         m_lastTarget.valid = false;
+        m_hasLatestTagYaw = false;
     }
 
     if (!m_cfg.headless && !det.debugImage.empty()) {
@@ -495,6 +524,88 @@ void PrecLandController::onControlTick() {
                             .arg(m_initialOffsetTarget.zDownM, 0, 'f', 2)
                             .arg(m_initialOffsetTarget.distanceM, 0, 'f', 2));
             }
+            const bool shouldAlignNow = !m_yawAligned &&
+                                        m_cfg.yawAlignAltM >= 0.0f &&
+                                        m_cfg.cutTargetAltM <= 0.0f &&
+                                        (m_cfg.yawAlignAltM == 0.0f ||
+                                         m_cfg.takeoffAltM <= m_cfg.yawAlignAltM + 0.5f);
+            if (shouldAlignNow) {
+                enterState(State::ALIGN_YAW_GUIDED);
+            } else {
+                enterState(State::SET_MODE_LAND);
+            }
+        }
+        break;
+    }
+
+    case State::ALIGN_YAW_GUIDED: {
+        if (tel.customMode != kModeGuided) {
+            if (!m_lastCmdTx.isValid() || m_lastCmdTx.elapsed() >= 1000) {
+                m_mav->sendSetMode(kModeGuided);
+                m_lastCmdTx.restart();
+            }
+            break;
+        }
+
+        const bool nearlyLevel = (std::abs(tel.rollRad) < 0.21f && std::abs(tel.pitchRad) < 0.21f);
+        const bool verticallySettled = (std::abs(tel.vdMps) < 0.45f || stageSec >= 1.5);
+        constexpr float kRadToDeg = 180.0f / static_cast<float>(M_PI);
+
+        if (nearlyLevel && verticallySettled && m_hasLatestTagYaw) {
+            if (!m_targetYawLocked) {
+                m_targetYawRad = wrapPi(tel.yawRad + m_latestTagYawErrRad);
+                m_targetYawLocked = true;
+                m_yawTrimTimer.restart();
+                logLine("YAW",
+                        QString("Đo góc lệch tag: TagYawErr=%1 deg -> Đặt TargetYawNED=%2 deg (DroneYaw hiện tại=%3 deg)")
+                            .arg(m_latestTagYawErrRad * kRadToDeg, 0, 'f', 1)
+                            .arg(m_targetYawRad * kRadToDeg, 0, 'f', 1)
+                            .arg(tel.yawRad * kRadToDeg, 0, 'f', 1));
+            } else {
+                const float cmdDiffDeg = std::abs(wrapPi(m_targetYawRad - tel.yawRad)) * kRadToDeg;
+                const float tagErrDeg = std::abs(m_latestTagYawErrRad) * kRadToDeg;
+                if (cmdDiffDeg < 4.0f && tagErrDeg > 1.5f &&
+                    (!m_yawTrimTimer.isValid() || m_yawTrimTimer.elapsed() >= 400)) {
+                    m_targetYawRad = wrapPi(m_targetYawRad + 0.25f * m_latestTagYawErrRad);
+                    m_yawTrimTimer.restart();
+                }
+            }
+        }
+
+        if (!m_lastCmdTx.isValid() || m_lastCmdTx.elapsed() >= 200) {
+            const float cmdYaw = m_targetYawLocked ? m_targetYawRad : tel.yawRad;
+            m_mav->sendPositionSetpointLocalNed(m_yawHoldN, m_yawHoldE, m_yawHoldDown, cmdYaw);
+            m_lastCmdTx.restart();
+        }
+
+        if (m_targetYawLocked) {
+            const float yawDiffDeg = std::abs(wrapPi(m_targetYawRad - tel.yawRad)) * kRadToDeg;
+            const float tagErrDeg = m_hasLatestTagYaw
+                                        ? std::abs(m_latestTagYawErrRad) * kRadToDeg
+                                        : yawDiffDeg;
+            if (yawDiffDeg <= 2.5f && tagErrDeg <= 2.5f) {
+                if (!m_yawStableTimer.isValid()) {
+                    m_yawStableTimer.start();
+                } else if (m_yawStableTimer.elapsed() >= 500) {
+                    m_yawAligned = true;
+                    logLine("YAW",
+                            QString("Đã khóa góc Yaw khớp tag! DroneYaw=%1 deg, TagYawErr=%2 deg -> Chuyển sang LAND!")
+                                .arg(tel.yawRad * kRadToDeg, 0, 'f', 1)
+                                .arg((m_hasLatestTagYaw ? m_latestTagYawErrRad : 0.0f) * kRadToDeg, 0, 'f', 1));
+                    enterState(State::SET_MODE_LAND);
+                    return;
+                }
+            } else {
+                m_yawStableTimer.invalidate();
+            }
+        }
+
+        if (stageSec >= 12.0) {
+            m_yawAligned = true;
+            logLine("WARN",
+                    QString("[YAW] Hết 12s khóa Yaw (DroneYaw=%1 deg, TagYawErr=%2 deg) -> Tiếp tục chuyển sang LAND")
+                        .arg(tel.yawRad * kRadToDeg, 0, 'f', 1)
+                        .arg((m_hasLatestTagYaw ? m_latestTagYawErrRad : 0.0f) * kRadToDeg, 0, 'f', 1));
             enterState(State::SET_MODE_LAND);
         }
         break;
@@ -513,6 +624,17 @@ void PrecLandController::onControlTick() {
 
     case State::LAND_TRACKING: {
         const float alt = -tel.downM;
+
+        if (!m_yawAligned && m_cfg.yawAlignAltM > 0.0f &&
+            m_cfg.cutTargetAltM <= 0.0f && !m_targetCutTriggered &&
+            tel.isArmed && alt <= m_cfg.yawAlignAltM) {
+            logLine("YAW",
+                    QString("Đạt độ cao khóa Yaw (Alt=%1 m <= %2 m) -> Tạm chuyển GUIDED để xoay mũi khớp tag...")
+                        .arg(alt, 0, 'f', 2)
+                        .arg(m_cfg.yawAlignAltM, 0, 'f', 1));
+            enterState(State::ALIGN_YAW_GUIDED);
+            return;
+        }
 
         if (m_cfg.cutTargetAltM > 0.0f && !m_targetCutTriggered && alt <= m_cfg.cutTargetAltM) {
             m_targetCutTriggered = true;
@@ -567,31 +689,35 @@ void PrecLandController::onTelemetryLogTick() {
 
     if (m_state == State::FLY_TO_START_OFFSET ||
         m_state == State::PRE_LAND_TARGET_LOCK ||
+        m_state == State::ALIGN_YAW_GUIDED ||
         m_state == State::LAND_TRACKING) {
         const float alt = -tel.downM;
         const float errN = tel.northM - m_cfg.padNorthM;
         const float errE = tel.eastM - m_cfg.padEastM;
         const float errHoriz = std::hypot(errN, errE);
+        const float yawDeg = tel.yawRad * 180.0f / static_cast<float>(M_PI);
 
         if (m_targetStreamEnabled && !m_targetCutTriggered && m_lastTarget.valid) {
             logLine("TRACK",
-                    QString("[Mode=%1] NED=(%2, %3, Alt=%4 m) | ErrXY=%5 m | FRD_tx=(Xf=%6, Yr=%7, Zd=%8 m)")
+                    QString("[Mode=%1] NED=(%2, %3, Alt=%4 m) | Yaw=%5 deg | ErrXY=%6 m | FRD_tx=(Xf=%7, Yr=%8, Zd=%9 m)")
                         .arg(MavlinkNode::modeName(tel.customMode))
                         .arg(tel.northM, 0, 'f', 2)
                         .arg(tel.eastM, 0, 'f', 2)
                         .arg(alt, 0, 'f', 2)
+                        .arg(yawDeg, 0, 'f', 1)
                         .arg(errHoriz, 0, 'f', 2)
                         .arg(m_lastTarget.xFwdM, 0, 'f', 2)
                         .arg(m_lastTarget.yRightM, 0, 'f', 2)
                         .arg(m_lastTarget.zDownM, 0, 'f', 2));
         } else {
             logLine("TRACK",
-                    QString("[Mode=%1 | Stream=%2] NED=(%3, %4, Alt=%5 m) | Vd=%6 m/s | ErrXY=%7 m")
+                    QString("[Mode=%1 | Stream=%2] NED=(%3, %4, Alt=%5 m) | Yaw=%6 deg | Vd=%7 m/s | ErrXY=%8 m")
                         .arg(MavlinkNode::modeName(tel.customMode))
                         .arg(m_targetCutTriggered ? "CUT" : "OFF")
                         .arg(tel.northM, 0, 'f', 2)
                         .arg(tel.eastM, 0, 'f', 2)
                         .arg(alt, 0, 'f', 2)
+                        .arg(yawDeg, 0, 'f', 1)
                         .arg(tel.vdMps, 0, 'f', 2)
                         .arg(errHoriz, 0, 'f', 2));
         }
@@ -615,10 +741,11 @@ void PrecLandController::finishSuccess(const QString &outcome) {
                           .arg(outcome)
                           .arg(m_totalTimer.elapsed() / 1000.0, 0, 'f', 1));
     logLine("RESULT",
-            QString(" Vị trí cuối: North=%1 m, East=%2 m, Alt=%3 m | Sai số ngang e_xy = %4 m (%5)")
+            QString(" Vị trí cuối: North=%1 m, East=%2 m, Alt=%3 m, Yaw=%4 deg | Sai số ngang e_xy = %5 m (%6)")
                 .arg(tel.northM, 0, 'f', 3)
                 .arg(tel.eastM, 0, 'f', 3)
                 .arg(finalAlt, 0, 'f', 2)
+                .arg(tel.yawRad * 180.0f / static_cast<float>(M_PI), 0, 'f', 1)
                 .arg(errHoriz, 0, 'f', 3)
                 .arg(errHoriz <= 0.30f ? "PASS <= 0.30m" : "OVER 0.30m"));
     logLine("RESULT",
@@ -709,6 +836,10 @@ void PrecLandController::failAndExit(const QString &reason) {
     logLine("ERROR", QString(" [THẤT BẠI] %1").arg(reason));
     logLine("ERROR", "==========================================================================");
     QCoreApplication::exit(1);
+}
+
+float PrecLandController::wrapPi(float rad) {
+    return std::atan2(std::sin(rad), std::cos(rad));
 }
 
 } // namespace precland

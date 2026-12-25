@@ -245,12 +245,13 @@ TagDetectionResult TagPoseEstimator::estimate(
             cv::SOLVEPNP_IPPE_SQUARE);
 
         if (ok && tvec[2] > 0.05) {
+            cv::Mat R;
+            cv::Rodrigues(rvec, R);
+
             const bool hasOffset = (std::fabs(spec.bullseyeOffsetEastM) > 1e-6f) ||
                                    (std::fabs(spec.bullseyeOffsetNorthM) > 1e-6f);
             cv::Vec3d bullseyeCam = tvec;
             if (hasOffset) {
-                cv::Mat R;
-                cv::Rodrigues(rvec, R);
                 const cv::Vec3d offsetTag(spec.bullseyeOffsetEastM, spec.bullseyeOffsetNorthM, 0.0);
                 const cv::Mat pCam = R * cv::Mat(offsetTag) + cv::Mat(tvec);
                 bullseyeCam = cv::Vec3d(
@@ -264,6 +265,13 @@ TagDetectionResult TagPoseEstimator::estimate(
                 res.validTagId = spec.id;
                 res.rvec = rvec;
                 res.tvec = bullseyeCam;
+
+                // Cột thứ 2 của R là vector đơn vị trục +Y_tag (cạnh trên AprilTag) trong Camera Optical (+X phải, +Y xuống).
+                // Đổi sang BODY_FRD (+X_Fwd = -Y_cam, +Y_Right = +X_cam): góc > 0 nghĩa là tag lệch phải (CW).
+                const double uFwd = -R.at<double>(1, 1);
+                const double uRight = R.at<double>(0, 1);
+                res.hasTagYaw = true;
+                res.tagYawErrRad = static_cast<float>(std::atan2(uRight, uFwd));
 
                 res.poseCam.valid = true;
                 res.poseCam.xCamM = static_cast<float>(bullseyeCam[0]);
@@ -327,7 +335,7 @@ TagDetectionResult TagPoseEstimator::estimate(
         cv::line(res.debugImage, cv::Point(cx, cy - 12), cv::Point(cx, cy + 12), cv::Scalar(0, 255, 255), 1);
 
         // Nền HUD góc trên trái
-        cv::rectangle(res.debugImage, cv::Rect(10, 10, 560, 82), cv::Scalar(20, 20, 20), -1);
+        cv::rectangle(res.debugImage, cv::Rect(10, 10, 620, 82), cv::Scalar(20, 20, 20), -1);
         char line1[128];
         char line2[128];
         char line3[128];
@@ -339,13 +347,14 @@ TagDetectionResult TagPoseEstimator::estimate(
                           m_cfg.dictionaryName.c_str(), m_cfg.validTagId, res.rejectedWrongIdCount);
         }
         if (res.detected && res.targetFrd.valid) {
-            std::snprintf(line2, sizeof(line2), "PAD CAM (m): X=%.2f  Y=%.2f  Z=%.2f",
-                          res.poseCam.xCamM, res.poseCam.yCamM, res.poseCam.zCamM);
+            const double yawErrDeg = res.hasTagYaw ? (res.tagYawErrRad * 180.0 / CV_PI) : 0.0;
+            std::snprintf(line2, sizeof(line2), "PAD CAM (m): X=%.2f  Y=%.2f  Z=%.2f  |  YawErr=%+.1f deg",
+                          res.poseCam.xCamM, res.poseCam.yCamM, res.poseCam.zCamM, yawErrDeg);
             std::snprintf(line3, sizeof(line3), "BODY_FRD (m): Fwd=%.2f  Right=%.2f  Down=%.2f  Dist=%.2f",
                           res.targetFrd.xFwdM, res.targetFrd.yRightM, res.targetFrd.zDownM, res.targetFrd.distanceM);
-            cv::putText(res.debugImage, line1, cv::Point(20, 32), cv::FONT_HERSHEY_SIMPLEX, 0.50, cv::Scalar(220, 220, 220), 1);
-            cv::putText(res.debugImage, line2, cv::Point(20, 56), cv::FONT_HERSHEY_SIMPLEX, 0.50, cv::Scalar(180, 255, 180), 1);
-            cv::putText(res.debugImage, line3, cv::Point(20, 80), cv::FONT_HERSHEY_SIMPLEX, 0.50, cv::Scalar(0, 255, 0), 1);
+            cv::putText(res.debugImage, line1, cv::Point(20, 32), cv::FONT_HERSHEY_SIMPLEX, 0.49, cv::Scalar(220, 220, 220), 1);
+            cv::putText(res.debugImage, line2, cv::Point(20, 56), cv::FONT_HERSHEY_SIMPLEX, 0.49, cv::Scalar(180, 255, 180), 1);
+            cv::putText(res.debugImage, line3, cv::Point(20, 80), cv::FONT_HERSHEY_SIMPLEX, 0.49, cv::Scalar(0, 255, 0), 1);
         } else {
             std::snprintf(line2, sizeof(line2), "STATUS: NO VALID TAG (LANDING_TARGET NOT SENT)");
             std::snprintf(line3, sizeof(line3), "Total markers seen: %d", res.totalMarkersSeen);

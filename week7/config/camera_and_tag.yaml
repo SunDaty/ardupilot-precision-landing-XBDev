@@ -1,0 +1,41 @@
+%YAML:1.0
+---
+# =============================================================================
+# Cấu hình Camera Pinhole & AprilTag 36h11 kế thừa từ Tuần 6 (Gazebo / Video)
+# Khớp với sensor downward_camera trong week6/models/iris_downward_cam/model.sdf
+#   - Độ phân giải: 800 x 600
+#   - HFOV = 90 deg (1.57079632679 rad) => fx = fy = 400.0, cx = 400.0, cy = 300.0
+# =============================================================================
+
+image_width: 800
+image_height: 600
+horizontal_fov_rad: 1.57079632679
+
+camera_matrix: !!opencv-matrix
+  rows: 3
+  cols: 3
+  dt: d
+  data: [ 400.0, 0.0, 400.0,
+          0.0, 400.0, 300.0,
+          0.0, 0.0, 1.0 ]
+
+dist_coeffs: !!opencv-matrix
+  rows: 1
+  cols: 5
+  dt: d
+  data: [ 0.0, 0.0, 0.0, 0.0, 0.0 ]
+
+# Cấu hình Marker
+dictionary: "DICT_APRILTAG_36h11"
+corner_refinement: "apriltag"
+mount: "downward"
+valid_tag_id: 0
+tag_size_m: 0.40
+
+# Độ lệch tâm quang học Camera so với trọng tâm Drone (hệ BODY_FRD, mét)
+cam_offset_x_frd_m: 0.0
+cam_offset_y_frd_m: 0.0
+cam_offset_z_frd_m: 0.05
+
+# Topic ảnh Gazebo Transport
+gz_camera_topic: "/downward_camera/image"

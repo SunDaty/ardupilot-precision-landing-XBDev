@@ -24,6 +24,7 @@ int main(int argc, char *argv[]) {
     QCommandLineOption padEOpt("pad-east", "Tọa độ Đông (E) của tâm bàn đáp (m)", "m", "0.0");
     QCommandLineOption cutAltOpt("cut-target-alt", "Độ cao cắt luồng LANDING_TARGET (<0 là không cắt)", "m", "-1.0");
     QCommandLineOption strictOpt("plnd-strict", "Ghi đè tham số PLND_STRICT (0, 1, 2; -1 là giữ mặc định)", "val", "-1");
+    QCommandLineOption yawAlignOpt("yaw-align-alt", "Độ cao khóa góc Yaw theo tag trong GUIDED (<0: tắt, 0: khóa ngay trước LAND, >0: hạ tới độ cao này rồi khóa Yaw)", "m", "-1.0");
     QCommandLineOption stageTimeoutOpt("stage-timeout", "Thời gian chờ tối đa mỗi chặng (s, mặc định: 150)", "sec", "150.0");
     QCommandLineOption visionCfgOpt("vision-config", "Đường dẫn camera_and_tag.yaml", "path",
                                     "/home/nxd/INTERN_TERM/week6/config/camera_and_tag.yaml");
@@ -36,7 +37,7 @@ int main(int argc, char *argv[]) {
     parser.addOptions({
         modeOpt, caseOpt, portOpt, altOpt,
         startNOpt, startEOpt, padNOpt, padEOpt,
-        cutAltOpt, strictOpt, stageTimeoutOpt,
+        cutAltOpt, strictOpt, yawAlignOpt, stageTimeoutOpt,
         visionCfgOpt, videoOpt, snapshotOpt, guiOpt,
         logOpt, csvOpt
     });
@@ -53,6 +54,7 @@ int main(int argc, char *argv[]) {
     cfg.padEastM           = parser.value(padEOpt).toFloat();
     cfg.cutTargetAltM      = parser.value(cutAltOpt).toFloat();
     cfg.plndStrictOverride = parser.value(strictOpt).toInt();
+    cfg.yawAlignAltM       = parser.value(yawAlignOpt).toFloat();
     cfg.stageTimeoutSec    = parser.value(stageTimeoutOpt).toDouble();
     cfg.visionConfigPath   = parser.value(visionCfgOpt);
     cfg.videoFilePath      = parser.value(videoOpt);

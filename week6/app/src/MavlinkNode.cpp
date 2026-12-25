@@ -249,7 +249,7 @@ void MavlinkNode::sendTakeoff(float altM) {
     sendCommandLong(MAV_CMD_NAV_TAKEOFF, 0, 0, 0, 0, 0, 0, altM);
 }
 
-void MavlinkNode::sendPositionSetpointLocalNed(float northM, float eastM, float downM) {
+void MavlinkNode::sendPositionSetpointLocalNed(float northM, float eastM, float downM, float yawRad) {
     mavlink_message_t msg{};
     mavlink_msg_set_position_target_local_ned_pack(
         kCompanionSysId,
@@ -263,7 +263,7 @@ void MavlinkNode::sendPositionSetpointLocalNed(float northM, float eastM, float 
         northM, eastM, downM,
         0.0f, 0.0f, 0.0f,
         0.0f, 0.0f, 0.0f,
-        0.0f, 0.0f); // yaw = 0.0 rad (giữ mũi Drone hướng chính Bắc)
+        yawRad, 0.0f);
     sendRawMessage(msg);
 }
 

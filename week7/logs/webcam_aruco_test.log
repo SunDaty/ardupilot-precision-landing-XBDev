@@ -1,0 +1,170 @@
+[2026-12-24 12:11:51.822] [INFO] ==========================================================================
+[2026-12-24 12:11:51.822] [INFO]  WING DELIVERY VISION APP — CASE: wing_case (source=webcam, vision_only=true, headless=false)
+[2026-12-24 12:11:51.822] [INFO] ==========================================================================
+[2026-12-24 12:11:51.823] [VISION] Config: res=640x480 | dict=DICT_4X4_50 | refine=CORNER_REFINE_SUBPIX | mount=front_webcam | valid_tags=[ID=10(0.120m)] | mirror_preview=OFF
+[2026-12-24 12:11:51.823] [VISION] Calib RMS Reprojection Error: 0.4626 px
+[2026-12-24 12:11:52.232] [VISION] Đã mở nguồn ảnh: Webcam(index=0, V4L2, 640x480, fourcc=MJPG, fps=30, autofocus=AUTO/UNSUPPORTED)
+[2026-12-24 12:11:52.232] [STAGE] [VISION-ONLY] Bắt đầu nhận diện + ước lượng tư thế 3D (KHÔNG kết nối UDP MAVLink). Nhấn Q/ESC hoặc Ctrl+C để thoát.
+[2026-12-24 12:11:52.275] [POSE] STATUS=LOST | valid=0 lost=1 rejected_wrong_id=0 | pose=NONE
+[2026-12-24 12:11:52.425] [POSE] STATUS=LOST | valid=0 lost=3 rejected_wrong_id=0 | pose=NONE
+[2026-12-24 12:11:52.617] [POSE] STATUS=LOST | valid=0 lost=6 rejected_wrong_id=0 | pose=NONE
+[2026-12-24 12:11:52.808] [POSE] STATUS=LOST | valid=0 lost=9 rejected_wrong_id=0 | pose=NONE
+[2026-12-24 12:11:53.000] [POSE] STATUS=LOST | valid=0 lost=12 rejected_wrong_id=0 | pose=NONE
+[2026-12-24 12:11:53.161] [POSE] STATUS=LOST | valid=0 lost=15 rejected_wrong_id=0 | pose=NONE
+[2026-12-24 12:11:53.352] [POSE] STATUS=LOST | valid=0 lost=18 rejected_wrong_id=0 | pose=NONE
+[2026-12-24 12:11:53.544] [POSE] STATUS=LOST | valid=0 lost=21 rejected_wrong_id=0 | pose=NONE
+[2026-12-24 12:11:53.737] [POSE] STATUS=VALID | ID=10 | valid=2 lost=22 rejected_wrong_id=0 | reproj_px=0.72 | tvec=(-0.160, 0.047, 0.440) m | BODY_FRD=(Xf=-0.047, Yr=-0.160, Zd=0.440, dist=0.470) m
+[2026-12-24 12:11:53.928] [POSE] STATUS=VALID | ID=10 | valid=5 lost=22 rejected_wrong_id=0 | reproj_px=2.05 | tvec=(-0.120, 0.003, 0.436) m | BODY_FRD=(Xf=-0.003, Yr=-0.120, Zd=0.436, dist=0.452) m
+[2026-12-24 12:11:54.120] [POSE] STATUS=VALID | ID=10 | valid=8 lost=22 rejected_wrong_id=0 | reproj_px=0.90 | tvec=(-0.093, -0.013, 0.399) m | BODY_FRD=(Xf=0.013, Yr=-0.093, Zd=0.399, dist=0.410) m
+[2026-12-24 12:11:54.312] [POSE] STATUS=LOST | valid=8 lost=25 rejected_wrong_id=0 | pose=NONE
+[2026-12-24 12:11:54.504] [POSE] STATUS=LOST | valid=8 lost=28 rejected_wrong_id=0 | pose=NONE
+[2026-12-24 12:11:54.695] [POSE] STATUS=LOST | valid=8 lost=31 rejected_wrong_id=0 | pose=NONE
+[2026-12-24 12:11:54.888] [POSE] STATUS=VALID | ID=10 | valid=10 lost=32 rejected_wrong_id=3 | reproj_px=0.60 | tvec=(-0.079, -0.001, 0.434) m | BODY_FRD=(Xf=0.001, Yr=-0.079, Zd=0.434, dist=0.441) m
+[2026-12-24 12:11:55.079] [POSE] STATUS=VALID | ID=10 | valid=13 lost=32 rejected_wrong_id=6 | reproj_px=0.43 | tvec=(-0.089, 0.000, 0.424) m | BODY_FRD=(Xf=-0.000, Yr=-0.089, Zd=0.424, dist=0.433) m
+[2026-12-24 12:11:55.272] [POSE] STATUS=VALID | ID=10 | valid=16 lost=32 rejected_wrong_id=9 | reproj_px=0.57 | tvec=(-0.097, 0.003, 0.402) m | BODY_FRD=(Xf=-0.003, Yr=-0.097, Zd=0.402, dist=0.414) m
+[2026-12-24 12:11:55.464] [POSE] STATUS=VALID | ID=10 | valid=19 lost=32 rejected_wrong_id=12 | reproj_px=0.63 | tvec=(-0.108, 0.007, 0.388) m | BODY_FRD=(Xf=-0.007, Yr=-0.108, Zd=0.388, dist=0.403) m
+[2026-12-24 12:11:55.656] [POSE] STATUS=VALID | ID=10 | valid=22 lost=32 rejected_wrong_id=15 | reproj_px=0.73 | tvec=(-0.120, 0.011, 0.382) m | BODY_FRD=(Xf=-0.011, Yr=-0.120, Zd=0.382, dist=0.401) m
+[2026-12-24 12:11:55.847] [POSE] STATUS=VALID | ID=10 | valid=25 lost=32 rejected_wrong_id=18 | reproj_px=0.78 | tvec=(-0.129, 0.014, 0.383) m | BODY_FRD=(Xf=-0.014, Yr=-0.129, Zd=0.383, dist=0.404) m
+[2026-12-24 12:11:56.041] [POSE] STATUS=VALID | ID=10 | valid=28 lost=32 rejected_wrong_id=21 | reproj_px=0.76 | tvec=(-0.133, 0.016, 0.385) m | BODY_FRD=(Xf=-0.016, Yr=-0.133, Zd=0.385, dist=0.407) m
+[2026-12-24 12:11:56.233] [POSE] STATUS=VALID | ID=10 | valid=31 lost=32 rejected_wrong_id=24 | reproj_px=0.73 | tvec=(-0.134, 0.015, 0.387) m | BODY_FRD=(Xf=-0.015, Yr=-0.134, Zd=0.387, dist=0.409) m
+[2026-12-24 12:11:56.425] [POSE] STATUS=VALID | ID=10 | valid=34 lost=32 rejected_wrong_id=27 | reproj_px=0.65 | tvec=(-0.133, 0.014, 0.388) m | BODY_FRD=(Xf=-0.014, Yr=-0.133, Zd=0.388, dist=0.410) m
+[2026-12-24 12:11:56.617] [POSE] STATUS=VALID | ID=10 | valid=37 lost=32 rejected_wrong_id=30 | reproj_px=0.93 | tvec=(-0.131, 0.014, 0.389) m | BODY_FRD=(Xf=-0.014, Yr=-0.131, Zd=0.389, dist=0.411) m
+[2026-12-24 12:11:56.808] [POSE] STATUS=VALID | ID=10 | valid=40 lost=32 rejected_wrong_id=33 | reproj_px=0.76 | tvec=(-0.130, 0.012, 0.388) m | BODY_FRD=(Xf=-0.012, Yr=-0.130, Zd=0.388, dist=0.409) m
+[2026-12-24 12:11:57.001] [POSE] STATUS=VALID | ID=10 | valid=43 lost=32 rejected_wrong_id=36 | reproj_px=0.88 | tvec=(-0.131, 0.013, 0.388) m | BODY_FRD=(Xf=-0.013, Yr=-0.131, Zd=0.388, dist=0.410) m
+[2026-12-24 12:11:57.193] [POSE] STATUS=VALID | ID=10 | valid=46 lost=32 rejected_wrong_id=39 | reproj_px=0.80 | tvec=(-0.132, 0.013, 0.389) m | BODY_FRD=(Xf=-0.013, Yr=-0.132, Zd=0.389, dist=0.411) m
+[2026-12-24 12:11:57.385] [POSE] STATUS=VALID | ID=10 | valid=49 lost=32 rejected_wrong_id=42 | reproj_px=0.95 | tvec=(-0.131, 0.013, 0.389) m | BODY_FRD=(Xf=-0.013, Yr=-0.131, Zd=0.389, dist=0.410) m
+[2026-12-24 12:11:57.577] [POSE] STATUS=VALID | ID=10 | valid=52 lost=32 rejected_wrong_id=45 | reproj_px=0.78 | tvec=(-0.131, 0.013, 0.387) m | BODY_FRD=(Xf=-0.013, Yr=-0.131, Zd=0.387, dist=0.409) m
+[2026-12-24 12:11:57.768] [POSE] STATUS=VALID | ID=10 | valid=55 lost=32 rejected_wrong_id=48 | reproj_px=0.86 | tvec=(-0.131, 0.014, 0.385) m | BODY_FRD=(Xf=-0.014, Yr=-0.131, Zd=0.385, dist=0.407) m
+[2026-12-24 12:11:57.961] [POSE] STATUS=VALID | ID=10 | valid=58 lost=32 rejected_wrong_id=51 | reproj_px=0.86 | tvec=(-0.133, 0.013, 0.384) m | BODY_FRD=(Xf=-0.013, Yr=-0.133, Zd=0.384, dist=0.407) m
+[2026-12-24 12:11:58.152] [POSE] STATUS=VALID | ID=10 | valid=61 lost=32 rejected_wrong_id=54 | reproj_px=0.75 | tvec=(-0.135, 0.010, 0.383) m | BODY_FRD=(Xf=-0.010, Yr=-0.135, Zd=0.383, dist=0.407) m
+[2026-12-24 12:11:58.345] [POSE] STATUS=VALID | ID=10 | valid=64 lost=32 rejected_wrong_id=57 | reproj_px=0.99 | tvec=(-0.142, 0.009, 0.381) m | BODY_FRD=(Xf=-0.009, Yr=-0.142, Zd=0.381, dist=0.406) m
+[2026-12-24 12:11:58.536] [POSE] STATUS=VALID | ID=10 | valid=67 lost=32 rejected_wrong_id=60 | reproj_px=1.07 | tvec=(-0.151, 0.014, 0.375) m | BODY_FRD=(Xf=-0.014, Yr=-0.151, Zd=0.375, dist=0.405) m
+[2026-12-24 12:11:58.728] [POSE] STATUS=VALID | ID=10 | valid=70 lost=32 rejected_wrong_id=63 | reproj_px=0.14 | tvec=(-0.169, 0.032, 0.393) m | BODY_FRD=(Xf=-0.032, Yr=-0.169, Zd=0.393, dist=0.429) m
+[2026-12-24 12:11:58.920] [POSE] STATUS=LOST | valid=70 lost=35 rejected_wrong_id=66 | pose=NONE
+[2026-12-24 12:11:59.112] [POSE] STATUS=LOST | valid=70 lost=38 rejected_wrong_id=69 | pose=NONE
+[2026-12-24 12:11:59.304] [POSE] STATUS=VALID | ID=10 | valid=72 lost=39 rejected_wrong_id=72 | reproj_px=0.11 | tvec=(-0.150, 0.036, 0.372) m | BODY_FRD=(Xf=-0.036, Yr=-0.150, Zd=0.372, dist=0.403) m
+[2026-12-24 12:11:59.497] [POSE] STATUS=VALID | ID=10 | valid=75 lost=39 rejected_wrong_id=75 | reproj_px=0.39 | tvec=(-0.141, 0.038, 0.368) m | BODY_FRD=(Xf=-0.038, Yr=-0.141, Zd=0.368, dist=0.396) m
+[2026-12-24 12:11:59.689] [POSE] STATUS=VALID | ID=10 | valid=78 lost=39 rejected_wrong_id=78 | reproj_px=0.50 | tvec=(-0.144, 0.037, 0.365) m | BODY_FRD=(Xf=-0.037, Yr=-0.144, Zd=0.365, dist=0.394) m
+[2026-12-24 12:11:59.881] [POSE] STATUS=VALID | ID=10 | valid=81 lost=39 rejected_wrong_id=81 | reproj_px=0.47 | tvec=(-0.164, 0.043, 0.394) m | BODY_FRD=(Xf=-0.043, Yr=-0.164, Zd=0.394, dist=0.429) m
+[2026-12-24 12:12:00.072] [POSE] STATUS=LOST | valid=81 lost=42 rejected_wrong_id=84 | pose=NONE
+[2026-12-24 12:12:00.264] [POSE] STATUS=LOST | valid=81 lost=45 rejected_wrong_id=87 | pose=NONE
+[2026-12-24 12:12:00.456] [POSE] STATUS=VALID | ID=10 | valid=82 lost=47 rejected_wrong_id=90 | reproj_px=0.11 | tvec=(-0.169, 0.048, 0.397) m | BODY_FRD=(Xf=-0.048, Yr=-0.169, Zd=0.397, dist=0.434) m
+[2026-12-24 12:12:00.649] [POSE] STATUS=VALID | ID=10 | valid=85 lost=47 rejected_wrong_id=93 | reproj_px=0.17 | tvec=(-0.158, 0.048, 0.373) m | BODY_FRD=(Xf=-0.048, Yr=-0.158, Zd=0.373, dist=0.408) m
+[2026-12-24 12:12:00.841] [POSE] STATUS=VALID | ID=10 | valid=88 lost=47 rejected_wrong_id=96 | reproj_px=0.19 | tvec=(-0.158, 0.049, 0.376) m | BODY_FRD=(Xf=-0.049, Yr=-0.158, Zd=0.376, dist=0.411) m
+[2026-12-24 12:12:01.032] [POSE] STATUS=VALID | ID=10 | valid=91 lost=47 rejected_wrong_id=99 | reproj_px=0.09 | tvec=(-0.160, 0.049, 0.376) m | BODY_FRD=(Xf=-0.049, Yr=-0.160, Zd=0.376, dist=0.411) m
+[2026-12-24 12:12:01.225] [POSE] STATUS=VALID | ID=10 | valid=94 lost=47 rejected_wrong_id=102 | reproj_px=0.39 | tvec=(-0.174, 0.054, 0.402) m | BODY_FRD=(Xf=-0.054, Yr=-0.174, Zd=0.402, dist=0.441) m
+[2026-12-24 12:12:01.417] [POSE] STATUS=VALID | ID=10 | valid=97 lost=47 rejected_wrong_id=105 | reproj_px=0.27 | tvec=(-0.161, 0.049, 0.373) m | BODY_FRD=(Xf=-0.049, Yr=-0.161, Zd=0.373, dist=0.409) m
+[2026-12-24 12:12:01.609] [POSE] STATUS=VALID | ID=10 | valid=100 lost=47 rejected_wrong_id=108 | reproj_px=0.09 | tvec=(-0.160, 0.050, 0.372) m | BODY_FRD=(Xf=-0.050, Yr=-0.160, Zd=0.372, dist=0.408) m
+[2026-12-24 12:12:01.801] [POSE] STATUS=VALID | ID=10 | valid=103 lost=47 rejected_wrong_id=111 | reproj_px=0.63 | tvec=(-0.171, 0.053, 0.400) m | BODY_FRD=(Xf=-0.053, Yr=-0.171, Zd=0.400, dist=0.439) m
+[2026-12-24 12:12:01.993] [POSE] STATUS=VALID | ID=10 | valid=106 lost=47 rejected_wrong_id=114 | reproj_px=0.14 | tvec=(-0.158, 0.050, 0.373) m | BODY_FRD=(Xf=-0.050, Yr=-0.158, Zd=0.373, dist=0.408) m
+[2026-12-24 12:12:02.185] [POSE] STATUS=VALID | ID=10 | valid=109 lost=47 rejected_wrong_id=117 | reproj_px=1.45 | tvec=(-0.170, 0.057, 0.402) m | BODY_FRD=(Xf=-0.057, Yr=-0.170, Zd=0.402, dist=0.440) m
+[2026-12-24 12:12:02.376] [POSE] STATUS=VALID | ID=10 | valid=112 lost=47 rejected_wrong_id=120 | reproj_px=0.13 | tvec=(-0.156, 0.053, 0.372) m | BODY_FRD=(Xf=-0.053, Yr=-0.156, Zd=0.372, dist=0.407) m
+[2026-12-24 12:12:02.569] [POSE] STATUS=VALID | ID=10 | valid=115 lost=47 rejected_wrong_id=123 | reproj_px=0.11 | tvec=(-0.156, 0.054, 0.371) m | BODY_FRD=(Xf=-0.054, Yr=-0.156, Zd=0.371, dist=0.406) m
+[2026-12-24 12:12:02.761] [POSE] STATUS=VALID | ID=10 | valid=118 lost=47 rejected_wrong_id=126 | reproj_px=0.49 | tvec=(-0.168, 0.061, 0.396) m | BODY_FRD=(Xf=-0.061, Yr=-0.168, Zd=0.396, dist=0.435) m
+[2026-12-24 12:12:02.952] [POSE] STATUS=LOST | valid=118 lost=50 rejected_wrong_id=129 | pose=NONE
+[2026-12-24 12:12:03.144] [POSE] STATUS=LOST | valid=118 lost=53 rejected_wrong_id=132 | pose=NONE
+[2026-12-24 12:12:03.337] [POSE] STATUS=LOST | valid=118 lost=56 rejected_wrong_id=135 | pose=NONE
+[2026-12-24 12:12:03.527] [POSE] STATUS=LOST | valid=118 lost=59 rejected_wrong_id=138 | pose=NONE
+[2026-12-24 12:12:03.720] [POSE] STATUS=LOST | valid=118 lost=62 rejected_wrong_id=141 | pose=NONE
+[2026-12-24 12:12:03.912] [POSE] STATUS=VALID | ID=10 | valid=119 lost=64 rejected_wrong_id=144 | reproj_px=0.87 | tvec=(-0.161, 0.072, 0.388) m | BODY_FRD=(Xf=-0.072, Yr=-0.161, Zd=0.388, dist=0.427) m
+[2026-12-24 12:12:04.105] [POSE] STATUS=VALID | ID=10 | valid=122 lost=64 rejected_wrong_id=147 | reproj_px=0.24 | tvec=(-0.146, 0.072, 0.365) m | BODY_FRD=(Xf=-0.072, Yr=-0.146, Zd=0.365, dist=0.399) m
+[2026-12-24 12:12:04.297] [POSE] STATUS=LOST | valid=123 lost=66 rejected_wrong_id=150 | pose=NONE
+[2026-12-24 12:12:04.489] [POSE] STATUS=LOST | valid=123 lost=69 rejected_wrong_id=153 | pose=NONE
+[2026-12-24 12:12:04.680] [POSE] STATUS=LOST | valid=123 lost=72 rejected_wrong_id=156 | pose=NONE
+[2026-12-24 12:12:04.873] [POSE] STATUS=LOST | valid=123 lost=75 rejected_wrong_id=159 | pose=NONE
+[2026-12-24 12:12:05.065] [POSE] STATUS=VALID | ID=10 | valid=124 lost=77 rejected_wrong_id=162 | reproj_px=1.07 | tvec=(-0.154, 0.054, 0.383) m | BODY_FRD=(Xf=-0.054, Yr=-0.154, Zd=0.383, dist=0.417) m
+[2026-12-24 12:12:05.256] [POSE] STATUS=VALID | ID=10 | valid=127 lost=77 rejected_wrong_id=165 | reproj_px=0.27 | tvec=(-0.125, 0.059, 0.354) m | BODY_FRD=(Xf=-0.059, Yr=-0.125, Zd=0.354, dist=0.380) m
+[2026-12-24 12:12:05.449] [POSE] STATUS=VALID | ID=10 | valid=130 lost=77 rejected_wrong_id=168 | reproj_px=0.75 | tvec=(-0.104, 0.096, 0.381) m | BODY_FRD=(Xf=-0.096, Yr=-0.104, Zd=0.381, dist=0.407) m
+[2026-12-24 12:12:05.641] [POSE] STATUS=LOST | valid=130 lost=80 rejected_wrong_id=169 | pose=NONE
+[2026-12-24 12:12:05.832] [POSE] STATUS=LOST | valid=130 lost=83 rejected_wrong_id=169 | pose=NONE
+[2026-12-24 12:12:06.024] [POSE] STATUS=LOST | valid=130 lost=86 rejected_wrong_id=169 | pose=NONE
+[2026-12-24 12:12:06.191] [POSE] STATUS=LOST | valid=130 lost=89 rejected_wrong_id=169 | pose=NONE
+[2026-12-24 12:12:06.376] [POSE] STATUS=LOST | valid=130 lost=92 rejected_wrong_id=169 | pose=NONE
+[2026-12-24 12:12:06.568] [POSE] STATUS=VALID | ID=10 | valid=133 lost=92 rejected_wrong_id=171 | reproj_px=1.04 | tvec=(-0.096, 0.093, 0.382) m | BODY_FRD=(Xf=-0.093, Yr=-0.096, Zd=0.382, dist=0.404) m
+[2026-12-24 12:12:06.760] [POSE] STATUS=VALID | ID=10 | valid=136 lost=92 rejected_wrong_id=174 | reproj_px=3.14 | tvec=(-0.105, 0.066, 0.372) m | BODY_FRD=(Xf=-0.066, Yr=-0.105, Zd=0.372, dist=0.393) m
+[2026-12-24 12:12:06.953] [POSE] STATUS=VALID | ID=10 | valid=139 lost=92 rejected_wrong_id=177 | reproj_px=0.77 | tvec=(-0.120, 0.057, 0.409) m | BODY_FRD=(Xf=-0.057, Yr=-0.120, Zd=0.409, dist=0.431) m
+[2026-12-24 12:12:07.150] [POSE] STATUS=VALID | ID=10 | valid=142 lost=92 rejected_wrong_id=180 | reproj_px=0.52 | tvec=(-0.125, 0.057, 0.455) m | BODY_FRD=(Xf=-0.057, Yr=-0.125, Zd=0.455, dist=0.475) m
+[2026-12-24 12:12:07.337] [POSE] STATUS=VALID | ID=10 | valid=145 lost=92 rejected_wrong_id=183 | reproj_px=0.30 | tvec=(-0.125, 0.066, 0.481) m | BODY_FRD=(Xf=-0.066, Yr=-0.125, Zd=0.481, dist=0.501) m
+[2026-12-24 12:12:07.529] [POSE] STATUS=VALID | ID=10 | valid=148 lost=92 rejected_wrong_id=186 | reproj_px=0.26 | tvec=(-0.123, 0.066, 0.489) m | BODY_FRD=(Xf=-0.066, Yr=-0.123, Zd=0.489, dist=0.508) m
+[2026-12-24 12:12:07.721] [POSE] STATUS=VALID | ID=10 | valid=151 lost=92 rejected_wrong_id=189 | reproj_px=0.21 | tvec=(-0.118, 0.071, 0.477) m | BODY_FRD=(Xf=-0.071, Yr=-0.118, Zd=0.477, dist=0.497) m
+[2026-12-24 12:12:07.913] [POSE] STATUS=VALID | ID=10 | valid=154 lost=92 rejected_wrong_id=192 | reproj_px=0.32 | tvec=(-0.110, 0.088, 0.469) m | BODY_FRD=(Xf=-0.088, Yr=-0.110, Zd=0.469, dist=0.490) m
+[2026-12-24 12:12:08.104] [POSE] STATUS=LOST | valid=156 lost=93 rejected_wrong_id=195 | pose=NONE
+[2026-12-24 12:12:08.297] [POSE] STATUS=LOST | valid=156 lost=96 rejected_wrong_id=198 | pose=NONE
+[2026-12-24 12:12:08.489] [POSE] STATUS=LOST | valid=156 lost=99 rejected_wrong_id=201 | pose=NONE
+[2026-12-24 12:12:08.681] [POSE] STATUS=VALID | ID=10 | valid=159 lost=99 rejected_wrong_id=204 | reproj_px=1.11 | tvec=(-0.077, 0.094, 0.447) m | BODY_FRD=(Xf=-0.094, Yr=-0.077, Zd=0.447, dist=0.463) m
+[2026-12-24 12:12:08.873] [POSE] STATUS=VALID | ID=10 | valid=162 lost=99 rejected_wrong_id=207 | reproj_px=0.99 | tvec=(-0.059, 0.086, 0.441) m | BODY_FRD=(Xf=-0.086, Yr=-0.059, Zd=0.441, dist=0.453) m
+[2026-12-24 12:12:09.065] [POSE] STATUS=VALID | ID=10 | valid=165 lost=99 rejected_wrong_id=210 | reproj_px=0.87 | tvec=(-0.056, 0.082, 0.439) m | BODY_FRD=(Xf=-0.082, Yr=-0.056, Zd=0.439, dist=0.450) m
+[2026-12-24 12:12:09.258] [POSE] STATUS=VALID | ID=10 | valid=168 lost=99 rejected_wrong_id=213 | reproj_px=0.91 | tvec=(-0.051, 0.082, 0.433) m | BODY_FRD=(Xf=-0.082, Yr=-0.051, Zd=0.433, dist=0.443) m
+[2026-12-24 12:12:09.449] [POSE] STATUS=VALID | ID=10 | valid=171 lost=99 rejected_wrong_id=216 | reproj_px=0.87 | tvec=(-0.049, 0.083, 0.430) m | BODY_FRD=(Xf=-0.083, Yr=-0.049, Zd=0.430, dist=0.441) m
+[2026-12-24 12:12:09.641] [POSE] STATUS=VALID | ID=10 | valid=174 lost=99 rejected_wrong_id=219 | reproj_px=0.87 | tvec=(-0.049, 0.082, 0.429) m | BODY_FRD=(Xf=-0.082, Yr=-0.049, Zd=0.429, dist=0.439) m
+[2026-12-24 12:12:09.832] [POSE] STATUS=VALID | ID=10 | valid=177 lost=99 rejected_wrong_id=222 | reproj_px=0.86 | tvec=(-0.050, 0.082, 0.424) m | BODY_FRD=(Xf=-0.082, Yr=-0.050, Zd=0.424, dist=0.435) m
+[2026-12-24 12:12:10.024] [POSE] STATUS=VALID | ID=10 | valid=180 lost=99 rejected_wrong_id=225 | reproj_px=1.18 | tvec=(-0.059, 0.080, 0.426) m | BODY_FRD=(Xf=-0.080, Yr=-0.059, Zd=0.426, dist=0.438) m
+[2026-12-24 12:12:10.216] [POSE] STATUS=VALID | ID=10 | valid=183 lost=99 rejected_wrong_id=228 | reproj_px=1.31 | tvec=(-0.081, 0.065, 0.434) m | BODY_FRD=(Xf=-0.065, Yr=-0.081, Zd=0.434, dist=0.447) m
+[2026-12-24 12:12:10.409] [POSE] STATUS=VALID | ID=10 | valid=186 lost=99 rejected_wrong_id=231 | reproj_px=1.62 | tvec=(-0.097, 0.045, 0.440) m | BODY_FRD=(Xf=-0.045, Yr=-0.097, Zd=0.440, dist=0.453) m
+[2026-12-24 12:12:10.600] [POSE] STATUS=VALID | ID=10 | valid=189 lost=99 rejected_wrong_id=234 | reproj_px=1.15 | tvec=(-0.104, 0.030, 0.444) m | BODY_FRD=(Xf=-0.030, Yr=-0.104, Zd=0.444, dist=0.457) m
+[2026-12-24 12:12:10.792] [POSE] STATUS=VALID | ID=10 | valid=192 lost=99 rejected_wrong_id=237 | reproj_px=1.15 | tvec=(-0.108, 0.020, 0.446) m | BODY_FRD=(Xf=-0.020, Yr=-0.108, Zd=0.446, dist=0.460) m
+[2026-12-24 12:12:10.985] [POSE] STATUS=VALID | ID=10 | valid=195 lost=99 rejected_wrong_id=240 | reproj_px=0.96 | tvec=(-0.108, 0.014, 0.445) m | BODY_FRD=(Xf=-0.014, Yr=-0.108, Zd=0.445, dist=0.458) m
+[2026-12-24 12:12:11.176] [POSE] STATUS=VALID | ID=10 | valid=198 lost=99 rejected_wrong_id=243 | reproj_px=0.95 | tvec=(-0.114, 0.023, 0.451) m | BODY_FRD=(Xf=-0.023, Yr=-0.114, Zd=0.451, dist=0.466) m
+[2026-12-24 12:12:11.368] [POSE] STATUS=VALID | ID=10 | valid=201 lost=99 rejected_wrong_id=246 | reproj_px=0.45 | tvec=(-0.111, 0.030, 0.460) m | BODY_FRD=(Xf=-0.030, Yr=-0.111, Zd=0.460, dist=0.474) m
+[2026-12-24 12:12:11.560] [POSE] STATUS=VALID | ID=10 | valid=204 lost=99 rejected_wrong_id=249 | reproj_px=0.41 | tvec=(-0.119, 0.033, 0.464) m | BODY_FRD=(Xf=-0.033, Yr=-0.119, Zd=0.464, dist=0.480) m
+[2026-12-24 12:12:11.753] [POSE] STATUS=VALID | ID=10 | valid=207 lost=99 rejected_wrong_id=252 | reproj_px=0.63 | tvec=(-0.125, 0.035, 0.464) m | BODY_FRD=(Xf=-0.035, Yr=-0.125, Zd=0.464, dist=0.482) m
+[2026-12-24 12:12:11.945] [POSE] STATUS=VALID | ID=10 | valid=210 lost=99 rejected_wrong_id=255 | reproj_px=0.64 | tvec=(-0.124, 0.037, 0.464) m | BODY_FRD=(Xf=-0.037, Yr=-0.124, Zd=0.464, dist=0.482) m
+[2026-12-24 12:12:12.137] [POSE] STATUS=VALID | ID=10 | valid=213 lost=99 rejected_wrong_id=258 | reproj_px=0.80 | tvec=(-0.121, 0.037, 0.459) m | BODY_FRD=(Xf=-0.037, Yr=-0.121, Zd=0.459, dist=0.477) m
+[2026-12-24 12:12:12.329] [POSE] STATUS=VALID | ID=10 | valid=216 lost=99 rejected_wrong_id=261 | reproj_px=0.50 | tvec=(-0.117, 0.036, 0.451) m | BODY_FRD=(Xf=-0.036, Yr=-0.117, Zd=0.451, dist=0.468) m
+[2026-12-24 12:12:12.521] [POSE] STATUS=VALID | ID=10 | valid=219 lost=99 rejected_wrong_id=264 | reproj_px=0.48 | tvec=(-0.111, 0.030, 0.447) m | BODY_FRD=(Xf=-0.030, Yr=-0.111, Zd=0.447, dist=0.461) m
+[2026-12-24 12:12:12.713] [POSE] STATUS=VALID | ID=10 | valid=222 lost=99 rejected_wrong_id=267 | reproj_px=0.75 | tvec=(-0.095, 0.028, 0.439) m | BODY_FRD=(Xf=-0.028, Yr=-0.095, Zd=0.439, dist=0.450) m
+[2026-12-24 12:12:12.905] [POSE] STATUS=VALID | ID=10 | valid=225 lost=99 rejected_wrong_id=270 | reproj_px=0.75 | tvec=(-0.083, 0.035, 0.429) m | BODY_FRD=(Xf=-0.035, Yr=-0.083, Zd=0.429, dist=0.439) m
+[2026-12-24 12:12:13.097] [POSE] STATUS=VALID | ID=10 | valid=228 lost=99 rejected_wrong_id=270 | reproj_px=0.96 | tvec=(-0.068, 0.044, 0.422) m | BODY_FRD=(Xf=-0.044, Yr=-0.068, Zd=0.422, dist=0.430) m
+[2026-12-24 12:12:13.288] [POSE] STATUS=VALID | ID=10 | valid=231 lost=99 rejected_wrong_id=272 | reproj_px=1.35 | tvec=(-0.052, 0.052, 0.414) m | BODY_FRD=(Xf=-0.052, Yr=-0.052, Zd=0.414, dist=0.421) m
+[2026-12-24 12:12:13.481] [POSE] STATUS=VALID | ID=10 | valid=234 lost=99 rejected_wrong_id=275 | reproj_px=1.15 | tvec=(-0.039, 0.058, 0.413) m | BODY_FRD=(Xf=-0.058, Yr=-0.039, Zd=0.413, dist=0.419) m
+[2026-12-24 12:12:13.674] [POSE] STATUS=VALID | ID=10 | valid=237 lost=99 rejected_wrong_id=278 | reproj_px=0.99 | tvec=(-0.036, 0.060, 0.415) m | BODY_FRD=(Xf=-0.060, Yr=-0.036, Zd=0.415, dist=0.421) m
+[2026-12-24 12:12:13.865] [POSE] STATUS=VALID | ID=10 | valid=240 lost=99 rejected_wrong_id=281 | reproj_px=0.94 | tvec=(-0.034, 0.058, 0.418) m | BODY_FRD=(Xf=-0.058, Yr=-0.034, Zd=0.418, dist=0.423) m
+[2026-12-24 12:12:14.057] [POSE] STATUS=VALID | ID=10 | valid=243 lost=99 rejected_wrong_id=284 | reproj_px=1.02 | tvec=(-0.033, 0.059, 0.416) m | BODY_FRD=(Xf=-0.059, Yr=-0.033, Zd=0.416, dist=0.422) m
+[2026-12-24 12:12:14.249] [POSE] STATUS=VALID | ID=10 | valid=246 lost=99 rejected_wrong_id=287 | reproj_px=1.04 | tvec=(-0.033, 0.058, 0.416) m | BODY_FRD=(Xf=-0.058, Yr=-0.033, Zd=0.416, dist=0.422) m
+[2026-12-24 12:12:14.441] [POSE] STATUS=VALID | ID=10 | valid=249 lost=99 rejected_wrong_id=290 | reproj_px=1.01 | tvec=(-0.033, 0.059, 0.416) m | BODY_FRD=(Xf=-0.059, Yr=-0.033, Zd=0.416, dist=0.422) m
+[2026-12-24 12:12:14.634] [POSE] STATUS=VALID | ID=10 | valid=252 lost=99 rejected_wrong_id=293 | reproj_px=1.05 | tvec=(-0.033, 0.059, 0.415) m | BODY_FRD=(Xf=-0.059, Yr=-0.033, Zd=0.415, dist=0.421) m
+[2026-12-24 12:12:14.825] [POSE] STATUS=VALID | ID=10 | valid=255 lost=99 rejected_wrong_id=296 | reproj_px=1.17 | tvec=(-0.034, 0.060, 0.416) m | BODY_FRD=(Xf=-0.060, Yr=-0.034, Zd=0.416, dist=0.421) m
+[2026-12-24 12:12:15.017] [POSE] STATUS=VALID | ID=10 | valid=258 lost=99 rejected_wrong_id=299 | reproj_px=1.09 | tvec=(-0.036, 0.060, 0.417) m | BODY_FRD=(Xf=-0.060, Yr=-0.036, Zd=0.417, dist=0.423) m
+[2026-12-24 12:12:15.209] [POSE] STATUS=VALID | ID=10 | valid=261 lost=99 rejected_wrong_id=302 | reproj_px=1.60 | tvec=(-0.048, 0.055, 0.422) m | BODY_FRD=(Xf=-0.055, Yr=-0.048, Zd=0.422, dist=0.428) m
+[2026-12-24 12:12:15.401] [POSE] STATUS=VALID | ID=10 | valid=264 lost=99 rejected_wrong_id=305 | reproj_px=1.83 | tvec=(-0.066, 0.047, 0.430) m | BODY_FRD=(Xf=-0.047, Yr=-0.066, Zd=0.430, dist=0.437) m
+[2026-12-24 12:12:15.593] [POSE] STATUS=VALID | ID=10 | valid=267 lost=99 rejected_wrong_id=308 | reproj_px=1.25 | tvec=(-0.077, 0.050, 0.424) m | BODY_FRD=(Xf=-0.050, Yr=-0.077, Zd=0.424, dist=0.434) m
+[2026-12-24 12:12:15.785] [POSE] STATUS=VALID | ID=10 | valid=270 lost=99 rejected_wrong_id=311 | reproj_px=0.84 | tvec=(-0.097, 0.058, 0.426) m | BODY_FRD=(Xf=-0.058, Yr=-0.097, Zd=0.426, dist=0.441) m
+[2026-12-24 12:12:15.977] [POSE] STATUS=VALID | ID=10 | valid=273 lost=99 rejected_wrong_id=314 | reproj_px=1.09 | tvec=(-0.097, 0.054, 0.431) m | BODY_FRD=(Xf=-0.054, Yr=-0.097, Zd=0.431, dist=0.445) m
+[2026-12-24 12:12:16.169] [POSE] STATUS=VALID | ID=10 | valid=276 lost=99 rejected_wrong_id=317 | reproj_px=0.97 | tvec=(-0.101, 0.045, 0.432) m | BODY_FRD=(Xf=-0.045, Yr=-0.101, Zd=0.432, dist=0.446) m
+[2026-12-24 12:12:16.361] [POSE] STATUS=VALID | ID=10 | valid=279 lost=99 rejected_wrong_id=320 | reproj_px=0.48 | tvec=(-0.100, 0.038, 0.430) m | BODY_FRD=(Xf=-0.038, Yr=-0.100, Zd=0.430, dist=0.443) m
+[2026-12-24 12:12:16.553] [POSE] STATUS=VALID | ID=10 | valid=282 lost=99 rejected_wrong_id=323 | reproj_px=0.44 | tvec=(-0.101, 0.038, 0.426) m | BODY_FRD=(Xf=-0.038, Yr=-0.101, Zd=0.426, dist=0.440) m
+[2026-12-24 12:12:16.745] [POSE] STATUS=VALID | ID=10 | valid=285 lost=99 rejected_wrong_id=326 | reproj_px=0.57 | tvec=(-0.100, 0.038, 0.425) m | BODY_FRD=(Xf=-0.038, Yr=-0.100, Zd=0.425, dist=0.438) m
+[2026-12-24 12:12:16.937] [POSE] STATUS=VALID | ID=10 | valid=288 lost=99 rejected_wrong_id=329 | reproj_px=0.69 | tvec=(-0.102, 0.035, 0.426) m | BODY_FRD=(Xf=-0.035, Yr=-0.102, Zd=0.426, dist=0.440) m
+[2026-12-24 12:12:17.129] [POSE] STATUS=VALID | ID=10 | valid=291 lost=99 rejected_wrong_id=332 | reproj_px=0.72 | tvec=(-0.112, 0.035, 0.426) m | BODY_FRD=(Xf=-0.035, Yr=-0.112, Zd=0.426, dist=0.442) m
+[2026-12-24 12:12:17.321] [POSE] STATUS=VALID | ID=10 | valid=294 lost=99 rejected_wrong_id=333 | reproj_px=1.18 | tvec=(-0.113, 0.031, 0.432) m | BODY_FRD=(Xf=-0.031, Yr=-0.113, Zd=0.432, dist=0.448) m
+[2026-12-24 12:12:17.513] [POSE] STATUS=VALID | ID=10 | valid=297 lost=99 rejected_wrong_id=333 | reproj_px=1.31 | tvec=(-0.093, 0.013, 0.439) m | BODY_FRD=(Xf=-0.013, Yr=-0.093, Zd=0.439, dist=0.449) m
+[2026-12-24 12:12:17.705] [POSE] STATUS=VALID | ID=10 | valid=300 lost=99 rejected_wrong_id=333 | reproj_px=0.93 | tvec=(-0.071, 0.000, 0.442) m | BODY_FRD=(Xf=-0.000, Yr=-0.071, Zd=0.442, dist=0.448) m
+[2026-12-24 12:12:17.897] [POSE] STATUS=VALID | ID=10 | valid=303 lost=99 rejected_wrong_id=333 | reproj_px=0.64 | tvec=(-0.063, -0.005, 0.442) m | BODY_FRD=(Xf=0.005, Yr=-0.063, Zd=0.442, dist=0.447) m
+[2026-12-24 12:12:18.089] [POSE] STATUS=VALID | ID=10 | valid=306 lost=99 rejected_wrong_id=333 | reproj_px=0.83 | tvec=(-0.060, -0.009, 0.443) m | BODY_FRD=(Xf=0.009, Yr=-0.060, Zd=0.443, dist=0.448) m
+[2026-12-24 12:12:18.281] [POSE] STATUS=VALID | ID=10 | valid=309 lost=99 rejected_wrong_id=333 | reproj_px=0.87 | tvec=(-0.057, -0.010, 0.443) m | BODY_FRD=(Xf=0.010, Yr=-0.057, Zd=0.443, dist=0.446) m
+[2026-12-24 12:12:18.473] [POSE] STATUS=VALID | ID=10 | valid=312 lost=99 rejected_wrong_id=333 | reproj_px=0.47 | tvec=(-0.052, -0.011, 0.444) m | BODY_FRD=(Xf=0.011, Yr=-0.052, Zd=0.444, dist=0.447) m
+[2026-12-24 12:12:18.665] [POSE] STATUS=VALID | ID=10 | valid=315 lost=99 rejected_wrong_id=333 | reproj_px=0.68 | tvec=(-0.052, -0.010, 0.441) m | BODY_FRD=(Xf=0.010, Yr=-0.052, Zd=0.441, dist=0.444) m
+[2026-12-24 12:12:18.857] [POSE] STATUS=VALID | ID=10 | valid=318 lost=99 rejected_wrong_id=333 | reproj_px=0.52 | tvec=(-0.057, -0.009, 0.440) m | BODY_FRD=(Xf=0.009, Yr=-0.057, Zd=0.440, dist=0.444) m
+[2026-12-24 12:12:19.049] [POSE] STATUS=VALID | ID=10 | valid=321 lost=99 rejected_wrong_id=333 | reproj_px=0.43 | tvec=(-0.061, -0.009, 0.437) m | BODY_FRD=(Xf=0.009, Yr=-0.061, Zd=0.437, dist=0.441) m
+[2026-12-24 12:12:19.241] [POSE] STATUS=VALID | ID=10 | valid=324 lost=99 rejected_wrong_id=333 | reproj_px=0.53 | tvec=(-0.063, -0.007, 0.434) m | BODY_FRD=(Xf=0.007, Yr=-0.063, Zd=0.434, dist=0.439) m
+[2026-12-24 12:12:19.433] [POSE] STATUS=VALID | ID=10 | valid=327 lost=99 rejected_wrong_id=333 | reproj_px=1.00 | tvec=(-0.068, -0.003, 0.427) m | BODY_FRD=(Xf=0.003, Yr=-0.068, Zd=0.427, dist=0.432) m
+[2026-12-24 12:12:19.625] [POSE] STATUS=VALID | ID=10 | valid=330 lost=99 rejected_wrong_id=333 | reproj_px=5.44 | tvec=(-0.073, 0.032, 0.365) m | BODY_FRD=(Xf=-0.032, Yr=-0.073, Zd=0.365, dist=0.374) m
+[2026-12-24 12:12:19.817] [POSE] STATUS=LOST | valid=330 lost=102 rejected_wrong_id=333 | pose=NONE
+[2026-12-24 12:12:20.009] [POSE] STATUS=LOST | valid=330 lost=105 rejected_wrong_id=333 | pose=NONE
+[2026-12-24 12:12:20.201] [POSE] STATUS=LOST | valid=330 lost=108 rejected_wrong_id=333 | pose=NONE
+[2026-12-24 12:12:20.393] [POSE] STATUS=LOST | valid=330 lost=111 rejected_wrong_id=333 | pose=NONE
+[2026-12-24 12:12:20.585] [POSE] STATUS=LOST | valid=330 lost=114 rejected_wrong_id=333 | pose=NONE
+[2026-12-24 12:12:20.777] [POSE] STATUS=LOST | valid=330 lost=117 rejected_wrong_id=333 | pose=NONE
+[2026-12-24 12:12:20.968] [POSE] STATUS=LOST | valid=330 lost=120 rejected_wrong_id=333 | pose=NONE
+[2026-12-24 12:12:21.161] [POSE] STATUS=LOST | valid=330 lost=123 rejected_wrong_id=333 | pose=NONE
+[2026-12-24 12:12:21.352] [POSE] STATUS=LOST | valid=330 lost=126 rejected_wrong_id=333 | pose=NONE
+[2026-12-24 12:12:21.544] [POSE] STATUS=LOST | valid=330 lost=129 rejected_wrong_id=333 | pose=NONE
+[2026-12-24 12:12:21.736] [POSE] STATUS=LOST | valid=330 lost=132 rejected_wrong_id=333 | pose=NONE
+[2026-12-24 12:12:21.928] [POSE] STATUS=LOST | valid=330 lost=135 rejected_wrong_id=333 | pose=NONE
+[2026-12-24 12:12:21.967] [RESULT] ==========================================================================
+[2026-12-24 12:12:21.967] [RESULT]  TỔNG KẾT VISION-ONLY [wing_case] (source=webcam, dict=DICT_4X4_50, refine=CORNER_REFINE_SUBPIX)
+[2026-12-24 12:12:21.967] [RESULT]  Tổng số frame đã xử lý : 465
+[2026-12-24 12:12:21.967] [RESULT]  valid (tag hợp lệ)     : 330 (ID=10)
+[2026-12-24 12:12:21.967] [RESULT]  lost (mất/bỏ qua tag)  : 135
+[2026-12-24 12:12:21.967] [RESULT]  rejected_wrong_id      : 333
+[2026-12-24 12:12:21.967] [RESULT] ==========================================================================

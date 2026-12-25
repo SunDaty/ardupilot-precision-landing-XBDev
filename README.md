@@ -166,10 +166,11 @@ cmake -S /home/nxd/INTERN_TERM/week6/app -B /home/nxd/INTERN_TERM/week6/app/buil
 cmake --build /home/nxd/INTERN_TERM/week6/app/build -j$(nproc)
 ctest --test-dir /home/nxd/INTERN_TERM/week6/app/build --output-on-failure
 
-# Mặc định mở Gazebo Sim 8 + cửa sổ OpenCV HUD ở độ cao 25 m (Bàn đáp Đa tỉ lệ ID=1 1.60m + ID=0 0.40m):
-/home/nxd/INTERN_TERM/week6/scripts/run_full_gazebo_demo.sh                               # random --alt 25 (tự in --seed)
-/home/nxd/INTERN_TERM/week6/scripts/run_full_gazebo_demo.sh random --alt 25 --seed 101    # tái lập ca 25 m
-/home/nxd/INTERN_TERM/week6/scripts/run_full_gazebo_demo.sh pos1 --alt 5                  # quay lại cấu hình 5 m cũ
+# Mặc định mở Gazebo Sim 8 + cửa sổ OpenCV HUD ở độ cao 25 m (LUÔN random vị trí; bắt buộc chọn góc tag mỗi lần chạy):
+/home/nxd/INTERN_TERM/week6/scripts/run_full_gazebo_demo.sh                               # hỏi trực tiếp góc --tag-yaw trong terminal
+/home/nxd/INTERN_TERM/week6/scripts/run_full_gazebo_demo.sh --tag-yaw 30                  # random --alt 25 --tag-yaw 30 --yaw-align-alt 5
+/home/nxd/INTERN_TERM/week6/scripts/run_full_gazebo_demo.sh --alt 5 --tag-yaw -45         # random cấu hình 5 m (khóa Yaw tại 5 m)
+/home/nxd/INTERN_TERM/week6/scripts/run_full_gazebo_demo.sh --tag-yaw 30 --lost           # kịch bản mất tag (PLND_STRICT=1)
 /home/nxd/INTERN_TERM/week6/scripts/run_full_gazebo_demo.sh --suite                       # 4 ca nghiệm thu 5 m chuẩn (headless)
 /home/nxd/INTERN_TERM/week6/scripts/run_week6_video_test.sh                               # Tuần 6A (video mẫu 100/100)
 ```
@@ -204,6 +205,8 @@ Trên camera `800×600` (`fx = 400 px`, `DICT_APRILTAG_36h11` lưới `8×8`), k
 | :--- | :--- | :--- | :---: | :---: | :---: |
 | `week6_25m_rand_101_pos2_nw` | `(+7.00, -6.50)` (`9.55 m`) | `ID=1 @ 25.01 m` → `ID=0 @ 6.94–4.29 m` | **`0.000`** | `720 / 94` | `78.9 s` |
 | `week6_25m_rand_202_pos4_sw` | `(-7.00, -6.50)` (`9.55 m`) | `ID=1 @ 25.00 m` → `ID=0 @ 6.94–4.24 m` | **`0.000`** | `707 / 95` | `78.2 s` |
+| `week6_25m_rand_101_pos2_nw_yaw30` *(khóa Yaw `@5m`)* | `(+7.00, -6.50)` (`tag=+30°`) | `DroneYaw = -30.3°` (`TagYawErr=-29.9°→1.1°`) | **`0.000`** | `792 / 87` | `80.7 s` |
+| `week6_5m_pos1_se_yawm45` *(khóa Yaw trước `LAND`)* | `(-1.80, +1.50)` (`tag=-45°`) | `DroneYaw = +47.1°` (`TagYawErr=+46.0°→-2.5°`) | **`0.000`** | `289 / 77` | `44.0 s` |
 
 ![Ảnh debug camera đáy 25m khóa ID=1 và quy đổi tâm đáp PAD(0,0)](./week6/logs/week6_25m_overlay.png)
 

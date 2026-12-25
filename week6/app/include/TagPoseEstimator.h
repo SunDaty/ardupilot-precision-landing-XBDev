@@ -45,6 +45,8 @@ struct TagDetectionResult {
 
     cv::Vec3d rvec{};
     cv::Vec3d tvec{};                // Tọa độ tâm đáp (0,0) [m] trong hệ Camera Optical
+    bool hasTagYaw = false;
+    float tagYawErrRad = 0.0f;       // Sai lệch yaw cạnh trên tag (+Y_tag) so với mũi Drone (+X_FRD), rad (+CW / -CCW)
     PoseCam poseCam{};
     TargetBodyFRD targetFrd{};
     cv::Mat debugImage;              // Ảnh vẽ khung xanh/đỏ, trục 3D và HUD tọa độ BODY_FRD

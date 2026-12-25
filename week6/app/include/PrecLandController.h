@@ -46,6 +46,7 @@ private:
         TAKEOFF,
         FLY_TO_START_OFFSET,
         PRE_LAND_TARGET_LOCK,
+        ALIGN_YAW_GUIDED,
         SET_MODE_LAND,
         LAND_TRACKING,
         DONE
@@ -57,6 +58,7 @@ private:
     void failAndExit(const QString &reason);
     void processVisionFrame(bool allowSendMavlink);
     void writeCsvRow(const QString &outcome, float finalErrNorthM, float finalErrEastM, float finalErrHorizM, float finalAltM);
+    static float wrapPi(float rad);
 
     RunConfig m_cfg;
     MavlinkNode *m_mav = nullptr;
@@ -104,6 +106,18 @@ private:
     float m_altAtCutM = 0.0f;
     float m_minAltAfterCutBeforeRetryM = 999.0f;
     float m_maxAltDuringRetryM = 0.0f;
+
+    // Trạng thái khóa góc Yaw theo AprilTag trong GUIDED
+    bool m_yawAligned = false;
+    bool m_targetYawLocked = false;
+    bool m_hasLatestTagYaw = false;
+    float m_latestTagYawErrRad = 0.0f;
+    float m_yawHoldN = 0.0f;
+    float m_yawHoldE = 0.0f;
+    float m_yawHoldDown = -5.0f;
+    float m_targetYawRad = 0.0f;
+    QElapsedTimer m_yawStableTimer;
+    QElapsedTimer m_yawTrimTimer;
 };
 
 } // namespace precland

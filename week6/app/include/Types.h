@@ -74,6 +74,12 @@ struct RunConfig {
     // Nếu >= 0: Gửi MAVLink PARAM_SET ghi đè PLND_STRICT (0, 1 hoặc 2) trước khi bay
     int plndStrictOverride = -1;
 
+    // Độ cao khóa góc Yaw theo AprilTag trong GUIDED:
+    //   < 0: Tắt khóa Yaw
+    //   = 0: Khóa ngay tại độ cao xuất phát trước khi vào LAND
+    //   > 0: Hạ xuống <= yawAlignAltM rồi chuyển/giữ GUIDED để xoay mũi khớp tag trước khi vào LAND
+    float yawAlignAltM = -1.0f;
+
     // Cấu hình Vision / Camera
     QString visionConfigPath = "/home/nxd/INTERN_TERM/week6/config/camera_and_tag.yaml";
     QString videoFilePath;

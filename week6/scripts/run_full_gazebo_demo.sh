@@ -28,6 +28,75 @@ CSV_5M="$LOG_DIR/week6_5m_runs.csv"
 
 mkdir -p "$LOG_DIR"
 
+# Phân tích tham số thống nhất (luôn random vị trí; bắt buộc chọn --tag-yaw mỗi lần chạy)
+IS_LOST=0
+ALT_ARG="25"
+SEED=""
+TAG_YAW=""
+YAW_ALIGN_ALT=""
+HEADLESS=0
+RUN_SUITE=0
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --suite) RUN_SUITE=1; shift ;;
+    --lost) IS_LOST=1; shift ;;
+    --headless) HEADLESS=1; shift ;;
+    --alt)
+      [[ $# -ge 2 ]] || { echo "[ERROR] Thiếu giá trị cho --alt" >&2; exit 1; }
+      ALT_ARG="$2"; shift 2 ;;
+    --seed)
+      [[ $# -ge 2 ]] || { echo "[ERROR] Thiếu giá trị cho --seed" >&2; exit 1; }
+      SEED="$2"; shift 2 ;;
+    --tag-yaw)
+      [[ $# -ge 2 ]] || { echo "[ERROR] Thiếu giá trị cho --tag-yaw" >&2; exit 1; }
+      TAG_YAW="$2"; shift 2 ;;
+    --yaw-align-alt)
+      [[ $# -ge 2 ]] || { echo "[ERROR] Thiếu giá trị cho --yaw-align-alt" >&2; exit 1; }
+      YAW_ALIGN_ALT="$2"; shift 2 ;;
+    -h|--help)
+      echo "Cách dùng:"
+      echo "  $0 --tag-yaw <độ> [--alt 25|5] [--seed N] [--yaw-align-alt M] [--lost] [--headless]"
+      echo "  $0 --suite   # Bộ 4 ca nghiệm thu 5 m chuẩn (xuất week6_acceptance_summary.csv)"
+      echo "Lưu ý: Mọi lần chạy thường LUÔN chọn vị trí xuất phát ngẫu nhiên (đã bỏ các cờ pos1/pos2/pos3/pos4/random)."
+      echo "  --tag-yaw DEG       : (BẮT BUỘC) Góc xoay cụm bàn đáp (vd: 0, 30, -45, 90, 180; hỏi trực tiếp nếu mở terminal)"
+      echo "  --alt M             : Độ cao bay (mặc định 25 m đa tỉ lệ; <10 m dùng thế giới 5 m đơn cấp)"
+      echo "  --seed N            : Cố định hạt giống random để tái lập vị trí xuất phát"
+      echo "  --yaw-align-alt M   : Độ cao khóa Yaw theo tag (<0 tắt, 0 khóa ngay trước LAND, >0 mặc định 5.0 m)"
+      echo "  --lost              : Bật kịch bản mất tag giữa chừng (PLND_STRICT=1)"
+      echo "  --headless          : Chạy Gazebo không mở GUI"
+      exit 0
+      ;;
+    pos1|pos2|pos3|pos4|random)
+      echo "[ERROR] Đã bỏ tham số '$1'. Mọi lần chạy thường luôn chọn vị trí xuất phát random (dùng --seed N để tái lập)." >&2
+      echo "        Chạy: $0 --tag-yaw <độ> [--alt 25|5] [--seed N] [--headless]" >&2
+      exit 1
+      ;;
+    lost)
+      echo "[ERROR] Dùng cờ '--lost' thay vì tham số vị trí 'lost'." >&2
+      exit 1
+      ;;
+    *)
+      echo "[ERROR] Tham số không hợp lệ: '$1'. Xem '$0 --help'." >&2
+      exit 1
+      ;;
+  esac
+done
+
+if [[ "$RUN_SUITE" -eq 0 ]]; then
+  if [[ -z "$TAG_YAW" && -t 0 ]]; then
+    read -rp "Nhập góc Yaw của AprilTag (độ, vd 0, 30, -45, 90, 180): " TAG_YAW
+  fi
+  if [[ -z "$TAG_YAW" ]]; then
+    echo "[ERROR] Bắt buộc phải chọn góc xoay AprilTag mỗi lần chạy bằng --tag-yaw <độ> (vd: --tag-yaw 30 hoặc --tag-yaw -45)!" >&2
+    exit 1
+  fi
+  if ! python3 -c "import math, sys; v=float(sys.argv[1]); assert math.isfinite(v)" "$TAG_YAW" 2>/dev/null; then
+    echo "[ERROR] Giá trị --tag-yaw không hợp lệ: '$TAG_YAW' (phải là số thực hữu hạn, vd: 0, 30, -45, 90, 180)." >&2
+    exit 1
+  fi
+fi
+
 cmake -S "$APP_DIR" -B "$BUILD_DIR" >/dev/null
 cmake --build "$BUILD_DIR" -j"$(nproc)" >/dev/null
 
@@ -80,6 +149,8 @@ run_single_gazebo_case() {
   local PARM_PLND="${11}"
   local CFG_YAML="${12}"
   local STAGE_TIMEOUT="${13}"
+  local YAW_ALIGN_ALT="${14:--1.0}"
+  local TAG_YAW_LBL="${15:-default}"
 
   stop_sim_stack
   trap cleanup_gz EXIT
@@ -99,7 +170,7 @@ run_single_gazebo_case() {
 
   echo ""
   echo "=========================================================================="
-  echo " [GAZEBO ${UI_LABEL}] CASE: $CASE_NAME | Start=(N=${START_N}m, E=${START_E}m, Alt=${ALT}m) | Cut=${CUT_ALT}m"
+  echo " [GAZEBO ${UI_LABEL}] CASE: $CASE_NAME | Start=(N=${START_N}m, E=${START_E}m, Alt=${ALT}m) | Cut=${CUT_ALT}m | TagYaw=${TAG_YAW_LBL} deg | YawAlignAlt=${YAW_ALIGN_ALT} m"
   echo "=========================================================================="
 
   setsid gz sim $GZ_FLAGS -v3 "$WORLD_FILE" >"$LOG_DIR/gz_${CASE_NAME}.log" 2>&1 &
@@ -132,6 +203,7 @@ run_single_gazebo_case() {
     --start-east "$START_E" \
     --cut-target-alt "$CUT_ALT" \
     --plnd-strict "$STRICT_VAL" \
+    --yaw-align-alt "$YAW_ALIGN_ALT" \
     --vision-config "$CFG_YAML" \
     --stage-timeout "$STAGE_TIMEOUT" \
     "${EXTRA_ARGS[@]}" \
@@ -145,36 +217,42 @@ run_single_gazebo_case() {
   return "$RC"
 }
 
-# Phân tích tham số thống nhất
-CASE_ARG="random"
-ALT_ARG="25"
-SEED=""
-HEADLESS=0
-RUN_SUITE=0
+prepare_rotated_world() {
+  local SRC_WORLD="$1"
+  local DST_WORLD="$2"
+  local YAW_DEG="$3"
+  python3 - "$SRC_WORLD" "$DST_WORLD" "$YAW_DEG" <<'PY'
+import math, re, sys
+src, dst, yaw_str = sys.argv[1], sys.argv[2], sys.argv[3]
+yaw = float(yaw_str)
+rad = math.radians(yaw)
+with open(src, "r", encoding="utf-8") as f:
+    text = f.read()
 
-while [[ $# -gt 0 ]]; do
-  case "$1" in
-    --suite) RUN_SUITE=1; shift ;;
-    --headless) HEADLESS=1; shift ;;
-    --alt) ALT_ARG="$2"; shift 2 ;;
-    --seed) SEED="$2"; shift 2 ;;
-    -h|--help)
-      echo "Cách dùng:"
-      echo "  $0 [random|pos1|pos2|pos3|lost] [--alt 25|5] [--seed N] [--headless]"
-      echo "  $0 --suite   # Bộ 4 ca nghiệm thu 5 m chuẩn (xuất week6_acceptance_summary.csv)"
-      echo "Mặc định: mở Gazebo Sim 8 + OpenCV HUD với 'random --alt 25' (bàn đáp Đa tỉ lệ ID=1 1.60m + ID=0 0.40m)."
-      exit 0
-      ;;
-    *) CASE_ARG="$1"; shift ;;
-  esac
-done
+def replace_include_pose(xml: str, model_uri: str, pose_val: str) -> str:
+    pattern = rf'(<include>\s*<uri>{re.escape(model_uri)}</uri>\s*)<pose[^>]*>[^<]*</pose>'
+    new_xml, count = re.subn(pattern, rf'\1<pose degrees="true">{pose_val}</pose>', xml, count=1)
+    if count != 1:
+        raise RuntimeError(f"Could not find include block for {model_uri} in {src}")
+    return new_xml
+
+text = replace_include_pose(text, "model://aruco_landing_pad", f"0 0 0 0 0 {yaw:.2f}")
+if "model://aruco_coarse_tag_id1" in text:
+    x1 = -1.30 * math.cos(rad)
+    y1 = -1.30 * math.sin(rad)
+    text = replace_include_pose(text, "model://aruco_coarse_tag_id1", f"{x1:.6f} {y1:.6f} 0 0 0 {yaw:.2f}")
+
+with open(dst, "w", encoding="utf-8") as f:
+    f.write(text)
+PY
+}
 
 if [[ "$RUN_SUITE" -eq 1 ]]; then
   rm -f "$CSV_SUITE"
-  run_single_gazebo_case "week6_gz_pos1_se"           -1.8  1.5 5.0 -1.0 1 1 ""                                "$CSV_SUITE" "$WORLD_5M" "$PARM_5M" "$CFG_5M" 150
-  run_single_gazebo_case "week6_gz_pos2_nw"            1.8 -1.6 5.0 -1.0 1 1 ""                                "$CSV_SUITE" "$WORLD_5M" "$PARM_5M" "$CFG_5M" 150
-  run_single_gazebo_case "week6_gz_pos3_ne_distractor" 1.6  1.5 5.0 -1.0 1 1 "$LOG_DIR/week6_gazebo_overlay.png" "$CSV_SUITE" "$WORLD_5M" "$PARM_5M" "$CFG_5M" 150
-  run_single_gazebo_case "week6_gz_lost_tag"          -1.5  1.0 5.2  3.2 1 1 ""                                "$CSV_SUITE" "$WORLD_5M" "$PARM_5M" "$CFG_5M" 150
+  run_single_gazebo_case "week6_gz_pos1_se"           -1.8  1.5 5.0 -1.0 1 1 ""                                "$CSV_SUITE" "$WORLD_5M" "$PARM_5M" "$CFG_5M" 150 -1.0 "30"
+  run_single_gazebo_case "week6_gz_pos2_nw"            1.8 -1.6 5.0 -1.0 1 1 ""                                "$CSV_SUITE" "$WORLD_5M" "$PARM_5M" "$CFG_5M" 150 -1.0 "30"
+  run_single_gazebo_case "week6_gz_pos3_ne_distractor" 1.6  1.5 5.0 -1.0 1 1 "$LOG_DIR/week6_gazebo_overlay.png" "$CSV_SUITE" "$WORLD_5M" "$PARM_5M" "$CFG_5M" 150 -1.0 "30"
+  run_single_gazebo_case "week6_gz_lost_tag"          -1.5  1.0 5.2  3.2 1 1 ""                                "$CSV_SUITE" "$WORLD_5M" "$PARM_5M" "$CFG_5M" 150 -1.0 "30"
   echo ""
   echo "=== BẢNG TỔNG HỢP NGHIỆM THU TUẦN 6 ($CSV_SUITE) ==="
   cat "$CSV_SUITE"
@@ -201,9 +279,10 @@ else
   ALT_TAG="5m"
 fi
 
-SELECTED="$CASE_ARG"
 PREFIX=""
-if [[ "$CASE_ARG" == "random" ]]; then
+if [[ "$IS_LOST" -eq 1 ]]; then
+  SELECTED="lost"
+else
   if [[ -z "$SEED" ]]; then
     SEED="$(date +%s)"
   fi
@@ -213,7 +292,7 @@ if [[ "$CASE_ARG" == "random" ]]; then
     SELECTED="$(python3 -c "import random; r=random.Random(int('$SEED')); print(r.choice(['pos1','pos2','pos3']))")"
   fi
   PREFIX="rand_${SEED}_"
-  echo "[RANDOM] ALT=${ALT_ARG}m | SEED=${SEED} -> chọn '${SELECTED}' (tái lập: $0 random --alt ${ALT_ARG} --seed ${SEED})"
+  echo "[RANDOM] ALT=${ALT_ARG}m | TAG_YAW=${TAG_YAW} deg | SEED=${SEED} -> chọn '${SELECTED}' (tái lập: $0 --alt ${ALT_ARG} --tag-yaw ${TAG_YAW} --seed ${SEED})"
 fi
 
 CUT_ALT="-1.0"
@@ -253,5 +332,17 @@ else
   esac
 fi
 
-FINAL_CASE_NAME="week6_${ALT_TAG}_${PREFIX}${CASE_SUFFIX}"
-run_single_gazebo_case "$FINAL_CASE_NAME" "$START_N" "$START_E" "$RUN_ALT" "$CUT_ALT" 1 "$HEADLESS" "$USE_SNAPSHOT" "$USE_CSV" "$USE_WORLD" "$USE_PARM" "$USE_CFG" "$USE_TIMEOUT"
+if [[ -z "$YAW_ALIGN_ALT" ]]; then
+  if [[ "$SELECTED" == "lost" ]]; then
+    YAW_ALIGN_ALT="-1.0"
+  else
+    YAW_ALIGN_ALT="5.0"
+  fi
+fi
+
+YAW_SAFE="${TAG_YAW//-/m}"
+ACTIVE_WORLD="$LOG_DIR/world_active_${ALT_TAG}_yaw${YAW_SAFE}.sdf"
+prepare_rotated_world "$USE_WORLD" "$ACTIVE_WORLD" "$TAG_YAW"
+
+FINAL_CASE_NAME="week6_${ALT_TAG}_${PREFIX}${CASE_SUFFIX}_yaw${YAW_SAFE}"
+run_single_gazebo_case "$FINAL_CASE_NAME" "$START_N" "$START_E" "$RUN_ALT" "$CUT_ALT" 1 "$HEADLESS" "$USE_SNAPSHOT" "$USE_CSV" "$ACTIVE_WORLD" "$USE_PARM" "$USE_CFG" "$USE_TIMEOUT" "$YAW_ALIGN_ALT" "$TAG_YAW"

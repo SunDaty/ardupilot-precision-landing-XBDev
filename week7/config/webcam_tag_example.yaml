@@ -1,0 +1,41 @@
+%YAML:1.0
+---
+# =============================================================================
+# File mẫu cấu hình ArUco / AprilTag cho webcam laptop (640 x 480)
+# LƯU Ý: camera_matrix và dist_coeffs dưới đây CHỈ LÀ GIÁ TRỊ GIẢ ĐỊNH MẪU.
+# Hãy hiệu chuẩn webcam thật bằng lệnh:
+#   ./scripts/run_webcam_calib.sh
+# để sinh file config/webcam_calib.yaml, sau đó truyền:
+#   ./scripts/run_webcam_aruco_test.sh --calib config/webcam_calib.yaml
+# =============================================================================
+
+image_width: 640
+image_height: 480
+
+camera_matrix: !!opencv-matrix
+  rows: 3
+  cols: 3
+  dt: d
+  data: [ 600.0, 0.0, 320.0,
+          0.0, 600.0, 240.0,
+          0.0, 0.0, 1.0 ]
+
+dist_coeffs: !!opencv-matrix
+  rows: 1
+  cols: 5
+  dt: d
+  data: [ 0.0, 0.0, 0.0, 0.0, 0.0 ]
+
+# Dictionary hỗ trợ: DICT_6X6_50 | DICT_4X4_50 | DICT_APRILTAG_36h11
+dictionary: "DICT_4X4_50"
+# corner_refinement: auto | none | subpix | contour | apriltag
+corner_refinement: "subpix"
+# mount: downward | front_webcam
+mount: "front_webcam"
+
+valid_tag_id: 10
+tag_size_m: 0.12
+
+cam_offset_x_frd_m: 0.0
+cam_offset_y_frd_m: 0.0
+cam_offset_z_frd_m: 0.0

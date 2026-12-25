@@ -74,10 +74,10 @@
       </link>
     </model>
 
-    <!-- Bàn đáp AprilTag chính (DICT_APRILTAG_36h11, ID = 0, cạnh đen = 0.40 m) tại gốc (0, 0) -->
+    <!-- Bàn đáp AprilTag chính (DICT_APRILTAG_36h11, ID = 0, cạnh đen = 0.40 m) tại gốc (0, 0), xoay Yaw = +30° (CCW quanh +Z_gz) -->
     <include>
       <uri>model://aruco_landing_pad</uri>
-      <pose>0 0 0 0 0 0</pose>
+      <pose degrees="true">0 0 0 0 0 30</pose>
     </include>
 
     <!-- Tag nhiễu (ID = 7) đặt lệch Đông +1.2 m, Bắc +1.2 m để kiểm chứng lọc sai ID trong Gazebo -->

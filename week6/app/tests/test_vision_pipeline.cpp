@@ -30,7 +30,8 @@ void drawSyntheticTag(
     float xCamM,
     float yCamM,
     float zCamM,
-    float tagSizeM) {
+    float tagSizeM,
+    float yawEnuDeg = 0.0f) {
     cv::Mat markerGray, markerBgr;
     cv::aruco::drawMarker(dict, id, 320, markerGray, 1);
     cv::cvtColor(markerGray, markerBgr, cv::COLOR_GRAY2BGR);
@@ -41,12 +42,18 @@ void drawSyntheticTag(
     const double cx = K.at<double>(0, 2);
     const double cy = K.at<double>(1, 2);
 
-    const std::vector<cv::Point3f> c3d = {
-        {xCamM - h, yCamM - h, zCamM},
-        {xCamM + h, yCamM - h, zCamM},
-        {xCamM + h, yCamM + h, zCamM},
-        {xCamM - h, yCamM + h, zCamM}
+    const double a = static_cast<double>(yawEnuDeg) * M_PI / 180.0;
+    const double ca = std::cos(a);
+    const double sa = std::sin(a);
+    const std::vector<cv::Point2f> local2d = {
+        {-h, -h}, {h, -h}, {h, h}, {-h, h}
     };
+    std::vector<cv::Point3f> c3d;
+    for (const auto &q : local2d) {
+        const float rx = static_cast<float>(ca * q.x + sa * q.y);
+        const float ry = static_cast<float>(-sa * q.x + ca * q.y);
+        c3d.emplace_back(xCamM + rx, yCamM + ry, zCamM);
+    }
     std::vector<cv::Point2f> dst;
     for (const auto &p : c3d) {
         dst.emplace_back(static_cast<float>(fx * p.x / p.z + cx),
@@ -162,6 +169,27 @@ int main() {
         }
     }
 
-    std::cout << "[PASS] VisionPipelineTest: Lọc mất tag, lọc ID=7, solvePnP IPPE_SQUARE, đổi trục Camera->BODY_FRD và bàn đáp Đa tỉ lệ 25m đều PASS!" << std::endl;
+    // 6. Kiểm tra trích xuất góc lệch Yaw của tag (+30° CCW và -45° CW trong ENU)
+    {
+        constexpr float kRadToDeg = 180.0f / static_cast<float>(M_PI);
+
+        cv::Mat img30(600, 800, CV_8UC3, cv::Scalar(200, 200, 200));
+        drawSyntheticTag(img30, dict, 0, cfg.cameraMatrix, 0.0f, 0.0f, 4.0f, 0.40f, +30.0f);
+        auto r30 = estimator.estimate(img30, 7000, false);
+        const float err30Deg = r30.tagYawErrRad * kRadToDeg;
+        std::cout << "DBG YAW +30 ENU -> TagYawErr=" << err30Deg << " deg" << std::endl;
+        require(r30.detected && r30.hasTagYaw && approx(err30Deg, -30.0f, 1.5f),
+                "Yaw +30 deg ENU must yield TagYawErr ~ -30 deg (turn left CCW)");
+
+        cv::Mat imgM45(600, 800, CV_8UC3, cv::Scalar(200, 200, 200));
+        drawSyntheticTag(imgM45, dict, 0, cfg.cameraMatrix, 0.0f, 0.0f, 4.0f, 0.40f, -45.0f);
+        auto rM45 = estimator.estimate(imgM45, 8000, false);
+        const float errM45Deg = rM45.tagYawErrRad * kRadToDeg;
+        std::cout << "DBG YAW -45 ENU -> TagYawErr=" << errM45Deg << " deg" << std::endl;
+        require(rM45.detected && rM45.hasTagYaw && approx(errM45Deg, +45.0f, 1.5f),
+                "Yaw -45 deg ENU must yield TagYawErr ~ +45 deg (turn right CW)");
+    }
+
+    std::cout << "[PASS] VisionPipelineTest: Lọc mất tag, lọc ID=7, solvePnP IPPE_SQUARE, đổi trục Camera->BODY_FRD, bàn đáp Đa tỉ lệ 25m và trích xuất góc Yaw đều PASS!" << std::endl;
     return 0;
 }

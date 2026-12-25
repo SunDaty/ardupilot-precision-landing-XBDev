@@ -30,7 +30,7 @@ public:
     void sendSetMode(uint32_t customMode);
     void sendArm(bool arm);
     void sendTakeoff(float altM);
-    void sendPositionSetpointLocalNed(float northM, float eastM, float downM);
+    void sendPositionSetpointLocalNed(float northM, float eastM, float downM, float yawRad = 0.0f);
     void sendParamSet(const QString &paramId, float value);
     void sendLandingTargetBodyFRD(const TargetBodyFRD &target);
 

@@ -22,8 +22,11 @@ mav.tlog.raw
 *.tlog.raw
 *.DAT
 **/sitl_run/
+**/sitl_run_*/
 **/sitl_work_*/
 **/terrain/
+week6/logs/world_active_*.sdf
+week7/config/.last_camera
 
 # Python cache
 __pycache__/
