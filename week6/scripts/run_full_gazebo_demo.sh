@@ -28,7 +28,7 @@ CSV_5M="$LOG_DIR/week6_5m_runs.csv"
 
 mkdir -p "$LOG_DIR"
 
-# Phân tích tham số thống nhất (luôn random vị trí; bắt buộc chọn --tag-yaw mỗi lần chạy)
+# Phân tích tham số thống nhất (luôn random vị trí; luôn hỏi góc Yaw của AprilTag mỗi lần chạy)
 IS_LOST=0
 ALT_ARG="25"
 SEED=""
@@ -48,18 +48,18 @@ while [[ $# -gt 0 ]]; do
     --seed)
       [[ $# -ge 2 ]] || { echo "[ERROR] Thiếu giá trị cho --seed" >&2; exit 1; }
       SEED="$2"; shift 2 ;;
-    --tag-yaw)
-      [[ $# -ge 2 ]] || { echo "[ERROR] Thiếu giá trị cho --tag-yaw" >&2; exit 1; }
-      TAG_YAW="$2"; shift 2 ;;
     --yaw-align-alt)
       [[ $# -ge 2 ]] || { echo "[ERROR] Thiếu giá trị cho --yaw-align-alt" >&2; exit 1; }
       YAW_ALIGN_ALT="$2"; shift 2 ;;
+    --tag-yaw)
+      echo "[ERROR] Đã bỏ cờ '--tag-yaw'. Script sẽ luôn hỏi nhập góc xoay AprilTag trực tiếp mỗi lần chạy." >&2
+      exit 1
+      ;;
     -h|--help)
       echo "Cách dùng:"
-      echo "  $0 --tag-yaw <độ> [--alt 25|5] [--seed N] [--yaw-align-alt M] [--lost] [--headless]"
+      echo "  $0 [--alt 25|5] [--seed N] [--yaw-align-alt M] [--lost] [--headless]"
       echo "  $0 --suite   # Bộ 4 ca nghiệm thu 5 m chuẩn (xuất week6_acceptance_summary.csv)"
-      echo "Lưu ý: Mọi lần chạy thường LUÔN chọn vị trí xuất phát ngẫu nhiên (đã bỏ các cờ pos1/pos2/pos3/pos4/random)."
-      echo "  --tag-yaw DEG       : (BẮT BUỘC) Góc xoay cụm bàn đáp (vd: 0, 30, -45, 90, 180; hỏi trực tiếp nếu mở terminal)"
+      echo "Lưu ý: Mọi lần chạy thường LUÔN random vị trí xuất phát và LUÔN hỏi nhập góc Yaw của AprilTag."
       echo "  --alt M             : Độ cao bay (mặc định 25 m đa tỉ lệ; <10 m dùng thế giới 5 m đơn cấp)"
       echo "  --seed N            : Cố định hạt giống random để tái lập vị trí xuất phát"
       echo "  --yaw-align-alt M   : Độ cao khóa Yaw theo tag (<0 tắt, 0 khóa ngay trước LAND, >0 mặc định 5.0 m)"
@@ -69,7 +69,7 @@ while [[ $# -gt 0 ]]; do
       ;;
     pos1|pos2|pos3|pos4|random)
       echo "[ERROR] Đã bỏ tham số '$1'. Mọi lần chạy thường luôn chọn vị trí xuất phát random (dùng --seed N để tái lập)." >&2
-      echo "        Chạy: $0 --tag-yaw <độ> [--alt 25|5] [--seed N] [--headless]" >&2
+      echo "        Chạy: $0 [--alt 25|5] [--seed N] [--headless]" >&2
       exit 1
       ;;
     lost)
@@ -84,15 +84,17 @@ while [[ $# -gt 0 ]]; do
 done
 
 if [[ "$RUN_SUITE" -eq 0 ]]; then
-  if [[ -z "$TAG_YAW" && -t 0 ]]; then
+  if [[ -t 0 ]]; then
     read -rp "Nhập góc Yaw của AprilTag (độ, vd 0, 30, -45, 90, 180): " TAG_YAW
+  else
+    IFS= read -r TAG_YAW || true
   fi
   if [[ -z "$TAG_YAW" ]]; then
-    echo "[ERROR] Bắt buộc phải chọn góc xoay AprilTag mỗi lần chạy bằng --tag-yaw <độ> (vd: --tag-yaw 30 hoặc --tag-yaw -45)!" >&2
+    echo "[ERROR] Bắt buộc phải nhập góc xoay AprilTag (độ, vd: 0, 30, -45, 90, 180) mỗi lần chạy!" >&2
     exit 1
   fi
   if ! python3 -c "import math, sys; v=float(sys.argv[1]); assert math.isfinite(v)" "$TAG_YAW" 2>/dev/null; then
-    echo "[ERROR] Giá trị --tag-yaw không hợp lệ: '$TAG_YAW' (phải là số thực hữu hạn, vd: 0, 30, -45, 90, 180)." >&2
+    echo "[ERROR] Góc xoay AprilTag không hợp lệ: '$TAG_YAW' (phải là số thực hữu hạn, vd: 0, 30, -45, 90, 180)." >&2
     exit 1
   fi
 fi
@@ -292,7 +294,7 @@ else
     SELECTED="$(python3 -c "import random; r=random.Random(int('$SEED')); print(r.choice(['pos1','pos2','pos3']))")"
   fi
   PREFIX="rand_${SEED}_"
-  echo "[RANDOM] ALT=${ALT_ARG}m | TAG_YAW=${TAG_YAW} deg | SEED=${SEED} -> chọn '${SELECTED}' (tái lập: $0 --alt ${ALT_ARG} --tag-yaw ${TAG_YAW} --seed ${SEED})"
+  echo "[RANDOM] ALT=${ALT_ARG}m | TAG_YAW=${TAG_YAW} deg | SEED=${SEED} -> chọn '${SELECTED}' (tái lập: $0 --alt ${ALT_ARG} --seed ${SEED})"
 fi
 
 CUT_ALT="-1.0"

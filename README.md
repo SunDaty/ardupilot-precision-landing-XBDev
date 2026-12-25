@@ -4,14 +4,14 @@ Tài liệu kiến trúc hệ thống, luồng dữ liệu thời gian thực & 
 
 | WEEK | Skills | Output |
 | :--- | :--- | :--- |
-| **Tuần 1** | ArduCopter SITL, MAVProxy, Gazebo Sim 8 | Script [run_sitl.sh](./week1/run_sitl.sh) khởi chạy SITL thuần / kèm Gazebo |
-| **Tuần 2** | Python 3, `pymavlink`, MAVLink UDP | Bay hình vuông 20m×20m ([fly_square_mission.py](./week2/fly_square_mission.py)), tham số tái lập |
-| **Tuần 3** | C++17, CMake, Qt 5/6 (`QUdpSocket`, `QTimer`), MAVLink v2.0 C | App offboard [qt_mavlink_offboard](./week3/qt_mavlink_offboard/) kiểm chứng Position, Velocity & `GUID_TIMEOUT` |
-| **Tuần 4** | ArduPilot Lua Scripting, C++/Qt Monitor, Gazebo Sim 8 | Script [xb_guided_demo.lua](./week4/scripts/xb_guided_demo.lua) chạy nội bộ trên Gazebo + [qt_lua_monitor](./week4/qt_lua_monitor/) |
-| **Tuần 5** | C++17, Qt 5/6, MAVLink v2.0 C, Gazebo 3D *(không camera)* | [week5_precland_app](./week5/app/): Target `BODY_FRD`, `random --seed`, 4 hướng lệch & `PLND_STRICT = 0,1,2` |
-| **Tuần 6** | C++17, Qt 5/6, OpenCV 4, `gz-transport13`, Gazebo Sim 8 | [week6_precland_app](./week6/app/): AprilTag 36h11 Đa tỉ lệ (`25 m`: `1.60 m` + `0.40 m`), lọc `ID=7`, `random --seed` |
+| **1** | ArduCopter SITL, MAVProxy, Gazebo Sim 8 | Script [run_sitl.sh](./week1/run_sitl.sh) khởi chạy SITL thuần / kèm Gazebo |
+| **2** | Python 3, `pymavlink`, MAVLink UDP | Bay hình vuông 20m×20m ([fly_square_mission.py](./week2/fly_square_mission.py)), tham số tái lập |
+| **3** | C++17, CMake, Qt 5/6 (`QUdpSocket`, `QTimer`), MAVLink v2.0 C | App offboard [qt_mavlink_offboard](./week3/qt_mavlink_offboard/) kiểm chứng Position, Velocity & `GUID_TIMEOUT` |
+| **4** | ArduPilot Lua Scripting, C++/Qt Monitor, Gazebo Sim 8 | Script [xb_guided_demo.lua](./week4/scripts/xb_guided_demo.lua) chạy nội bộ trên Gazebo + [qt_lua_monitor](./week4/qt_lua_monitor/) |
+| **5** | C++17, Qt 5/6, MAVLink v2.0 C, Gazebo 3D *(không camera)* | [week5_precland_app](./week5/app/): Target `BODY_FRD`, `random --seed`, 4 hướng lệch & `PLND_STRICT = 0,1,2` |
+| **6** | C++17, Qt 5/6, OpenCV 4, `gz-transport13`, Gazebo Sim 8 | [week6_precland_app](./week6/app/): AprilTag 36h11 Đa tỉ lệ (`25 m`: `1.60 m` + `0.40 m`), lọc `ID=7`, `random --seed` |
 
-### Requirements
+## Requirements
 
 - **OS**: Linux / WSL2 ( Ubuntu 22.04, `g++ 11.4.0`, `cmake 3.22.1`).
 - **ArduPilot SITL**: `~/ardupilot` (đã build `build/sitl/bin/arducopter` và header MAVLink v2.0 C tại `build/sitl/libraries/GCS_MAVLink/include/mavlink/v2.0`).
@@ -21,7 +21,7 @@ Tài liệu kiến trúc hệ thống, luồng dữ liệu thời gian thực & 
 
 ---
 
-## 2. Kịch bản Chạy Từng tuần & Kết quả Thực nghiệm
+## Kịch bản Chạy Từng tuần & Kết quả Thực nghiệm
 
 ### Tuần 1 — Khởi chạy ArduCopter SITL & Điều khiển thủ công MAVProxy
 
@@ -166,11 +166,10 @@ cmake -S /home/nxd/INTERN_TERM/week6/app -B /home/nxd/INTERN_TERM/week6/app/buil
 cmake --build /home/nxd/INTERN_TERM/week6/app/build -j$(nproc)
 ctest --test-dir /home/nxd/INTERN_TERM/week6/app/build --output-on-failure
 
-# Mặc định mở Gazebo Sim 8 + cửa sổ OpenCV HUD ở độ cao 25 m (LUÔN random vị trí; bắt buộc chọn góc tag mỗi lần chạy):
-/home/nxd/INTERN_TERM/week6/scripts/run_full_gazebo_demo.sh                               # hỏi trực tiếp góc --tag-yaw trong terminal
-/home/nxd/INTERN_TERM/week6/scripts/run_full_gazebo_demo.sh --tag-yaw 30                  # random --alt 25 --tag-yaw 30 --yaw-align-alt 5
-/home/nxd/INTERN_TERM/week6/scripts/run_full_gazebo_demo.sh --alt 5 --tag-yaw -45         # random cấu hình 5 m (khóa Yaw tại 5 m)
-/home/nxd/INTERN_TERM/week6/scripts/run_full_gazebo_demo.sh --tag-yaw 30 --lost           # kịch bản mất tag (PLND_STRICT=1)
+# Mặc định mở Gazebo Sim 8 + cửa sổ OpenCV HUD ở độ cao 25 m (LUÔN random vị trí & luôn hỏi nhập góc Yaw của tag):
+/home/nxd/INTERN_TERM/week6/scripts/run_full_gazebo_demo.sh                               # mặc định 25 m, tự hỏi nhập góc Yaw của tag
+/home/nxd/INTERN_TERM/week6/scripts/run_full_gazebo_demo.sh --alt 5                       # random cấu hình 5 m (khóa Yaw tại 5 m)
+/home/nxd/INTERN_TERM/week6/scripts/run_full_gazebo_demo.sh --lost                        # kịch bản mất tag (PLND_STRICT=1)
 /home/nxd/INTERN_TERM/week6/scripts/run_full_gazebo_demo.sh --suite                       # 4 ca nghiệm thu 5 m chuẩn (headless)
 /home/nxd/INTERN_TERM/week6/scripts/run_week6_video_test.sh                               # Tuần 6A (video mẫu 100/100)
 ```
@@ -231,7 +230,7 @@ python3 /home/nxd/INTERN_TERM/scripts/generate_charts.py
 
 ---
 
-## 3. Đánh giá & Kết luận — Kiến thức Rút ra
+## Đánh giá & Kết luận
 
 ### Đánh giá định lượng
 - **Độ chính xác hạ cánh**: Cả 3/3 vị trí lệch tâm trên Gazebo Sim 8 (và lượt chạy GUI) đều đạt sai số ngang **`e_xy = 0.000 m`**, vượt xa chỉ tiêu nghiệm thu **`<= 0.30 m`**.
@@ -244,7 +243,7 @@ python3 /home/nxd/INTERN_TERM/scripts/generate_charts.py
 3. **Toán học & biến đổi hệ tọa độ 3D**: Thành thạo chuyển đổi giữa `LOCAL_NED`, `MAV_FRAME_BODY_FRD (12)` và `Camera Optical Frame`; mô hình camera Pinhole `(K, D)`; giải bài toán tư thế 3D với `cv::solvePnP(..., cv::SOLVEPNP_IPPE_SQUARE)` và thứ tự 4 đỉnh 3D chuẩn.
 4. **Tư duy kỹ thuật hệ thống & kiểm thử phân tầng**: Áp dụng trừu tượng hóa qua interface (`ICameraSource` tách rời `VideoFileCamera` và `GzTransportCamera`), kiểm chứng từ dễ đến khó (Unit Test `ctest` → Video offline → Target mô phỏng → Gazebo 3D), và tự động hóa bằng script bash quản lý sạch tiến trình (`trap EXIT`, `setsid` + kill process group).
 5. **Bài học thực chiến từ gỡ lỗi**:
-   - Lọc `HEARTBEAT` theo `MAV_TYPE` để không bắt nhầm GCS/MAVProxy và kiểm tra `COMMAND_ACK` thay vì chờ vô hạn như lỗi ở `tutorial_pymavlink.py`.
+   - Lọc `HEARTBEAT` theo `MAV_TYPE` để không bắt nhầm GCS/MAVProxy và kiểm tra `COMMAND_ACK`.
    - Sử dụng `MAV_FRAME_BODY_FRD (12)`, `distance > 0`, `WP_YAW_BEHAVIOR = 0` khi tích hợp `AC_PrecLand_MAVLink`.
    - Kiểm chứng thực tế trên đúng phiên bản thư viện đích: `CORNER_REFINE_APRILTAG` khắc phục việc `CORNER_REFINE_SUBPIX` trên OpenCV `4.5.4` bỏ sót `38/100` frame `ID=0`.
    - Đọc mã nguồn ArduPilot để hiểu đúng hành vi simulator: `ArduPilotPlugin` ở `--model JSON` không gửi trường `rng[]` nên cần `RNGFND1_TYPE = 0` và `PLND_ALT_MIN/MAX = 0`.
