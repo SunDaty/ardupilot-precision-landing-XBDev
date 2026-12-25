@@ -22,7 +22,6 @@ WORLD_25M="$WEEK6_ROOT/worlds/precision_landing_25m_world.sdf"
 PARM_25M="$WEEK6_ROOT/config/sitl_plnd_gazebo_25m.parm"
 
 LOG_DIR="$WEEK6_ROOT/logs"
-CSV_SUITE="$LOG_DIR/week6_acceptance_summary.csv"
 CSV_25M="$LOG_DIR/week6_25m_runs.csv"
 CSV_5M="$LOG_DIR/week6_5m_runs.csv"
 
@@ -35,11 +34,9 @@ SEED=""
 TAG_YAW=""
 YAW_ALIGN_ALT=""
 HEADLESS=0
-RUN_SUITE=0
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --suite) RUN_SUITE=1; shift ;;
     --lost) IS_LOST=1; shift ;;
     --headless) HEADLESS=1; shift ;;
     --alt)
@@ -55,11 +52,14 @@ while [[ $# -gt 0 ]]; do
       echo "[ERROR] Đã bỏ cờ '--tag-yaw'. Script sẽ luôn hỏi nhập góc xoay AprilTag trực tiếp mỗi lần chạy." >&2
       exit 1
       ;;
+    --suite)
+      echo "[ERROR] Đã bỏ cờ '--suite'." >&2
+      exit 1
+      ;;
     -h|--help)
       echo "Cách dùng:"
       echo "  $0 [--alt 25|5] [--seed N] [--yaw-align-alt M] [--lost] [--headless]"
-      echo "  $0 --suite   # Bộ 4 ca nghiệm thu 5 m chuẩn (xuất week6_acceptance_summary.csv)"
-      echo "Lưu ý: Mọi lần chạy thường LUÔN random vị trí xuất phát và LUÔN hỏi nhập góc Yaw của AprilTag."
+      echo "Lưu ý: Mọi lần chạy LUÔN random vị trí xuất phát và LUÔN hỏi nhập góc Yaw của AprilTag."
       echo "  --alt M             : Độ cao bay (mặc định 25 m đa tỉ lệ; <10 m dùng thế giới 5 m đơn cấp)"
       echo "  --seed N            : Cố định hạt giống random để tái lập vị trí xuất phát"
       echo "  --yaw-align-alt M   : Độ cao khóa Yaw theo tag (<0 tắt, 0 khóa ngay trước LAND, >0 mặc định 5.0 m)"
@@ -83,20 +83,18 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-if [[ "$RUN_SUITE" -eq 0 ]]; then
-  if [[ -t 0 ]]; then
-    read -rp "Nhập góc Yaw của AprilTag (độ, vd 0, 30, -45, 90, 180): " TAG_YAW
-  else
-    IFS= read -r TAG_YAW || true
-  fi
-  if [[ -z "$TAG_YAW" ]]; then
-    echo "[ERROR] Bắt buộc phải nhập góc xoay AprilTag (độ, vd: 0, 30, -45, 90, 180) mỗi lần chạy!" >&2
-    exit 1
-  fi
-  if ! python3 -c "import math, sys; v=float(sys.argv[1]); assert math.isfinite(v)" "$TAG_YAW" 2>/dev/null; then
-    echo "[ERROR] Góc xoay AprilTag không hợp lệ: '$TAG_YAW' (phải là số thực hữu hạn, vd: 0, 30, -45, 90, 180)." >&2
-    exit 1
-  fi
+if [[ -t 0 ]]; then
+  read -rp "Nhập góc Yaw của AprilTag (độ, vd 0, 30, -45, 90, 180): " TAG_YAW
+else
+  IFS= read -r TAG_YAW || true
+fi
+if [[ -z "$TAG_YAW" ]]; then
+  echo "[ERROR] Bắt buộc phải nhập góc xoay AprilTag (độ, vd: 0, 30, -45, 90, 180) mỗi lần chạy!" >&2
+  exit 1
+fi
+if ! python3 -c "import math, sys; v=float(sys.argv[1]); assert math.isfinite(v)" "$TAG_YAW" 2>/dev/null; then
+  echo "[ERROR] Góc xoay AprilTag không hợp lệ: '$TAG_YAW' (phải là số thực hữu hạn, vd: 0, 30, -45, 90, 180)." >&2
+  exit 1
 fi
 
 cmake -S "$APP_DIR" -B "$BUILD_DIR" >/dev/null
@@ -248,18 +246,6 @@ with open(dst, "w", encoding="utf-8") as f:
     f.write(text)
 PY
 }
-
-if [[ "$RUN_SUITE" -eq 1 ]]; then
-  rm -f "$CSV_SUITE"
-  run_single_gazebo_case "week6_gz_pos1_se"           -1.8  1.5 5.0 -1.0 1 1 ""                                "$CSV_SUITE" "$WORLD_5M" "$PARM_5M" "$CFG_5M" 150 -1.0 "30"
-  run_single_gazebo_case "week6_gz_pos2_nw"            1.8 -1.6 5.0 -1.0 1 1 ""                                "$CSV_SUITE" "$WORLD_5M" "$PARM_5M" "$CFG_5M" 150 -1.0 "30"
-  run_single_gazebo_case "week6_gz_pos3_ne_distractor" 1.6  1.5 5.0 -1.0 1 1 "$LOG_DIR/week6_gazebo_overlay.png" "$CSV_SUITE" "$WORLD_5M" "$PARM_5M" "$CFG_5M" 150 -1.0 "30"
-  run_single_gazebo_case "week6_gz_lost_tag"          -1.5  1.0 5.2  3.2 1 1 ""                                "$CSV_SUITE" "$WORLD_5M" "$PARM_5M" "$CFG_5M" 150 -1.0 "30"
-  echo ""
-  echo "=== BẢNG TỔNG HỢP NGHIỆM THU TUẦN 6 ($CSV_SUITE) ==="
-  cat "$CSV_SUITE"
-  exit 0
-fi
 
 # Chọn cấu hình 25 m (đa tỉ lệ) hay 5 m (đơn cấp)
 IS_HIGH="$(python3 -c "print(1 if float('$ALT_ARG') >= 10.0 else 0)")"

@@ -170,7 +170,6 @@ ctest --test-dir /home/nxd/INTERN_TERM/week6/app/build --output-on-failure
 /home/nxd/INTERN_TERM/week6/scripts/run_full_gazebo_demo.sh                               # mặc định 25 m, tự hỏi nhập góc Yaw của tag
 /home/nxd/INTERN_TERM/week6/scripts/run_full_gazebo_demo.sh --alt 5                       # random cấu hình 5 m (khóa Yaw tại 5 m)
 /home/nxd/INTERN_TERM/week6/scripts/run_full_gazebo_demo.sh --lost                        # kịch bản mất tag (PLND_STRICT=1)
-/home/nxd/INTERN_TERM/week6/scripts/run_full_gazebo_demo.sh --suite                       # 4 ca nghiệm thu 5 m chuẩn (headless)
 /home/nxd/INTERN_TERM/week6/scripts/run_week6_video_test.sh                               # Tuần 6A (video mẫu 100/100)
 ```
 
@@ -225,7 +224,7 @@ python3 /home/nxd/INTERN_TERM/scripts/generate_charts.py
 /home/nxd/INTERN_TERM/week4/run_week4_demo.sh
 
 # 3. Demo Precision Landing Gazebo Sim 8 (Tuần 6):
-/home/nxd/INTERN_TERM/week6/scripts/run_full_gazebo_demo.sh --suite
+/home/nxd/INTERN_TERM/week6/scripts/run_full_gazebo_demo.sh
 ```
 
 ---
